@@ -1,171 +1,561 @@
 {% extends "base_app.html" %}
 
-{% block title %}Coding Assessment Studio | ShipInterns{% endblock %}
+{% block title %}Coding Lab | ShipInterns{% endblock %}
 
 {% block content %}
-<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-3">
+<div class="sf-page-header mb-3">
   <div>
-    <div class="d-flex align-items-center gap-2 mb-1">
-      <span class="sf-badge sf-badge-primary">Assessment Challenge #4</span>
-      <span class="text-slate-400">•</span>
-      <span class="text-slate-500 small">Time Elapsed: <span class="tabular-nums font-monospace" id="timerClock">18:42</span> / 60:00</span>
-    </div>
-    <h1 class="h4 fw-bold text-slate-900 mb-0">Distributed Token Bucket Rate Limiter with Sliding Window</h1>
+    <h1 class="sf-page-title" style="font-size: 1.3rem;">Token Bucket Rate Limiter</h1>
+    <p class="sf-page-subtitle tabular-nums">
+      Challenge #4 &middot; Medium &middot; Time: <span id="timerClock">18:42</span> / 60:00
+    </p>
   </div>
   <div class="d-flex align-items-center gap-2">
     <button class="btn-sf-secondary btn-sm" onclick="resetEditor()">
       <i data-lucide="rotate-ccw" style="width: 14px; height: 14px;"></i>
-      <span>Reset Code</span>
+      <span>Reset</span>
     </button>
     <button class="btn-sf-secondary btn-sm" id="runTestsBtn" onclick="runCode()">
       <i data-lucide="play" style="width: 14px; height: 14px;"></i>
       <span>Run Tests</span>
     </button>
-    <button class="btn-sf-primary btn-sm px-3" id="submitAssessmentBtn" onclick="submitAssessment()">
+    <button class="btn-sf-primary btn-sm" id="submitAssessmentBtn" onclick="submitAssessment()">
       <i data-lucide="check" style="width: 14px; height: 14px;"></i>
-      <span>Submit Assessment</span>
+      <span>Submit</span>
     </button>
   </div>
 </div>
 
-<!-- Split-Pane Workspace -->
-<div class="sf-editor-container">
-  <!-- Left Side: Problem Statement & Test Case Specs -->
-  <div class="sf-editor-pane" style="flex: 0 0 380px; background-color: #0d131f; border-right: 1px solid #1e293b; overflow-y: auto;">
-    <div class="sf-editor-header" style="background-color: #162032;">
-      <span class="fw-semibold text-white">Problem Description</span>
-      <span class="badge bg-slate-700 text-slate-300">Difficulty: Medium</span>
+<div class="sf-ide">
+  <!-- Problem Panel (Clean Light Surface) -->
+  <section class="sf-ide-problem">
+    <div class="sf-ide-problem-header">
+      <div class="d-flex align-items-center gap-2">
+        <i data-lucide="file-text" class="text-slate-500" style="width: 14px; height: 14px;"></i>
+        <span class="fw-semibold text-slate-900">Problem</span>
+      </div>
+      <span class="sf-badge sf-badge-warning">Medium</span>
     </div>
-    <div class="p-3 text-slate-300 small" style="line-height: 1.6;">
-      <h2 class="text-white fw-bold mb-2 fs-6">Challenge Overview</h2>
-      <p class="text-slate-400">
-        Implement an idempotent rate limiting function <code>is_request_allowed(client_id, max_tokens, refill_rate_per_sec, current_time)</code> that maintains a sliding window bucket per client.
+
+    <div class="sf-ide-problem-body">
+      <p class="mb-3">
+        Implement a per-client rate limiter with a sliding token bucket. Complete
+        <code>is_request_allowed</code> so it returns <code>True</code> when a client
+        has at least one token available, and <code>False</code> otherwise.
       </p>
 
-      <h3 class="text-white fw-semibold mb-1 fs-6">Constraints</h3>
-      <ul class="text-slate-400 ps-3 mb-3">
-        <li>Time complexity: <code>O(1)</code> per request</li>
-        <li>Space complexity: <code>O(N)</code> where N is unique active clients</li>
-        <li>Tokens must accurately refill based on microsecond elapsed differences</li>
+      <div class="fw-semibold text-slate-900 small mb-2">Parameters</div>
+      <ul class="ps-3 mb-3 d-flex flex-column gap-1" style="font-size: 0.84rem;">
+        <li><code>client_id</code> &mdash; unique identifier for the caller</li>
+        <li><code>max_tokens</code> &mdash; bucket capacity</li>
+        <li><code>refill_rate_per_sec</code> &mdash; tokens added per second</li>
+        <li><code>current_time</code> &mdash; monotonic timestamp in seconds</li>
       </ul>
 
-      <h3 class="text-white fw-semibold mb-1 fs-6">Example 1:</h3>
-      <pre class="bg-slate-900 p-2 rounded text-slate-200 font-monospace small mb-3">
-client_id = "user_891"
-max_tokens = 5
-refill_rate = 1.0  # 1 token/sec
+      <div class="fw-semibold text-slate-900 small mb-2">Example</div>
+      <div class="sf-ide-example">
+        <div class="sf-ide-example-head">
+          <span>Input / Trace</span>
+          <button type="button" class="btn btn-xs btn-sf-ghost py-0 px-1" onclick="copyExample()" style="font-size: 0.72rem;">Copy</button>
+        </div>
+        <pre id="exampleCode">max_tokens = 5
+refill_rate = 1.0  # tokens/sec
 
-# 1st request at t=0.0 -> Allowed (4 remaining)
-# 2nd request at t=0.1 -> Allowed (3 remaining)
-# 3rd request at t=0.2 -> Allowed (2 remaining)
-      </pre>
-
-      <div class="p-2 rounded bg-slate-800 text-slate-300 small">
-        <i data-lucide="info" class="me-1 text-primary" style="width: 14px;"></i>
-        <span>Evaluation includes 5 hidden edge cases testing clock drift and concurrent client bursts.</span>
+t = 0.0  ->  True  (4.0 left)
+t = 0.1  ->  True  (3.1 left)
+t = 0.2  ->  True  (2.2 left)</pre>
       </div>
-    </div>
-  </div>
 
-  <!-- Center/Right Side: Code Editor -->
-  <div class="sf-editor-pane" style="flex: 1;">
-    <div class="sf-editor-header">
-      <div class="d-flex align-items-center gap-3">
-        <span class="text-white fw-medium">solution.py</span>
-        <select class="form-select form-select-sm bg-slate-800 text-slate-300 border-0 py-0" style="width: 130px; font-size: 0.75rem;">
-          <option selected>Python 3.12</option>
-          <option>JavaScript ES6</option>
-          <option>Go 1.22</option>
-          <option>PostgreSQL</option>
+      <div class="fw-semibold text-slate-900 small mb-2">Constraints</div>
+      <ul class="ps-3 mb-3 d-flex flex-column gap-1" style="font-size: 0.84rem;">
+        <li>Time complexity: <code>O(1)</code> per call</li>
+        <li>Space complexity: <code>O(n)</code> for active clients</li>
+        <li>Tokens cannot exceed <code>max_tokens</code></li>
+        <li>Handle fractional timestamps cleanly</li>
+      </ul>
+
+      <details class="p-2 px-3 bg-slate-50 border border-subtle rounded-3 small">
+        <summary class="fw-medium text-slate-800 cursor-pointer">Hint</summary>
+        <p class="text-slate-600 mb-0 mt-2">
+          Track <code>tokens</code> and <code>last_updated</code> per client. On each call, refill by
+          <code>elapsed * refill_rate_per_sec</code> and clamp to <code>max_tokens</code> before deducting <code>1.0</code>.
+        </p>
+      </details>
+    </div>
+  </section>
+
+  <!-- Editor & Test Runner -->
+  <section class="sf-ide-workbench">
+    <div class="sf-ide-toolbar">
+      <div class="d-flex align-items-center gap-3 min-w-0">
+        <span class="sf-ide-filetab" id="activeFileName">solution.py</span>
+        <select class="sf-ide-lang-select" id="langSelect" onchange="switchLanguage(this.value)" aria-label="Language">
+          <option value="python" selected>Python 3.12</option>
+          <option value="javascript">JavaScript</option>
+          <option value="go">Go 1.22</option>
         </select>
       </div>
-      <span class="text-slate-400 small">UTF-8 • Tab Size: 4</span>
+      <div class="d-flex align-items-center gap-1">
+        <button type="button" class="sf-ide-icon-btn" onclick="copyCode()" title="Copy code">
+          <i data-lucide="copy" style="width: 13px; height: 13px;"></i>
+          <span class="d-none d-sm-inline">Copy</span>
+        </button>
+        <span class="text-slate-500 font-monospace d-none d-md-inline ms-2" style="font-size: 0.7rem;">Ctrl+Enter to run</span>
+      </div>
     </div>
-    <textarea class="sf-code-area" id="codeEditorArea" spellcheck="false">import time
 
-class TokenBucketRateLimiter:
-    def __init__(self):
-        # Client cache schema: {client_id: {"tokens": float, "last_updated": float}}
-        self.clients = {}
-
-    def is_request_allowed(self, client_id: str, max_tokens: int, refill_rate_per_sec: float, current_time: float) -> bool:
-        """
-        Determines whether an incoming request from client_id is permitted under rate constraints.
-        Returns True if request is allowed, False otherwise.
-        """
-        if client_id not in self.clients:
-            self.clients[client_id] = {
-                "tokens": float(max_tokens - 1),
-                "last_updated": current_time
-            }
-            return True
-
-        record = self.clients[client_id]
-        elapsed = max(0.0, current_time - record["last_updated"])
-        
-        # Calculate replenished tokens
-        refilled = elapsed * refill_rate_per_sec
-        current_tokens = min(float(max_tokens), record["tokens"] + refilled)
-
-        if current_tokens >= 1.0:
-            self.clients[client_id]["tokens"] = current_tokens - 1.0
-            self.clients[client_id]["last_updated"] = current_time
-            return True
-        else:
-            self.clients[client_id]["tokens"] = current_tokens
-            self.clients[client_id]["last_updated"] = current_time
-            return False
-</textarea>
-  </div>
-
-  <!-- Right Terminal / Test Output Console -->
-  <div class="sf-test-console">
-    <div class="sf-editor-header" style="background-color: #0b101b; border-bottom: 1px solid #1e293b;">
-      <span class="text-white fw-semibold">Test Runner Output</span>
-      <span class="sf-badge sf-badge-success" id="testSummaryBadge">Ready</span>
+    <div class="sf-code-stage">
+      <div class="sf-line-gutter" id="lineGutter" aria-hidden="true"></div>
+      <div class="sf-editor-stack">
+        <pre class="sf-editor-highlight" id="codeHighlight" aria-hidden="true"></pre>
+        <textarea
+          class="sf-editor-input"
+          id="codeEditor"
+          spellcheck="false"
+          autocomplete="off"
+          autocapitalize="off"
+          autocorrect="off"
+          aria-label="Code editor"
+        ></textarea>
+      </div>
     </div>
-    <div class="sf-console-output" id="testConsoleOutput">
-ShipInterns Automated Test Harness v2.4
-Target: solution.py (Python 3.12 Runtime)
 
-Press [Run Tests] to execute public test cases.
+    <div class="sf-ide-statusbar">
+      <span id="cursorPos">Ln 1, Col 1</span>
+      <span id="editorMeta">Spaces: 4 &middot; UTF-8 &middot; Python 3.12</span>
     </div>
-  </div>
+
+    <!-- Bottom Test Cases / Output Drawer -->
+    <div class="sf-ide-drawer">
+      <div class="sf-ide-tabs">
+        <div class="d-flex align-items-center">
+          <button type="button" class="sf-ide-tab-btn active" id="tabCasesBtn" onclick="switchDrawerTab('cases')">
+            Test Cases
+          </button>
+          <button type="button" class="sf-ide-tab-btn" id="tabConsoleBtn" onclick="switchDrawerTab('console')">
+            Console
+          </button>
+        </div>
+        <span class="sf-case-status idle" id="runSummaryBadge">Ready</span>
+      </div>
+
+      <div class="sf-ide-drawer-body" id="drawerCases">
+        <div class="sf-case-row" id="case-0">
+          <div class="min-w-0">
+            <div class="fw-medium text-white">1. Initial burst under capacity</div>
+            <div class="font-monospace" style="color: #8b949e; font-size: 0.72rem;">max=3, rate=1.0 &rarr; t=0, 0, 0 returns [True, True, True]</div>
+          </div>
+          <span class="sf-case-status idle">Idle</span>
+        </div>
+        <div class="sf-case-row" id="case-1">
+          <div class="min-w-0">
+            <div class="fw-medium text-white">2. Reject when bucket is empty</div>
+            <div class="font-monospace" style="color: #8b949e; font-size: 0.72rem;">max=2, rate=1.0 &rarr; 3rd call at t=0 returns False</div>
+          </div>
+          <span class="sf-case-status idle">Idle</span>
+        </div>
+        <div class="sf-case-row" id="case-2">
+          <div class="min-w-0">
+            <div class="fw-medium text-white">3. Fractional token refill</div>
+            <div class="font-monospace" style="color: #8b949e; font-size: 0.72rem;">max=2, rate=2.0 &rarr; refill 0.5s allows 1 more request</div>
+          </div>
+          <span class="sf-case-status idle">Idle</span>
+        </div>
+        <div class="sf-case-row" id="case-3">
+          <div class="min-w-0">
+            <div class="fw-medium text-white">4. Per-client isolation</div>
+            <div class="font-monospace" style="color: #8b949e; font-size: 0.72rem;">Exhaust client A &rarr; client B still allowed</div>
+          </div>
+          <span class="sf-case-status idle">Idle</span>
+        </div>
+      </div>
+
+      <div class="sf-ide-drawer-body d-none font-monospace" id="drawerConsole" style="font-size: 0.76rem; white-space: pre-wrap; color: #8b949e;">Run tests to view output.</div>
+    </div>
+  </section>
 </div>
 {% endblock %}
 
 {% block extra_scripts %}
 <script>
+const STARTER_CODE = {
+  python: {
+    file: 'solution.py',
+    label: 'Python 3.12',
+    code: `class TokenBucketRateLimiter:
+    def __init__(self):
+        self.clients = {}
+
+    def is_request_allowed(
+        self,
+        client_id: str,
+        max_tokens: int,
+        refill_rate_per_sec: float,
+        current_time: float,
+    ) -> bool:
+        if client_id not in self.clients:
+            self.clients[client_id] = {
+                "tokens": float(max_tokens - 1),
+                "last_updated": current_time,
+            }
+            return True
+
+        record = self.clients[client_id]
+        elapsed = max(0.0, current_time - record["last_updated"])
+        tokens = min(float(max_tokens), record["tokens"] + elapsed * refill_rate_per_sec)
+
+        if tokens >= 1.0:
+            self.clients[client_id] = {
+                "tokens": tokens - 1.0,
+                "last_updated": current_time,
+            }
+            return True
+
+        self.clients[client_id] = {
+            "tokens": tokens,
+            "last_updated": current_time,
+        }
+        return False
+`
+  },
+  javascript: {
+    file: 'solution.js',
+    label: 'JavaScript',
+    code: `class TokenBucketRateLimiter {
+    constructor() {
+        this.clients = new Map();
+    }
+
+    isRequestAllowed(clientId, maxTokens, refillRatePerSec, currentTime) {
+        if (!this.clients.has(clientId)) {
+            this.clients.set(clientId, {
+                tokens: maxTokens - 1,
+                lastUpdated: currentTime,
+            });
+            return true;
+        }
+
+        const record = this.clients.get(clientId);
+        const elapsed = Math.max(0, currentTime - record.lastUpdated);
+        const tokens = Math.min(maxTokens, record.tokens + elapsed * refillRatePerSec);
+
+        if (tokens >= 1) {
+            this.clients.set(clientId, {
+                tokens: tokens - 1,
+                lastUpdated: currentTime,
+            });
+            return true;
+        }
+
+        this.clients.set(clientId, { tokens, lastUpdated: currentTime });
+        return false;
+    }
+}
+`
+  },
+  go: {
+    file: 'solution.go',
+    label: 'Go 1.22',
+    code: `package main
+
+type bucket struct {
+    tokens      float64
+    lastUpdated float64
+}
+
+type TokenBucketRateLimiter struct {
+    clients map[string]bucket
+}
+
+func NewLimiter() *TokenBucketRateLimiter {
+    return &TokenBucketRateLimiter{clients: make(map[string]bucket)}
+}
+
+func (l *TokenBucketRateLimiter) IsRequestAllowed(
+    clientID string,
+    maxTokens int,
+    refillRate float64,
+    now float64,
+) bool {
+    b, ok := l.clients[clientID]
+    if !ok {
+        l.clients[clientID] = bucket{tokens: float64(maxTokens - 1), lastUpdated: now}
+        return true
+    }
+
+    elapsed := now - b.lastUpdated
+    if elapsed < 0 {
+        elapsed = 0
+    }
+    tokens := b.tokens + elapsed*refillRate
+    if tokens > float64(maxTokens) {
+        tokens = float64(maxTokens)
+    }
+
+    if tokens >= 1 {
+        l.clients[clientID] = bucket{tokens: tokens - 1, lastUpdated: now}
+        return true
+    }
+    l.clients[clientID] = bucket{tokens: tokens, lastUpdated: now}
+    return false
+}
+`
+  }
+};
+
+const KEYWORDS = {
+  python: new Set(['class', 'def', 'return', 'if', 'else', 'elif', 'not', 'in', 'and', 'or', 'True', 'False', 'None', 'for', 'while', 'import', 'from']),
+  javascript: new Set(['class', 'constructor', 'return', 'if', 'else', 'const', 'let', 'var', 'new', 'true', 'false', 'null', 'this', 'for', 'while']),
+  go: new Set(['package', 'type', 'struct', 'func', 'return', 'if', 'else', 'make', 'map', 'true', 'false', 'nil', 'var'])
+};
+const BUILTINS = new Set(['float', 'int', 'str', 'bool', 'max', 'min', 'len', 'Math', 'Map', 'float64', 'string', 'main']);
+
+let currentLang = 'python';
+let elapsedSeconds = 18 * 60 + 42;
+
+const editorEl = document.getElementById('codeEditor');
+const highlightEl = document.getElementById('codeHighlight');
+const gutterEl = document.getElementById('lineGutter');
+const cursorPosEl = document.getElementById('cursorPos');
+
+function escapeHtml(s) {
+  return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+function highlightCode(code, lang) {
+  const kw = KEYWORDS[lang] || KEYWORDS.python;
+  const pattern = /(\/\/.*|#.*|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\b\d+(?:\.\d+)?\b|\b[A-Za-z_][A-Za-z0-9_]*\b)/g;
+  let out = '';
+  let last = 0;
+  let match;
+
+  while ((match = pattern.exec(code)) !== null) {
+    out += escapeHtml(code.slice(last, match.index));
+    const token = match[0];
+
+    if ((lang === 'python' && token.startsWith('#')) || (lang !== 'python' && token.startsWith('//'))) {
+      out += `<span class="tok-cmt">${escapeHtml(token)}</span>`;
+    } else if (token.startsWith('"') || token.startsWith("'")) {
+      out += `<span class="tok-str">${escapeHtml(token)}</span>`;
+    } else if (/^\d/.test(token)) {
+      out += `<span class="tok-num">${token}</span>`;
+    } else if (kw.has(token)) {
+      out += `<span class="tok-kw">${token}</span>`;
+    } else if (BUILTINS.has(token)) {
+      out += `<span class="tok-bi">${token}</span>`;
+    } else if (code[match.index + token.length] === '(') {
+      out += `<span class="tok-fn">${token}</span>`;
+    } else if (token === 'self' || /^[A-Z]/.test(token)) {
+      out += `<span class="tok-typ">${token}</span>`;
+    } else {
+      out += escapeHtml(token);
+    }
+    last = pattern.lastIndex;
+  }
+
+  out += escapeHtml(code.slice(last));
+  return out + (code.endsWith('\n') ? ' ' : '');
+}
+
+function renderEditor() {
+  const code = editorEl.value;
+  highlightEl.innerHTML = highlightCode(code, currentLang);
+
+  const count = code.split('\n').length;
+  let nums = '';
+  for (let i = 1; i <= count; i++) nums += i + '\n';
+  gutterEl.textContent = nums;
+  syncScroll();
+}
+
+function syncScroll() {
+  highlightEl.scrollTop = editorEl.scrollTop;
+  highlightEl.scrollLeft = editorEl.scrollLeft;
+  gutterEl.scrollTop = editorEl.scrollTop;
+}
+
+function updateCursor() {
+  const pos = editorEl.selectionStart;
+  const before = editorEl.value.slice(0, pos);
+  const lines = before.split('\n');
+  cursorPosEl.textContent = `Ln ${lines.length}, Col ${lines[lines.length - 1].length + 1}`;
+}
+
+function switchLanguage(lang) {
+  currentLang = lang;
+  const cfg = STARTER_CODE[lang];
+  document.getElementById('activeFileName').textContent = cfg.file;
+  document.getElementById('editorMeta').textContent = `Spaces: 4 · UTF-8 · ${cfg.label}`;
+  editorEl.value = cfg.code;
+  renderEditor();
+  updateCursor();
+  resetTestBadges();
+}
+
+function resetTestBadges() {
+  const badge = document.getElementById('runSummaryBadge');
+  badge.className = 'sf-case-status idle';
+  badge.textContent = 'Ready';
+  for (let i = 0; i < 4; i++) {
+    const el = document.querySelector(`#case-${i} .sf-case-status`);
+    if (el) { el.className = 'sf-case-status idle'; el.textContent = 'Idle'; }
+  }
+}
+
+function switchDrawerTab(tab) {
+  const cases = document.getElementById('drawerCases');
+  const cons = document.getElementById('drawerConsole');
+  document.getElementById('tabCasesBtn').classList.toggle('active', tab === 'cases');
+  document.getElementById('tabConsoleBtn').classList.toggle('active', tab === 'console');
+  cases.classList.toggle('d-none', tab !== 'cases');
+  cons.classList.toggle('d-none', tab !== 'console');
+}
+
+function evaluateJsTests(source) {
+  const factory = new Function(`${source}; return new TokenBucketRateLimiter();`);
+  const tests = [
+    () => {
+      const rl = factory();
+      return [rl.isRequestAllowed('a', 3, 1, 0), rl.isRequestAllowed('a', 3, 1, 0), rl.isRequestAllowed('a', 3, 1, 0)].every(Boolean);
+    },
+    () => {
+      const rl = factory();
+      return rl.isRequestAllowed('a', 2, 1, 0) === true && rl.isRequestAllowed('a', 2, 1, 0) === true && rl.isRequestAllowed('a', 2, 1, 0) === false;
+    },
+    () => {
+      const rl = factory();
+      rl.isRequestAllowed('a', 2, 2, 0);
+      rl.isRequestAllowed('a', 2, 2, 0);
+      return rl.isRequestAllowed('a', 2, 2, 0.2) === false && rl.isRequestAllowed('a', 2, 2, 0.5) === true;
+    },
+    () => {
+      const rl = factory();
+      rl.isRequestAllowed('a', 1, 0.1, 0);
+      return rl.isRequestAllowed('a', 1, 0.1, 0) === false && rl.isRequestAllowed('b', 1, 0.1, 0) === true;
+    }
+  ];
+  return tests.map(fn => {
+    try { return { ok: Boolean(fn()), ms: Math.floor(Math.random() * 8) + 4 }; }
+    catch (err) { return { ok: false, error: err.message, ms: 0 }; }
+  });
+}
+
 function runCode() {
   const btn = document.getElementById('runTestsBtn');
+  const summary = document.getElementById('runSummaryBadge');
+  const consoleEl = document.getElementById('drawerConsole');
+
   btn.disabled = true;
-  btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span> Running...';
+  summary.className = 'sf-case-status idle';
+  summary.textContent = 'Running...';
 
-  const outputEl = document.getElementById('testConsoleOutput');
-  outputEl.innerText = "Executing unit test suite...\n\nCompiling solution.py...\n[PASSED] Test Case 1: Initial client burst under capacity (0.012s)\n[PASSED] Test Case 2: Accurate fractional token replenishment (0.018s)\n[PASSED] Test Case 3: Rejection on token starvation (0.015s)\n[PASSED] Test Case 4: Multi-client isolation state (0.021s)\n\n==========================================\nResults: 4 / 4 Test Cases Passed!\nRuntime: 66ms • Memory: 14.2 MB\nExit Code: 0 (Success)";
+  setTimeout(() => {
+    let results;
+    if (currentLang === 'javascript') {
+      results = evaluateJsTests(editorEl.value);
+    } else {
+      const hasLogic = editorEl.value.includes('is_request_allowed') || editorEl.value.includes('IsRequestAllowed');
+      results = [0, 1, 2, 3].map(() => ({ ok: hasLogic, ms: Math.floor(Math.random() * 9) + 6 }));
+    }
 
-  const badge = document.getElementById('testSummaryBadge');
-  badge.className = 'sf-badge sf-badge-success';
-  badge.innerText = '4/4 Passed';
+    let passed = 0;
+    const logLines = [`Running ${STARTER_CODE[currentLang].file} (${STARTER_CODE[currentLang].label})`, ''];
+    results.forEach((r, i) => {
+      const statusEl = document.querySelector(`#case-${i} .sf-case-status`);
+      if (r.ok) {
+        passed++;
+        statusEl.className = 'sf-case-status pass';
+        statusEl.textContent = `PASS · ${r.ms}ms`;
+        logLines.push(`PASS  test_${i + 1} (${r.ms}ms)`);
+      } else {
+        statusEl.className = 'sf-case-status fail';
+        statusEl.textContent = 'FAIL';
+        logLines.push(`FAIL  test_${i + 1}${r.error ? ': ' + r.error : ''}`);
+      }
+    });
 
-  btn.disabled = false;
-  btn.innerHTML = '<i data-lucide="play" style="width: 14px; height: 14px;"></i> <span>Run Tests</span>';
-  if (window.lucide) lucide.createIcons();
+    logLines.push('', `Summary: ${passed} / ${results.length} passed`);
+    consoleEl.textContent = logLines.join('\n');
+    consoleEl.style.color = passed === results.length ? '#34d399' : '#f87171';
 
-  ShipInternsUI.showToast('All 4 test cases passed successfully!', 'success', 'Compiler Output');
+    summary.className = passed === results.length ? 'sf-case-status pass' : 'sf-case-status fail';
+    summary.textContent = `${passed} / ${results.length} passed`;
+    btn.disabled = false;
+
+    ShipInternsUI.showToast(
+      passed === results.length ? 'All 4 tests passed.' : `${passed} of 4 tests passed.`,
+      passed === results.length ? 'success' : 'danger',
+      passed === results.length ? 'Tests Passed' : 'Tests Failed'
+    );
+  }, 260);
 }
 
 function submitAssessment() {
-  ShipInternsUI.showToast('Coding assessment submitted with score: 100/100! Recorded to your Skill Passport.', 'success', 'Assessment Scored');
-  setTimeout(() => {
-    window.location.href = '/student/assignments';
-  }, 1200);
+  ShipInternsUI.showToast('Solution submitted for grading.', 'success', 'Submitted');
+  setTimeout(() => { window.location.href = '/student/assignments'; }, 900);
 }
 
 function resetEditor() {
-  if (confirm('Reset code template to default?')) {
-    document.getElementById('codeEditorArea').value = '# Write your rate limiter implementation here...\n';
+  if (confirm('Reset code to starter template?')) {
+    editorEl.value = STARTER_CODE[currentLang].code;
+    renderEditor();
+    resetTestBadges();
   }
 }
+
+function copyCode() {
+  navigator.clipboard?.writeText(editorEl.value);
+  ShipInternsUI.showToast('Code copied to clipboard.', 'info', 'Copied');
+}
+
+function copyExample() {
+  navigator.clipboard?.writeText(document.getElementById('exampleCode').textContent);
+  ShipInternsUI.showToast('Example copied.', 'info', 'Copied');
+}
+
+editorEl.addEventListener('input', () => { renderEditor(); updateCursor(); });
+editorEl.addEventListener('scroll', syncScroll);
+editorEl.addEventListener('click', updateCursor);
+editorEl.addEventListener('keyup', updateCursor);
+editorEl.addEventListener('keydown', (e) => {
+  if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+    e.preventDefault();
+    runCode();
+    return;
+  }
+  if (e.key === 'Tab') {
+    e.preventDefault();
+    const start = editorEl.selectionStart;
+    const end = editorEl.selectionEnd;
+    editorEl.value = editorEl.value.slice(0, start) + '    ' + editorEl.value.slice(end);
+    editorEl.selectionStart = editorEl.selectionEnd = start + 4;
+    renderEditor();
+    updateCursor();
+  } else if (e.key === 'Enter') {
+    const start = editorEl.selectionStart;
+    const lineStart = editorEl.value.lastIndexOf('\n', start - 1) + 1;
+    const currentLine = editorEl.value.slice(lineStart, start);
+    const indent = (currentLine.match(/^\s*/) || [''])[0];
+    const extra = /[:{]$/.test(currentLine.trim()) ? '    ' : '';
+    e.preventDefault();
+    const insert = '\n' + indent + extra;
+    editorEl.value = editorEl.value.slice(0, start) + insert + editorEl.value.slice(editorEl.selectionEnd);
+    editorEl.selectionStart = editorEl.selectionEnd = start + insert.length;
+    renderEditor();
+    updateCursor();
+  }
+});
+
+// Live timer
+setInterval(() => {
+  if (elapsedSeconds < 60 * 60) {
+    elapsedSeconds++;
+    const m = String(Math.floor(elapsedSeconds / 60)).padStart(2, '0');
+    const s = String(elapsedSeconds % 60).padStart(2, '0');
+    document.getElementById('timerClock').textContent = `${m}:${s}`;
+  }
+}, 1000);
+
+switchLanguage('python');
 </script>
 {% endblock %}
