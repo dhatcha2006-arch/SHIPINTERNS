@@ -1,123 +1,240 @@
 {% extends "base_app.html" %}
 
-{% block title %}Agile Kanban Board | ShipInterns{% endblock %}
+{% block title %}Task Board | ShipInterns{% endblock %}
 
 {% block content %}
-<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+<div class="sf-page-header">
   <div>
-    <div class="d-flex align-items-center gap-2 mb-1">
-      <span class="sf-badge sf-badge-primary">Sprint 4 Kanban</span>
-      <span class="text-slate-400">•</span>
-      <span class="text-slate-500 small">Squad 04 Tasks</span>
-    </div>
-    <h1 class="h3 fw-bold text-slate-900 mb-0">Project Task Tracking Board</h1>
+    <h1 class="sf-page-title">Sprint Task Board</h1>
+    <p class="sf-page-subtitle">Drag cards or use arrows to update task status. Changes save automatically.</p>
   </div>
   <div class="d-flex align-items-center gap-2">
-    <button class="btn-sf-primary btn-sm" onclick="addNewTask()">
-      <i data-lucide="plus" style="width: 14px; height: 14px;"></i>
-      <span>Create Task</span>
+    <button class="btn-sf-secondary btn-sm" onclick="resetBoard()" title="Restore default tasks">
+      <i data-lucide="rotate-ccw" style="width: 14px; height: 14px;"></i>
+      <span>Reset</span>
+    </button>
+    <button class="btn-sf-primary" onclick="toggleTaskForm()">
+      <i data-lucide="plus" style="width: 15px; height: 15px;"></i>
+      <span>New Task</span>
     </button>
   </div>
 </div>
 
-<!-- Kanban Columns Grid -->
-<div class="sf-kanban-board">
-  <!-- Backlog Column -->
-  <div class="sf-kanban-column">
+<!-- Inline Add Task Form -->
+<div class="sf-card p-4 mb-4 d-none" id="newTaskCard">
+  <form onsubmit="createTask(event)" class="row g-3 align-items-end">
+    <div class="col-md-5">
+      <label class="sf-label">Task Title</label>
+      <input type="text" id="taskTitleInput" class="sf-input" placeholder="e.g. Add rate limiter tests" required>
+    </div>
+    <div class="col-md-3">
+      <label class="sf-label">Note</label>
+      <input type="text" id="taskDescInput" class="sf-input" placeholder="Short description...">
+    </div>
+    <div class="col-6 col-md-2">
+      <label class="sf-label">Points</label>
+      <select id="taskPtsInput" class="sf-select">
+        <option value="2">2 pts</option>
+        <option value="3">3 pts</option>
+        <option value="5" selected>5 pts</option>
+        <option value="8">8 pts</option>
+      </select>
+    </div>
+    <div class="col-6 col-md-2 d-flex gap-2">
+      <button type="submit" class="btn-sf-primary w-100">Add</button>
+      <button type="button" class="btn-sf-secondary" onclick="toggleTaskForm()">Cancel</button>
+    </div>
+  </form>
+</div>
+
+<!-- 4 Interactive Columns -->
+<div class="sf-kanban-board" id="kanbanBoard">
+  <div class="sf-kanban-column" data-col="backlog" ondragover="allowDrop(event)" ondrop="dropTask(event, 'backlog')">
     <div class="d-flex justify-content-between align-items-center mb-3">
-      <h2 class="h6 fw-bold text-slate-700 mb-0">Backlog</h2>
-      <span class="sf-badge sf-badge-neutral">1</span>
+      <h2 class="h6 fw-semibold text-slate-700 mb-0">Backlog</h2>
+      <span class="sf-badge sf-badge-neutral tabular-nums" id="count-backlog">0</span>
     </div>
-    
-    <div class="sf-kanban-card">
-      <div class="d-flex justify-content-between align-items-start mb-2">
-        <span class="sf-badge sf-badge-neutral">Task 4.4</span>
-        <span class="badge bg-slate-100 text-slate-600 font-monospace small">5 pts</span>
-      </div>
-      <div class="fw-semibold text-slate-900 small mb-2">Prometheus Custom Metric Exporters</div>
-      <p class="text-slate-500 small mb-3" style="font-size: 0.75rem;">Instrument Flask endpoint duration histograms with Grafana dashboards.</p>
-      <div class="d-flex justify-content-between align-items-center pt-2 border-top">
-        <div class="rounded-circle bg-slate-200 text-slate-800 d-flex align-items-center justify-content-center fw-bold small" style="width: 24px; height: 24px; font-size: 0.65rem;">
-          LK
-        </div>
-        <button class="btn btn-xs btn-outline-primary py-0 px-1 small" onclick="moveTask(this, 'progress')">Start &rarr;</button>
-      </div>
-    </div>
+    <div class="sf-col-list" id="list-backlog"></div>
   </div>
 
-  <!-- In Progress Column -->
-  <div class="sf-kanban-column">
+  <div class="sf-kanban-column" data-col="progress" ondragover="allowDrop(event)" ondrop="dropTask(event, 'progress')">
     <div class="d-flex justify-content-between align-items-center mb-3">
-      <h2 class="h6 fw-bold text-slate-700 mb-0">In Progress</h2>
-      <span class="sf-badge sf-badge-primary">2</span>
+      <h2 class="h6 fw-semibold text-slate-700 mb-0">In Progress</h2>
+      <span class="sf-badge sf-badge-primary tabular-nums" id="count-progress">0</span>
     </div>
-
-    <div class="sf-kanban-card border-primary">
-      <div class="d-flex justify-content-between align-items-start mb-2">
-        <span class="sf-badge sf-badge-primary">Task 4.2</span>
-        <span class="badge bg-primary-50 text-primary font-monospace small">8 pts</span>
-      </div>
-      <div class="fw-semibold text-slate-900 small mb-2">Celery Async Task Queue with Redis</div>
-      <p class="text-slate-500 small mb-3" style="font-size: 0.75rem;">Implement idempotent retries and dead-letter queue routing.</p>
-      <div class="d-flex justify-content-between align-items-center pt-2 border-top">
-        <div class="rounded-circle bg-primary-100 text-primary d-flex align-items-center justify-content-center fw-bold small" style="width: 24px; height: 24px; font-size: 0.65rem;">
-          DA
-        </div>
-        <button class="btn btn-xs btn-outline-warning py-0 px-1 small" onclick="moveTask(this, 'review')">Submit PR &rarr;</button>
-      </div>
-    </div>
+    <div class="sf-col-list" id="list-progress"></div>
   </div>
 
-  <!-- In Review Column -->
-  <div class="sf-kanban-column">
+  <div class="sf-kanban-column" data-col="review" ondragover="allowDrop(event)" ondrop="dropTask(event, 'review')">
     <div class="d-flex justify-content-between align-items-center mb-3">
-      <h2 class="h6 fw-bold text-slate-700 mb-0">Under Code Review</h2>
-      <span class="sf-badge sf-badge-warning">1</span>
+      <h2 class="h6 fw-semibold text-slate-700 mb-0">In Review</h2>
+      <span class="sf-badge sf-badge-warning tabular-nums" id="count-review">0</span>
     </div>
-
-    <div class="sf-kanban-card">
-      <div class="d-flex justify-content-between align-items-start mb-2">
-        <span class="sf-badge sf-badge-warning">PR #42</span>
-        <span class="badge bg-slate-100 text-slate-600 font-monospace small">5 pts</span>
-      </div>
-      <div class="fw-semibold text-slate-900 small mb-2">PostgreSQL PgBouncer Connection Pool</div>
-      <p class="text-slate-500 small mb-3" style="font-size: 0.75rem;">Under review by Mentor Sarah Jenkins. All CI tests passing.</p>
-      <div class="d-flex justify-content-between align-items-center pt-2 border-top">
-        <div class="rounded-circle bg-primary-100 text-primary d-flex align-items-center justify-content-center fw-bold small" style="width: 24px; height: 24px; font-size: 0.65rem;">
-          DA
-        </div>
-        <span class="text-warning small fw-medium" style="font-size: 0.7rem;">Reviewing</span>
-      </div>
-    </div>
+    <div class="sf-col-list" id="list-review"></div>
   </div>
 
-  <!-- Done Column -->
-  <div class="sf-kanban-column">
+  <div class="sf-kanban-column" data-col="done" ondragover="allowDrop(event)" ondrop="dropTask(event, 'done')">
     <div class="d-flex justify-content-between align-items-center mb-3">
-      <h2 class="h6 fw-bold text-slate-700 mb-0">Completed & Merged</h2>
-      <span class="sf-badge sf-badge-success">3</span>
+      <h2 class="h6 fw-semibold text-slate-700 mb-0">Done</h2>
+      <span class="sf-badge sf-badge-success tabular-nums" id="count-done">0</span>
     </div>
-
-    <div class="sf-kanban-card bg-slate-50">
-      <div class="d-flex justify-content-between align-items-start mb-2">
-        <span class="sf-badge sf-badge-success">PR #38</span>
-        <span class="badge bg-success-50 text-success font-monospace small">5 pts</span>
-      </div>
-      <div class="fw-semibold text-slate-900 small mb-1">Flask Blueprints Factory Pattern</div>
-      <div class="text-success small fw-medium" style="font-size: 0.7rem;">Approved & Merged • Score: 98/100</div>
-    </div>
+    <div class="sf-col-list" id="list-done"></div>
   </div>
 </div>
 {% endblock %}
 
 {% block extra_scripts %}
 <script>
-function moveTask(btn, targetColumn) {
-  ShipInternsUI.showToast(`Task state updated to ${targetColumn}.`, 'success', 'Kanban Board');
+const STORAGE_KEY = 'sf_sprint_tasks_v1';
+const COLS = ['backlog', 'progress', 'review', 'done'];
+const DEFAULT_TASKS = [
+  { id: 't1', code: 'TASK-4.4', title: 'Prometheus Metrics Exporter', desc: 'Track endpoint latency histograms.', pts: 5, owner: 'LK', col: 'backlog' },
+  { id: 't2', code: 'TASK-4.2', title: 'Celery & Redis Task Queue', desc: 'Retries and dead-letter routing.', pts: 8, owner: 'DA', col: 'progress' },
+  { id: 't3', code: 'PR #42',   title: 'PgBouncer Connection Pool', desc: 'CI passing. Waiting for Sarah.', pts: 5, owner: 'DA', col: 'review' },
+  { id: 't4', code: 'PR #38',   title: 'Flask Blueprints Factory', desc: 'Merged with 98/100 score.', pts: 5, owner: 'DA', col: 'done' }
+];
+
+let tasks = [];
+let dragId = null;
+
+function loadTasks() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    tasks = raw ? JSON.parse(raw) : structuredClone(DEFAULT_TASKS);
+  } catch {
+    tasks = structuredClone(DEFAULT_TASKS);
+  }
 }
 
-function addNewTask() {
-  ShipInternsUI.showToast('Task creation form dispatched to sprint backlog.', 'info', 'Agile Backlog');
+function saveTasks() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
 }
+
+function esc(s) {
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+function renderBoard() {
+  COLS.forEach(col => {
+    const list = document.getElementById(`list-${col}`);
+    const colTasks = tasks.filter(t => t.col === col);
+    document.getElementById(`count-${col}`).textContent = colTasks.length;
+
+    if (!colTasks.length) {
+      list.innerHTML = '<div class="p-3 text-center text-slate-400 small border border-dashed rounded-3">Drop tasks here</div>';
+      return;
+    }
+
+    const idx = COLS.indexOf(col);
+    list.innerHTML = colTasks.map(t => `
+      <div class="sf-kanban-card" draggable="true" ondragstart="dragStart(event, '${t.id}')" style="cursor: grab;">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <span class="text-slate-500 font-monospace" style="font-size: 0.72rem;">${esc(t.code)}</span>
+          <div class="d-flex align-items-center gap-1">
+            <span class="sf-badge sf-badge-neutral tabular-nums">${t.pts} pts</span>
+            <button type="button" class="btn btn-xs btn-sf-ghost p-1 text-slate-400" onclick="deleteTask('${t.id}')" title="Delete">
+              <i data-lucide="x" style="width: 12px; height: 12px;"></i>
+            </button>
+          </div>
+        </div>
+        <div class="fw-semibold text-slate-900 small mb-1">${esc(t.title)}</div>
+        ${t.desc ? `<p class="text-slate-500 mb-3" style="font-size: 0.78rem;">${esc(t.desc)}</p>` : '<div class="mb-2"></div>'}
+        <div class="d-flex justify-content-between align-items-center pt-2 border-top border-subtle">
+          <div class="sf-avatar" style="width: 24px; height: 24px; font-size: 0.65rem;">${esc(t.owner)}</div>
+          <div class="d-flex gap-1">
+            ${idx > 0 ? `<button type="button" class="btn-sf-outline btn-xs" onclick="stepTask('${t.id}', -1)" title="Move left">&larr;</button>` : ''}
+            ${idx < COLS.length - 1 ? `<button type="button" class="btn-sf-primary btn-xs" onclick="stepTask('${t.id}', 1)" title="Move right">Move &rarr;</button>` : ''}
+          </div>
+        </div>
+      </div>
+    `).join('');
+  });
+
+  if (window.lucide) lucide.createIcons();
+}
+
+function dragStart(e, id) {
+  dragId = id;
+  e.dataTransfer.effectAllowed = 'move';
+}
+
+function allowDrop(e) {
+  e.preventDefault();
+}
+
+function dropTask(e, targetCol) {
+  e.preventDefault();
+  if (!dragId) return;
+  const item = tasks.find(t => t.id === dragId);
+  if (item && item.col !== targetCol) {
+    item.col = targetCol;
+    saveTasks();
+    renderBoard();
+  }
+  dragId = null;
+}
+
+function stepTask(id, delta) {
+  const item = tasks.find(t => t.id === id);
+  if (!item) return;
+  const next = COLS[COLS.indexOf(item.col) + delta];
+  if (!next) return;
+  item.col = next;
+  saveTasks();
+  renderBoard();
+}
+
+function deleteTask(id) {
+  tasks = tasks.filter(t => t.id !== id);
+  saveTasks();
+  renderBoard();
+}
+
+function toggleTaskForm() {
+  const card = document.getElementById('newTaskCard');
+  card.classList.toggle('d-none');
+  if (!card.classList.contains('d-none')) {
+    document.getElementById('taskTitleInput').focus();
+  }
+}
+
+function createTask(e) {
+  e.preventDefault();
+  const title = document.getElementById('taskTitleInput').value.trim();
+  const desc = document.getElementById('taskDescInput').value.trim();
+  const pts = parseInt(document.getElementById('taskPtsInput').value, 10) || 5;
+  if (!title) return;
+
+  const user = ShipInternsAPI.auth.getUser();
+  const owner = user?.name
+    ? user.name.trim().split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase()
+    : 'DA';
+
+  tasks.unshift({
+    id: 't_' + Date.now(),
+    code: `TASK-4.${tasks.length + 1}`,
+    title,
+    desc,
+    pts,
+    owner,
+    col: 'backlog'
+  });
+
+  saveTasks();
+  renderBoard();
+  e.target.reset();
+  toggleTaskForm();
+  ShipInternsUI.showToast('Task added to Backlog.', 'success', 'Added');
+}
+
+function resetBoard() {
+  tasks = structuredClone(DEFAULT_TASKS);
+  saveTasks();
+  renderBoard();
+  ShipInternsUI.showToast('Board reset to Sprint 4 defaults.', 'info', 'Reset');
+}
+
+loadTasks();
+renderBoard();
 </script>
 {% endblock %}

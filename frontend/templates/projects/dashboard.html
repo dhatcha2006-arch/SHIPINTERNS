@@ -1,132 +1,123 @@
 {% extends "base_app.html" %}
 
-{% block title %}Live Supervised Project | ShipInterns{% endblock %}
+{% block title %}Live Project | ShipInterns{% endblock %}
 
 {% block content %}
-<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+<div class="sf-page-header">
   <div>
-    <div class="d-flex align-items-center gap-2 mb-1">
-      <span class="sf-badge sf-badge-primary">Live Production Project</span>
-      <span class="text-slate-400">•</span>
-      <span class="text-slate-500 small">Enterprise Squad 04</span>
-    </div>
-    <h1 class="h3 fw-bold text-slate-900 mb-0">Microservices Event Bus & Notification Fleet</h1>
+    <h1 class="sf-page-title">Live Project</h1>
+    <p class="sf-page-subtitle">Squad 04 &middot; Event Bus &amp; Notification Service</p>
   </div>
   <div class="d-flex align-items-center gap-2">
-    <a href="{{ url_for('project_tasks') }}" class="btn-sf-primary">
-      <i data-lucide="kanban" style="width: 16px; height: 16px;"></i>
-      <span>Sprint Kanban Board</span>
+    <a href="{{ url_for('project_tasks') }}" class="btn-sf-secondary">
+      <i data-lucide="kanban" style="width: 15px; height: 15px;"></i>
+      <span>Kanban Board</span>
     </a>
-    <a href="{{ url_for('github_submit') }}" class="btn-sf-secondary">
-      <i data-lucide="git-pull-request" style="width: 16px; height: 16px;"></i>
-      <span>Submit GitHub PR</span>
+    <a href="{{ url_for('github_submit') }}" class="btn-sf-primary">
+      <i data-lucide="git-pull-request" style="width: 15px; height: 15px;"></i>
+      <span>Submit PR</span>
     </a>
   </div>
 </div>
 
-<!-- Project Overview Bar -->
-<div class="sf-card p-4 bg-white border mb-4">
-  <div class="row g-4 align-items-center">
-    <div class="col-lg-8">
-      <h2 class="h5 fw-bold text-slate-900 mb-2">Project Architecture & Objective</h2>
-      <p class="text-slate-600 small mb-3">
-        Engineered for a high-volume payment processing system. Interns collaborate across multi-service repos with automated GitHub Actions CI test runs, Docker Compose test environments, and Redis pub/sub channels.
-      </p>
-      <div class="d-flex flex-wrap gap-4 text-slate-500 small">
-        <div><i data-lucide="git-branch" class="me-1 text-primary" style="width: 14px;"></i> Base Branch: <code>main</code></div>
-        <div><i data-lucide="check-circle" class="me-1 text-success" style="width: 14px;"></i> CI Passing: 42/42 Tests</div>
-        <div><i data-lucide="users" class="me-1 text-primary" style="width: 14px;"></i> Squad: 8 Intern Engineers</div>
-        <div><i data-lucide="user-check" class="me-1 text-primary" style="width: 14px;"></i> Supervisor: Sarah Jenkins</div>
-      </div>
+<!-- 4 Clean KPI Cards -->
+<div class="row g-3 mb-4">
+  <div class="col-sm-6 col-xl-3">
+    <div class="sf-stat-card">
+      <div class="sf-stat-label">Sprint Progress</div>
+      <div class="sf-stat-value">76%</div>
+      <div class="sf-progress-bar my-1"><div class="sf-progress-fill" style="width: 76%;"></div></div>
+      <div class="sf-stat-meta text-slate-500">12 / 16 points done</div>
     </div>
-    <div class="col-lg-4 text-lg-end">
-      <div class="p-3 bg-slate-50 border rounded-2 text-start">
-        <div class="d-flex justify-content-between small text-slate-600 mb-1">
-          <span>Sprint 4 Burndown</span>
-          <span class="fw-bold tabular-nums">76%</span>
-        </div>
-        <div class="sf-progress-bar mb-2">
-          <div class="sf-progress-fill" style="width: 76%;"></div>
-        </div>
-        <div class="text-slate-400 small" style="font-size: 0.75rem;">12 of 16 Story Points Completed</div>
-      </div>
+  </div>
+  <div class="col-sm-6 col-xl-3">
+    <div class="sf-stat-card">
+      <div class="sf-stat-label">CI Checks</div>
+      <div class="sf-stat-value text-success">42<span class="sf-stat-unit">/ 42</span></div>
+      <div class="sf-stat-meta text-success">All tests passing</div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-xl-3">
+    <div class="sf-stat-card">
+      <div class="sf-stat-label">Squad Size</div>
+      <div class="sf-stat-value">8</div>
+      <div class="sf-stat-meta text-slate-500">Lead: Sarah Jenkins</div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-xl-3">
+    <div class="sf-stat-card">
+      <div class="sf-stat-label">Open PRs</div>
+      <div class="sf-stat-value">2</div>
+      <div class="sf-stat-meta text-slate-500">Base branch: main</div>
     </div>
   </div>
 </div>
 
-<!-- Project Metrics & Squad Feed -->
 <div class="row g-4">
   <div class="col-lg-8">
-    <div class="sf-card bg-white border mb-4">
+    <div class="sf-card mb-0">
       <div class="sf-card-header">
-        <h2 class="h6 fw-bold text-slate-900 mb-0">Active Project Repositories</h2>
+        <h2>Repositories</h2>
+        <span class="sf-badge sf-badge-neutral">3 repos</span>
       </div>
-      <div class="sf-card-body p-0">
-        <div class="sf-table-wrapper border-0">
-          <table class="sf-table">
-            <thead>
-              <tr>
-                <th>Service Repository</th>
-                <th>Tech Stack</th>
-                <th>Open PRs</th>
-                <th>Last Commit</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>
-                  <div class="fw-semibold text-slate-900">shipinterns/order-service</div>
-                  <div class="text-slate-400 small">Core order processing API</div>
-                </td>
-                <td><span class="sf-badge sf-badge-neutral">Python Flask • Postgres</span></td>
-                <td><span class="sf-badge sf-badge-warning">2 Open PRs</span></td>
-                <td class="tabular-nums text-slate-500 small">2 hours ago</td>
-              </tr>
-              <tr>
-                <td>
-                  <div class="fw-semibold text-slate-900">shipinterns/worker-fleet</div>
-                  <div class="text-slate-400 small">Celery asynchronous tasks</div>
-                </td>
-                <td><span class="sf-badge sf-badge-neutral">Celery • Redis</span></td>
-                <td><span class="sf-badge sf-badge-success">1 Merged</span></td>
-                <td class="tabular-nums text-slate-500 small">Yesterday</td>
-              </tr>
-              <tr>
-                <td>
-                  <div class="fw-semibold text-slate-900">shipinterns/infra-compose</div>
-                  <div class="text-slate-400 small">Local test harness & telemetry</div>
-                </td>
-                <td><span class="sf-badge sf-badge-neutral">Docker • Prometheus</span></td>
-                <td><span class="sf-badge sf-badge-neutral">All Merged</span></td>
-                <td class="tabular-nums text-slate-500 small">3 days ago</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
+      <div class="table-responsive">
+        <table class="sf-table">
+          <thead>
+            <tr>
+              <th>Repository</th>
+              <th>Stack</th>
+              <th>PRs</th>
+              <th class="text-end">Updated</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <div class="fw-semibold text-slate-900">order-service</div>
+                <div class="text-slate-500" style="font-size: 0.78rem;">Order processing API</div>
+              </td>
+              <td><span class="sf-badge sf-badge-neutral">Flask &middot; Postgres</span></td>
+              <td><span class="sf-badge sf-badge-warning">2 open</span></td>
+              <td class="text-end text-slate-500 small text-nowrap">2h ago</td>
+            </tr>
+            <tr>
+              <td>
+                <div class="fw-semibold text-slate-900">worker-fleet</div>
+                <div class="text-slate-500" style="font-size: 0.78rem;">Background task queue</div>
+              </td>
+              <td><span class="sf-badge sf-badge-neutral">Celery &middot; Redis</span></td>
+              <td><span class="sf-badge sf-badge-success">1 merged</span></td>
+              <td class="text-end text-slate-500 small text-nowrap">Yesterday</td>
+            </tr>
+            <tr>
+              <td>
+                <div class="fw-semibold text-slate-900">infra-compose</div>
+                <div class="text-slate-500" style="font-size: 0.78rem;">Local Docker setup</div>
+              </td>
+              <td><span class="sf-badge sf-badge-neutral">Docker &middot; Prometheus</span></td>
+              <td><span class="sf-badge sf-badge-neutral">Clean</span></td>
+              <td class="text-end text-slate-500 small text-nowrap">3d ago</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </div>
   </div>
 
   <div class="col-lg-4">
-    <div class="sf-card p-4 bg-white border">
-      <h3 class="h6 fw-bold text-slate-900 mb-3">Sprint Retrospective Sync</h3>
+    <div class="sf-card p-4 mb-0">
+      <h3 class="h6 fw-semibold text-slate-900 mb-3">Team Standup</h3>
       <div class="d-flex align-items-center gap-3 mb-3">
-        <div class="p-2 bg-primary-50 text-primary rounded-circle">
-          <i data-lucide="video" style="width: 20px; height: 20px;"></i>
-        </div>
+        <div class="sf-avatar"><i data-lucide="video" style="width: 15px; height: 15px;"></i></div>
         <div>
-          <div class="fw-semibold text-slate-900 small">Weekly Standup Sync</div>
-          <div class="text-slate-400 small">Today • 4:30 PM UTC</div>
+          <div class="fw-semibold text-slate-900 small">Weekly Review</div>
+          <div class="text-slate-500" style="font-size: 0.78rem;">Today &middot; 4:30 PM</div>
         </div>
       </div>
-      <a href="{{ url_for('zoom_meet') }}" class="btn-sf-primary btn-sm w-100 mb-2">
-        <i data-lucide="video" style="width: 14px; height: 14px;"></i>
-        <span>Join Zoom Virtual Room</span>
-      </a>
-      <a href="{{ url_for('google_meet') }}" class="btn-sf-secondary btn-sm w-100">
-        <i data-lucide="calendar" style="width: 14px; height: 14px;"></i>
-        <span>Google Meet Alternative</span>
-      </a>
+      <div class="d-flex flex-column gap-2">
+        <a href="{{ url_for('google_meet') }}" class="btn-sf-primary btn-sm w-100">Join Google Meet</a>
+        <a href="{{ url_for('zoom_meet') }}" class="btn-sf-secondary btn-sm w-100">Open Zoom Room</a>
+      </div>
     </div>
   </div>
 </div>
