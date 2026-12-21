@@ -1,105 +1,49 @@
 {% extends "base_app.html" %}
 
-{% block title %}Examination Engine | ShipInterns{% endblock %}
+{% block title %}Quiz | ShipInterns{% endblock %}
 
 {% block content %}
-<div class="container py-2" style="max-width: 900px;">
-  <!-- Exam Top Bar -->
-  <div class="sf-card p-3 bg-white border mb-4">
-    <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3">
+<div class="mx-auto" style="max-width: 820px;">
+  <div class="sf-card p-3 mb-3">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
       <div>
-        <div class="d-flex align-items-center gap-2 mb-1">
-          <span class="sf-badge sf-badge-primary">Timed Examination</span>
-          <span class="text-slate-400">•</span>
-          <span class="text-slate-500 small">Sprint 4: Distributed Systems & Security</span>
-        </div>
-        <h1 class="h5 fw-bold text-slate-900 mb-0">Mid-Sprint Technical Assessment (5 Questions)</h1>
+        <h1 class="h5 fw-bold text-slate-900 mb-0">Sprint 4 Quiz</h1>
+        <div class="text-slate-500 small">5 questions &middot; Distributed Systems</div>
       </div>
       <div class="d-flex align-items-center gap-3">
         <div class="text-end">
-          <div class="text-slate-400 small" style="font-size: 0.75rem;">Time Remaining</div>
-          <div class="fs-5 fw-bold text-danger tabular-nums font-monospace" id="examCountdown">28:45</div>
+          <div class="text-slate-500" style="font-size: 0.72rem;">Time left</div>
+          <div class="fw-bold text-danger tabular-nums" id="examCountdown">28:45</div>
         </div>
-        <button class="btn-sf-primary btn-sm px-3" onclick="finishExam()">
-          <span>Submit Exam</span>
-        </button>
+        <button class="btn-sf-primary btn-sm" onclick="finishExam()">Submit Quiz</button>
       </div>
     </div>
   </div>
 
-  <!-- Question Index Navigator Pills -->
-  <div class="sf-card p-3 bg-white border mb-4">
-    <div class="d-flex justify-content-between align-items-center">
-      <span class="text-slate-500 small fw-medium">Question Navigator:</span>
-      <div class="d-flex gap-2" id="questionPillList">
-        <button class="btn btn-sm btn-primary rounded-circle p-0" style="width: 32px; height: 32px;" onclick="goToQuestion(1)">1</button>
-        <button class="btn btn-sm btn-outline-secondary rounded-circle p-0" style="width: 32px; height: 32px;" onclick="goToQuestion(2)">2</button>
-        <button class="btn btn-sm btn-outline-secondary rounded-circle p-0" style="width: 32px; height: 32px;" onclick="goToQuestion(3)">3</button>
-        <button class="btn btn-sm btn-outline-secondary rounded-circle p-0" style="width: 32px; height: 32px;" onclick="goToQuestion(4)">4</button>
-        <button class="btn btn-sm btn-outline-secondary rounded-circle p-0" style="width: 32px; height: 32px;" onclick="goToQuestion(5)">5</button>
-      </div>
-      <span class="sf-badge sf-badge-success" id="answeredCountBadge">1 of 5 Answered</span>
+  <div class="sf-card p-3 mb-3">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+      <div class="d-flex gap-2" id="questionPillList"></div>
+      <span class="sf-badge sf-badge-success tabular-nums" id="answeredCountBadge">0 / 5 answered</span>
     </div>
   </div>
 
-  <!-- Active Question Card -->
-  <div class="sf-card p-4 p-md-5 bg-white border mb-4">
+  <div class="sf-card p-4 mb-0">
     <div class="d-flex justify-content-between align-items-center mb-3">
-      <span class="sf-badge sf-badge-neutral">Question 1 of 5 • Multiple Choice</span>
-      <span class="text-slate-400 small">Weight: 20 Points</span>
+      <span class="sf-badge sf-badge-neutral" id="questionNumberLabel">Question 1 of 5</span>
+      <span class="text-slate-500 small tabular-nums">20 pts</span>
     </div>
 
-    <h2 class="h6 fw-bold text-slate-900 mb-3" style="line-height: 1.5;">
-      In an asynchronous microservices topology deploying Celery with Redis as a broker, what is the primary consequence of configuring <code>CELERY_ACKS_LATE = True</code>?
-    </h2>
+    <h2 class="h6 fw-semibold text-slate-900 mb-4" id="questionPrompt" style="line-height: 1.55;"></h2>
 
-    <div class="d-flex flex-column gap-3 mb-4">
-      <label class="p-3 border rounded-2 d-flex align-items-start gap-3 bg-slate-50 cursor-pointer">
-        <input class="form-check-input mt-1" type="radio" name="q1" value="A">
-        <div>
-          <strong class="text-slate-900 small d-block mb-1">Option A:</strong>
-          <span class="text-slate-600 small">Tasks are acknowledged before execution, increasing throughput at the risk of losing tasks if the worker crashes midway.</span>
-        </div>
-      </label>
+    <div class="d-flex flex-column gap-2 mb-4" id="optionsList"></div>
 
-      <label class="p-3 border rounded-2 d-flex align-items-start gap-3 bg-white cursor-pointer hover-bg-slate-50">
-        <input class="form-check-input mt-1" type="radio" name="q1" value="B" checked>
-        <div>
-          <strong class="text-slate-900 small d-block mb-1">Option B (Recommended Architecture):</strong>
-          <span class="text-slate-600 small">Tasks are acknowledged only after the execution completes successfully. If a worker terminates abnormally, the broker re-queues the message to another worker.</span>
-        </div>
-      </label>
-
-      <label class="p-3 border rounded-2 d-flex align-items-start gap-3 bg-white cursor-pointer hover-bg-slate-50">
-        <input class="form-check-input mt-1" type="radio" name="q1" value="C">
-        <div>
-          <strong class="text-slate-900 small d-block mb-1">Option C:</strong>
-          <span class="text-slate-600 small">Tasks are automatically dropped if they take longer than 30 seconds to execute.</span>
-        </div>
-      </label>
-
-      <label class="p-3 border rounded-2 d-flex align-items-start gap-3 bg-white cursor-pointer hover-bg-slate-50">
-        <input class="form-check-input mt-1" type="radio" name="q1" value="D">
-        <div>
-          <strong class="text-slate-900 small d-block mb-1">Option D:</strong>
-          <span class="text-slate-600 small">Redis disables persistence and runs entirely in memory without writing to AOF files.</span>
-        </div>
-      </label>
-    </div>
-
-    <div class="d-flex justify-content-between align-items-center pt-3 border-top">
-      <button class="btn-sf-secondary" disabled>
-        <i data-lucide="arrow-left" style="width: 14px; height: 14px;"></i>
-        <span>Previous</span>
-      </button>
-      <button class="btn-sf-ghost text-warning" onclick="ShipInternsUI.showToast('Question 1 flagged for review.', 'warning', 'Flagged')">
+    <div class="d-flex justify-content-between align-items-center pt-3 border-top border-subtle">
+      <button class="btn-sf-secondary btn-sm" id="prevBtn" onclick="stepQuestion(-1)">Previous</button>
+      <button class="btn-sf-ghost btn-sm" id="flagBtn" onclick="toggleFlag()">
         <i data-lucide="flag" style="width: 14px; height: 14px;"></i>
-        <span>Flag Question</span>
+        <span>Flag</span>
       </button>
-      <button class="btn-sf-primary px-3" onclick="goToQuestion(2)">
-        <span>Next Question</span>
-        <i data-lucide="arrow-right" style="width: 14px; height: 14px;"></i>
-      </button>
+      <button class="btn-sf-primary btn-sm" id="nextBtn" onclick="stepQuestion(1)">Next &rarr;</button>
     </div>
   </div>
 </div>
@@ -107,17 +51,147 @@
 
 {% block extra_scripts %}
 <script>
-function goToQuestion(qNum) {
-  ShipInternsUI.showToast(`Navigated to Question ${qNum}`, 'info', 'Exam Navigator');
+const QUESTIONS = [
+  {
+    prompt: 'What happens when you set CELERY_ACKS_LATE = True with a Redis broker?',
+    options: [
+      'Tasks are acknowledged before execution begins.',
+      'Tasks are acknowledged only after completion; crashed tasks get re-queued.',
+      'Tasks automatically expire after 30 seconds.',
+      'Redis disables persistence and drops AOF files.'
+    ],
+    answer: 1
+  },
+  {
+    prompt: 'Why is PgBouncer transaction pooling used in front of PostgreSQL for Gunicorn workers?',
+    options: [
+      'It compiles Python code into native SQL.',
+      'It multiplexes many short client transactions over fewer server connections.',
+      'It replaces the need for database indexes.',
+      'It disables ACID transactions for speed.'
+    ],
+    answer: 1
+  },
+  {
+    prompt: 'Which HTTP status code best indicates a client has exceeded a token bucket rate limit?',
+    options: [
+      '401 Unauthorized',
+      '404 Not Found',
+      '429 Too Many Requests',
+      '502 Bad Gateway'
+    ],
+    answer: 2
+  },
+  {
+    prompt: 'What does pool_pre_ping=True do in SQLAlchemy?',
+    options: [
+      'Checks that a pooled connection is alive before handing it to a request.',
+      'Automatically creates missing database tables on startup.',
+      'Encrypts query parameters with AES-256.',
+      'Runs EXPLAIN ANALYZE on every SELECT query.'
+    ],
+    answer: 0
+  },
+  {
+    prompt: 'In a sliding token bucket rate limiter, when should tokens be refilled?',
+    options: [
+      'Only once at midnight UTC.',
+      'Lazily on each incoming request using elapsed time since last update.',
+      'Every time a database migration runs.',
+      'Only when the bucket hits zero.'
+    ],
+    answer: 1
+  }
+];
+
+let currentIndex = 0;
+const selected = new Array(QUESTIONS.length).fill(null);
+const flagged = new Set();
+let remainingSec = 28 * 60 + 45;
+
+function renderQuiz() {
+  const q = QUESTIONS[currentIndex];
+  document.getElementById('questionNumberLabel').textContent = `Question ${currentIndex + 1} of ${QUESTIONS.length}`;
+  document.getElementById('questionPrompt').textContent = q.prompt;
+
+  const optsEl = document.getElementById('optionsList');
+  optsEl.innerHTML = q.options.map((opt, idx) => {
+    const isChecked = selected[currentIndex] === idx;
+    return `
+      <label class="p-3 border ${isChecked ? 'border-primary bg-slate-50' : 'border-subtle'} rounded-3 d-flex align-items-start gap-3 hover-bg-slate-50 cursor-pointer">
+        <input class="form-check-input mt-1" type="radio" name="quizOpt" ${isChecked ? 'checked' : ''} onchange="selectOption(${idx})">
+        <span class="small ${isChecked ? 'text-slate-900 fw-medium' : 'text-slate-700'}">${opt}</span>
+      </label>
+    `;
+  }).join('');
+
+  const pillsEl = document.getElementById('questionPillList');
+  pillsEl.innerHTML = QUESTIONS.map((_, idx) => {
+    const isCurrent = idx === currentIndex;
+    const isAnswered = selected[idx] !== null;
+    const isFlagged = flagged.has(idx);
+    let cls = 'btn-outline-secondary';
+    if (isCurrent) cls = 'btn-primary';
+    else if (isFlagged) cls = 'btn-warning';
+    else if (isAnswered) cls = 'btn-success';
+    return `<button type="button" class="btn btn-sm ${cls} rounded-circle" style="width: 32px; height: 32px;" onclick="goToQuestion(${idx})">${idx + 1}</button>`;
+  }).join('');
+
+  const answeredCount = selected.filter(v => v !== null).length;
+  document.getElementById('answeredCountBadge').textContent = `${answeredCount} / ${QUESTIONS.length} answered`;
+
+  document.getElementById('prevBtn').disabled = currentIndex === 0;
+  const nextBtn = document.getElementById('nextBtn');
+  if (currentIndex === QUESTIONS.length - 1) {
+    nextBtn.textContent = 'Finish';
+    nextBtn.onclick = finishExam;
+  } else {
+    nextBtn.innerHTML = 'Next &rarr;';
+    nextBtn.onclick = () => stepQuestion(1);
+  }
+
+  document.getElementById('flagBtn').classList.toggle('text-warning', flagged.has(currentIndex));
+}
+
+function selectOption(idx) {
+  selected[currentIndex] = idx;
+  renderQuiz();
+}
+
+function goToQuestion(idx) {
+  currentIndex = idx;
+  renderQuiz();
+}
+
+function stepQuestion(delta) {
+  const next = currentIndex + delta;
+  if (next >= 0 && next < QUESTIONS.length) {
+    currentIndex = next;
+    renderQuiz();
+  }
+}
+
+function toggleFlag() {
+  if (flagged.has(currentIndex)) flagged.delete(currentIndex);
+  else flagged.add(currentIndex);
+  renderQuiz();
 }
 
 function finishExam() {
-  if (confirm('Are you ready to submit your exam responses for mentor evaluation?')) {
-    ShipInternsUI.showToast('Exam submitted successfully! Score: 95/100 (Pass with Distinction).', 'success', 'Exam Evaluated');
-    setTimeout(() => {
-      window.location.href = '/student/assignments';
-    }, 1200);
-  }
+  const score = selected.reduce((sum, ans, idx) => sum + (ans === QUESTIONS[idx].answer ? 20 : 0), 0);
+  ShipInternsUI.showToast(`Quiz submitted. Score: ${score} / 100.`, score >= 60 ? 'success' : 'warning', 'Submitted');
+  setTimeout(() => { window.location.href = '/student/assignments'; }, 1000);
 }
+
+setInterval(() => {
+  if (remainingSec > 0) {
+    remainingSec--;
+    const m = String(Math.floor(remainingSec / 60)).padStart(2, '0');
+    const s = String(remainingSec % 60).padStart(2, '0');
+    document.getElementById('examCountdown').textContent = `${m}:${s}`;
+  }
+}, 1000);
+
+renderQuiz();
 </script>
 {% endblock %}
