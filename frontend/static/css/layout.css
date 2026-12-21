@@ -1,10 +1,6 @@
 /* ==========================================================================
-   ShipInterns Layout & Shell Architecture
-   ========================================================================== */
-
-/* ==========================================================================
-   ShipInterns Layout & Shell Architecture
-   Floating Pill Header (Juspay Design Reference)
+   ShipInterns Layout & Shell Styles
+   Floating public header, footer, and app sidebar shell
    ========================================================================== */
 
 /* Public Shell & Floating Header Wrapper */
@@ -304,14 +300,6 @@
   color: #ffffff;
 }
 
-/* Legacy compatibility classes */
-.sf-public-navbar {
-  display: none;
-}
-.sf-nav-link {
-  display: none;
-}
-
 /* Public Footer (Pitch-Black Dark Shell matching floating pill navbar) */
 .sf-public-footer {
   background: #090a0f !important;
@@ -381,11 +369,25 @@
 }
 
 .sf-sidebar-header {
-  height: 68px;
+  height: 64px;
   padding: 0 var(--sf-space-5);
   display: flex;
   align-items: center;
   border-bottom: 1px solid var(--sf-border-subtle);
+}
+
+.sf-brand-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--sf-slate-900);
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+.sf-brand-logo:hover {
+  color: var(--sf-slate-900);
 }
 
 .sf-sidebar-body {
@@ -407,28 +409,31 @@
 .sf-sidebar-item {
   display: flex;
   align-items: center;
-  gap: var(--sf-space-3);
-  padding: 9px 12px;
-  color: var(--sf-text-secondary);
+  gap: 10px;
+  padding: 8px 12px;
+  color: #475569;
   font-size: 0.875rem;
   font-weight: 500;
-  border-radius: var(--sf-radius-md);
+  border-radius: 8px;
   margin-bottom: 2px;
-  transition: all 0.15s ease;
+  transition: background-color 0.12s ease, color 0.12s ease;
+  text-decoration: none;
+  white-space: nowrap;
 }
 .sf-sidebar-item:hover {
-  background-color: var(--sf-slate-100);
-  color: var(--sf-slate-900);
+  background-color: #f1f5f9;
+  color: #0f172a;
 }
 .sf-sidebar-item.active {
-  background-color: var(--sf-primary-100);
-  color: #854d0e;
-  font-weight: 600;
+  background-color: #0f172a;
+  color: #ffffff;
+  font-weight: 500;
 }
 .sf-sidebar-item i, .sf-sidebar-item svg {
-  width: 18px;
-  height: 18px;
+  width: 17px;
+  height: 17px;
   stroke-width: 1.75;
+  flex-shrink: 0;
 }
 
 .sf-main-wrapper {
@@ -437,16 +442,18 @@
   display: flex;
   flex-direction: column;
   min-height: 100vh;
+  min-width: 0;
 }
 
 .sf-topbar {
-  height: 68px;
+  height: 64px;
   background-color: var(--sf-bg-surface);
   border-bottom: 1px solid var(--sf-border-subtle);
   padding: 0 var(--sf-space-6);
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 16px;
   position: sticky;
   top: 0;
   z-index: 1010;
@@ -454,8 +461,8 @@
 
 .sf-page-content {
   flex: 1;
-  padding: var(--sf-space-6);
-  max-width: 1536px;
+  padding: 28px 32px;
+  max-width: 1440px;
   width: 100%;
   margin: 0 auto;
 }
