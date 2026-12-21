@@ -101,9 +101,15 @@
         </a>
 
         <!-- Portal / Sign In Button -->
+        {% if is_logged_in %}
+        <a href="{{ url_for(dashboard_endpoint) }}" class="sf-pill-login d-none d-md-inline-flex">
+          Dashboard
+        </a>
+        {% else %}
         <a href="{{ url_for('login') }}" class="sf-pill-login d-none d-md-inline-flex">
           Sign In
         </a>
+        {% endif %}
 
         <!-- Mobile Menu Toggle Button -->
         <button class="sf-mobile-toggle d-lg-none" type="button" id="sfMobileNavToggle" aria-label="Toggle navigation">
@@ -122,10 +128,14 @@
         <a href="{{ url_for('student_courses') }}" class="sf-mobile-link">Courses</a>
         <a href="{{ url_for('about') }}" class="sf-mobile-link">About</a>
         <a href="{{ url_for('careers') }}" class="sf-mobile-link">Careers</a>
-        <a href="{{ url_for('contact') }}" class="sf-mobile-link text-primary fw-semibold">Contact us ›</a>
+        <a href="{{ url_for('contact') }}" class="sf-mobile-link text-warning fw-semibold">Contact us &rsaquo;</a>
         <div class="border-top border-secondary my-2 pt-2 d-flex gap-2">
+          {% if is_logged_in %}
+          <a href="{{ url_for(dashboard_endpoint) }}" class="btn btn-sm btn-primary w-100">Go to Dashboard</a>
+          {% else %}
           <a href="{{ url_for('login') }}" class="btn btn-sm btn-outline-light w-50">Log In</a>
           <a href="{{ url_for('register') }}" class="btn btn-sm btn-primary w-50">Apply Now</a>
+          {% endif %}
         </div>
       </div>
     </div>

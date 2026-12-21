@@ -1,17 +1,17 @@
 <aside class="sf-sidebar">
   <div class="sf-sidebar-header justify-content-between">
-    <a href="{{ url_for('home') }}" class="sf-brand-logo">
-      <img src="{{ url_for('static', filename='images/logo.png') }}" alt="ShipInterns" class="sf-brand-logo-img">
+    <a href="{{ url_for(dashboard_endpoint) }}" class="sf-brand-logo" title="Go to Dashboard">
+      <img src="{{ url_for('static', filename='images/logo.png') }}" alt="ShipInterns" class="sf-brand-logo-img" style="width: 32px; height: 32px; border-radius: 8px;">
       <span>ShipInterns</span>
     </a>
-    <button class="btn btn-sm btn-ghost d-lg-none" onclick="ShipInternsUI.toggleSidebar()">
-      <i data-lucide="x"></i>
+    <button class="btn btn-sm btn-sf-ghost d-lg-none" onclick="ShipInternsUI.toggleSidebar()" aria-label="Close sidebar">
+      <i data-lucide="x" style="width: 18px; height: 18px;"></i>
     </button>
   </div>
 
   <div class="sf-sidebar-body">
-    <!-- STUDENT SECTION -->
-    <div class="sf-sidebar-section-title">Student Learning</div>
+    <!-- LEARNING -->
+    <div class="sf-sidebar-section-title">Learning</div>
     <a href="{{ url_for('student_dashboard') }}" class="sf-sidebar-item {% if request.endpoint == 'student_dashboard' %}active{% endif %}">
       <i data-lucide="layout-dashboard"></i>
       <span>Dashboard</span>
@@ -26,7 +26,7 @@
     </a>
     <a href="{{ url_for('student_courses') }}" class="sf-sidebar-item {% if 'courses' in request.endpoint or 'lesson' in request.endpoint %}active{% endif %}">
       <i data-lucide="book-open"></i>
-      <span>Curriculum</span>
+      <span>Courses</span>
     </a>
     <a href="{{ url_for('student_assignments') }}" class="sf-sidebar-item {% if 'assignment' in request.endpoint %}active{% endif %}">
       <i data-lucide="file-check"></i>
@@ -34,37 +34,41 @@
     </a>
     <a href="{{ url_for('student_coding_assessment') }}" class="sf-sidebar-item {% if request.endpoint == 'student_coding_assessment' %}active{% endif %}">
       <i data-lucide="terminal"></i>
-      <span>Code Assessment</span>
+      <span>Coding Lab</span>
     </a>
     <a href="{{ url_for('student_quiz') }}" class="sf-sidebar-item {% if request.endpoint == 'student_quiz' %}active{% endif %}">
       <i data-lucide="help-circle"></i>
-      <span>Quizzes & Exams</span>
+      <span>Quizzes</span>
     </a>
 
-    <!-- WORK & SUPERVISION -->
-    <div class="sf-sidebar-section-title">Internship & Project</div>
-    <a href="{{ url_for('project_dashboard') }}" class="sf-sidebar-item {% if 'project' in request.endpoint %}active{% endif %}">
-      <i data-lucide="kanban"></i>
+    <!-- WORKSPACE -->
+    <div class="sf-sidebar-section-title">Workspace</div>
+    <a href="{{ url_for('project_dashboard') }}" class="sf-sidebar-item {% if request.endpoint == 'project_dashboard' or request.endpoint == 'github_submit' %}active{% endif %}">
+      <i data-lucide="folder-git-2"></i>
       <span>Live Project</span>
+    </a>
+    <a href="{{ url_for('project_tasks') }}" class="sf-sidebar-item {% if request.endpoint == 'project_tasks' %}active{% endif %}">
+      <i data-lucide="check-square"></i>
+      <span>Task Board</span>
     </a>
     <a href="{{ url_for('student_daily_report') }}" class="sf-sidebar-item {% if request.endpoint == 'student_daily_report' %}active{% endif %}">
       <i data-lucide="clipboard-list"></i>
-      <span>Daily Standup (DWR)</span>
+      <span>Daily Reports</span>
     </a>
     <a href="{{ url_for('student_attendance') }}" class="sf-sidebar-item {% if request.endpoint == 'student_attendance' %}active{% endif %}">
       <i data-lucide="calendar-check"></i>
       <span>Attendance</span>
     </a>
-    <a href="{{ url_for('zoom_meet') }}" class="sf-sidebar-item {% if request.endpoint == 'zoom_meet' or request.endpoint == 'google_meet' %}active{% endif %}">
+    <a href="{{ url_for('google_meet') }}" class="sf-sidebar-item {% if request.endpoint == 'zoom_meet' or request.endpoint == 'google_meet' %}active{% endif %}">
       <i data-lucide="video"></i>
-      <span>Live Sessions</span>
+      <span>Meetings</span>
     </a>
     <a href="{{ url_for('student_evaluations') }}" class="sf-sidebar-item {% if request.endpoint == 'student_evaluations' %}active{% endif %}">
       <i data-lucide="award"></i>
       <span>Evaluations</span>
     </a>
 
-    <!-- MENTOR & ADMIN SWITCHERS -->
+    <!-- PORTALS -->
     <div class="sf-sidebar-section-title">Portals</div>
     <a href="{{ url_for('mentor_dashboard') }}" class="sf-sidebar-item {% if 'mentor' in request.endpoint %}active{% endif %}">
       <i data-lucide="shield"></i>
@@ -81,7 +85,7 @@
   </div>
 
   <div class="p-3 border-top border-subtle">
-    <a href="{{ url_for('certificate_view', cert_id='SF-2026-88412') }}" class="sf-sidebar-item text-primary">
+    <a href="{{ url_for('certificate_view', cert_id='SF-2026-88412') }}" class="sf-sidebar-item">
       <i data-lucide="file-badge"></i>
       <span>My Certificate</span>
     </a>
