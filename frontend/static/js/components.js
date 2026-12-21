@@ -1,90 +1,61 @@
-/**
- * ShipInterns UI Interactive Components Library
- * Handles alerts, toast system, mobile sidebar toggle and modals
- */
-
+// Shared UI helpers: toasts, mobile sidebar toggle, and user hydration
 const ShipInternsUI = {
-  // Toast Notification System
   showToast(message, type = 'info', title = '') {
     const container = document.getElementById('sfToastContainer');
     if (!container) return;
 
-    const toastId = 'toast_' + Math.random().toString(36).substring(2, 9);
-    const borderClass = type === 'success' ? 'border-success' : type === 'danger' ? 'border-danger' : 'border-primary';
-    const iconName = type === 'success' ? 'check-circle' : type === 'danger' ? 'alert-circle' : 'info';
+    const accent = type === 'success' ? 'success' : type === 'danger' ? 'danger' : 'primary';
+    const icon = type === 'success' ? 'check-circle' : type === 'danger' ? 'alert-circle' : 'info';
 
     const toastEl = document.createElement('div');
-    toastEl.className = `toast align-items-center bg-white border-start border-4 ${borderClass} shadow-sm`;
-    toastEl.id = toastId;
+    toastEl.className = `toast align-items-center bg-white border-start border-4 border-${accent} shadow-sm`;
     toastEl.setAttribute('role', 'alert');
     toastEl.setAttribute('aria-live', 'assertive');
     toastEl.setAttribute('aria-atomic', 'true');
-
     toastEl.innerHTML = `
-      <div class="d-flex p-3">
-        <div class="me-3 text-${type === 'danger' ? 'danger' : type === 'success' ? 'success' : 'primary'}">
-          <i data-lucide="${iconName}"></i>
-        </div>
+      <div class="d-flex p-3 align-items-start gap-2">
+        <i data-lucide="${icon}" class="text-${accent} flex-shrink-0" style="width: 18px; height: 18px;"></i>
         <div class="toast-body p-0 flex-grow-1">
           ${title ? `<div class="fw-semibold text-slate-900 mb-1">${title}</div>` : ''}
-          <div class="text-secondary small">${message}</div>
+          <div class="text-slate-600 small">${message}</div>
         </div>
-        <button type="button" class="btn-close ms-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        <button type="button" class="btn-close ms-1" data-bs-dismiss="toast" aria-label="Close"></button>
       </div>
     `;
 
     container.appendChild(toastEl);
     if (window.lucide) lucide.createIcons();
 
-    const bsToast = new bootstrap.Toast(toastEl, { delay: 4500 });
-    bsToast.show();
-
-    toastEl.addEventListener('hidden.bs.toast', () => {
-      toastEl.remove();
-    });
+    const instance = new bootstrap.Toast(toastEl, { delay: 4000 });
+    instance.show();
+    toastEl.addEventListener('hidden.bs.toast', () => toastEl.remove());
   },
 
-  // Toggle Sidebar for mobile viewports
   toggleSidebar() {
-    const sidebar = document.querySelector('.sf-sidebar');
-    if (sidebar) {
-      sidebar.classList.toggle('open');
-    }
+    document.querySelector('.sf-sidebar')?.classList.toggle('open');
   },
 
-  // Toggle Mobile Navigation Menu
   initMobileNav() {
     const toggleBtn = document.getElementById('sfMobileNavToggle');
     const menu = document.getElementById('sfMobileMenu');
     if (toggleBtn && menu) {
-      toggleBtn.addEventListener('click', () => {
-        menu.classList.toggle('d-none');
-      });
+      toggleBtn.addEventListener('click', () => menu.classList.toggle('d-none'));
     }
   },
 
-  // Hydrate dynamic user profile name across pages
   hydrateUser() {
-    try {
-      const stored = localStorage.getItem('sf_user');
-      if (stored) {
-        const u = JSON.parse(stored);
-        if (u && u.name) {
-          document.querySelectorAll('.sf-dynamic-user-name').forEach(el => {
-            el.textContent = u.name;
-          });
-          document.querySelectorAll('.sf-dynamic-user-name-val').forEach(el => {
-            el.value = u.name;
-          });
-          const initials = u.name.split(' ').filter(Boolean).map(n => n[0]).join('').substring(0, 2).toUpperCase() || 'SI';
-          document.querySelectorAll('.sf-dynamic-user-initials').forEach(el => {
-            el.textContent = initials;
-          });
-        }
-      }
-    } catch (e) {
-      console.warn('Hydration error:', e);
-    }
+    const user = window.ShipInternsAPI?.auth.getUser();
+    if (!user?.name) return;
+
+    const fullName = user.name.trim();
+    const parts = fullName.split(/\s+/);
+    const firstName = parts[0];
+    const initials = (parts.length > 1 ? parts[0][0] + parts[1][0] : fullName.slice(0, 2)).toUpperCase();
+
+    document.querySelectorAll('.sf-dynamic-user-name').forEach(el => { el.textContent = fullName; });
+    document.querySelectorAll('.sf-dynamic-first-name').forEach(el => { el.textContent = firstName; });
+    document.querySelectorAll('.sf-dynamic-user-name-val').forEach(el => { el.value = fullName; });
+    document.querySelectorAll('.sf-dynamic-user-initials').forEach(el => { el.textContent = initials; });
   }
 };
 
@@ -94,6 +65,3 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 window.ShipInternsUI = ShipInternsUI;
-
-// Backward compatibility alias
-window.SkillForgeUI = window.ShipInternsUI;
