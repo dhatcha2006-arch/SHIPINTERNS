@@ -1,172 +1,116 @@
 {% extends "base_app.html" %}
 
-{% block title %}Lesson: Event Streaming & Microservices | ShipInterns{% endblock %}
+{% block title %}Lesson 2.2: Connection Pooling | ShipInterns{% endblock %}
 
 {% block content %}
 <div class="mb-3">
-  <div class="d-flex align-items-center gap-2 mb-1">
-    <a href="{{ url_for('student_courses', course_id=101) }}" class="text-slate-500 small text-decoration-none">CS-401: Distributed RESTful Services</a>
-    <span class="text-slate-400 small">/</span>
-    <span class="text-slate-700 small fw-medium">Module 2: Relational Modeling</span>
+  <div class="d-flex align-items-center gap-2 mb-1 small text-slate-500">
+    <a href="{{ url_for('student_courses') }}" class="text-slate-500">CS-401</a>
+    <span>/</span>
+    <span>Module 2</span>
   </div>
-  <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2">
-    <h1 class="h4 fw-bold text-slate-900 mb-0">Lesson 2.2: Connection Pooling with PgBouncer & SQLAlchemy Engine Options</h1>
+  <div class="sf-page-header mb-0">
+    <h1 class="sf-page-title" style="font-size: 1.3rem;">2.2 Connection Pooling with PgBouncer</h1>
     <div class="d-flex gap-2">
-      <button class="btn-sf-secondary btn-sm" onclick="ShipInternsUI.showToast('Note bookmarked to your study portfolio.', 'info', 'Bookmarked')">
+      <button class="btn-sf-secondary btn-sm" onclick="ShipInternsUI.showToast('Bookmarked.', 'info', 'Saved')">
         <i data-lucide="bookmark" style="width: 14px; height: 14px;"></i>
         <span>Bookmark</span>
       </button>
       <button class="btn-sf-primary btn-sm" id="completeBtn" onclick="markComplete()">
         <i data-lucide="check" style="width: 14px; height: 14px;"></i>
-        <span>Mark Completed & Next</span>
+        <span>Complete &amp; Next</span>
       </button>
     </div>
   </div>
 </div>
 
-<div class="row g-4">
-  <!-- Left Column: Video Player & Tabbed Content -->
+<div class="row g-4 mt-1">
   <div class="col-lg-8">
-    <!-- Video Player Simulation Container (Clean Architectural Look) -->
-    <div class="sf-card p-0 bg-slate-900 overflow-hidden mb-4 border-0 shadow">
-      <div class="position-relative d-flex align-items-center justify-content-center" style="height: 380px; background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);">
-        <!-- Center Play Icon -->
-        <button class="btn btn-primary rounded-circle p-3 shadow-lg" onclick="togglePlay()" id="centerPlayBtn">
-          <i data-lucide="play" style="width: 28px; height: 28px;"></i>
+    <div class="sf-card p-0 bg-slate-900 overflow-hidden mb-4 border-0">
+      <div class="position-relative d-flex align-items-center justify-content-center" style="height: 360px; background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);">
+        <button class="btn btn-light rounded-circle shadow" style="width: 60px; height: 60px;" onclick="togglePlay()" id="centerPlayBtn" aria-label="Play video">
+          <i data-lucide="play" style="width: 24px; height: 24px; color: #0f172a;"></i>
         </button>
 
-        <div class="position-absolute bottom-0 start-0 end-0 p-3 bg-gradient-dark d-flex flex-column gap-2" style="background: rgba(15, 23, 42, 0.85);">
-          <!-- Seek bar -->
-          <div class="progress" style="height: 4px; cursor: pointer;">
-            <div class="progress-bar bg-primary" role="progressbar" style="width: 48%;" aria-valuenow="48" aria-valuemin="0" aria-valuemax="100"></div>
+        <div class="position-absolute bottom-0 start-0 end-0 p-3 d-flex flex-column gap-2" style="background: rgba(15, 23, 42, 0.9);">
+          <div class="progress" style="height: 4px; background: rgba(255,255,255,0.2);">
+            <div class="progress-bar bg-white" style="width: 48%;"></div>
           </div>
-          <!-- Controls row -->
           <div class="d-flex justify-content-between align-items-center text-white small">
             <div class="d-flex align-items-center gap-3">
-              <button class="btn btn-sm text-white p-0" onclick="togglePlay()"><i data-lucide="play" id="bottomPlayIcon" style="width: 16px;"></i></button>
-              <span class="tabular-nums font-monospace" style="font-size: 0.75rem;">14:24 / 28:50</span>
+              <button class="btn btn-sm text-white p-0 border-0" onclick="togglePlay()"><i data-lucide="play" id="bottomPlayIcon" style="width: 16px; height: 16px;"></i></button>
+              <span class="tabular-nums" style="font-size: 0.78rem;">14:24 / 28:50</span>
             </div>
             <div class="d-flex align-items-center gap-3">
-              <span class="badge bg-slate-800 text-slate-300">1080p HD</span>
-              <button class="btn btn-sm text-white p-0"><i data-lucide="maximize" style="width: 16px;"></i></button>
+              <span class="text-slate-300" style="font-size: 0.75rem;">1080p</span>
+              <i data-lucide="maximize" style="width: 15px; height: 15px;"></i>
             </div>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- Lesson Tabs: Notes, Code Lab, Discussion -->
-    <div class="sf-card bg-white border">
+    <div class="sf-card mb-0">
       <div class="sf-card-header p-0">
-        <ul class="nav nav-tabs border-0 px-3 pt-2" id="lessonTabs" role="tablist">
-          <li class="nav-item">
-            <button class="nav-link active small fw-semibold" id="notes-tab" data-bs-toggle="tab" data-bs-target="#notes" type="button" role="tab">Transcript & Notes</button>
-          </li>
-          <li class="nav-item">
-            <button class="nav-link small fw-semibold" id="code-tab" data-bs-toggle="tab" data-bs-target="#code" type="button" role="tab">Starter Code & Schemas</button>
-          </li>
-          <li class="nav-item">
-            <button class="nav-link small fw-semibold" id="qa-tab" data-bs-toggle="tab" data-bs-target="#qa" type="button" role="tab">Mentor Q&A (3)</button>
-          </li>
+        <ul class="nav nav-tabs border-0 px-3 pt-2" role="tablist">
+          <li class="nav-item"><button class="nav-link active small fw-medium" data-bs-toggle="tab" data-bs-target="#notes" type="button">Notes</button></li>
+          <li class="nav-item"><button class="nav-link small fw-medium" data-bs-toggle="tab" data-bs-target="#code" type="button">Code</button></li>
+          <li class="nav-item"><button class="nav-link small fw-medium" data-bs-toggle="tab" data-bs-target="#qa" type="button">Q&amp;A</button></li>
         </ul>
       </div>
-
-      <div class="sf-card-body p-4 tab-content">
-        <!-- Notes Tab -->
-        <div class="tab-pane fade show active" id="notes" role="tabpanel">
-          <h2 class="h6 fw-bold text-slate-900 mb-2">Architectural Summary: Connection Pooling in High-Concurrency Systems</h2>
-          <p class="text-slate-600 small">
-            Directly instantiating a new database connection per incoming HTTP request introduces severe latency penalties (~40ms round-trip TLS and authentication handshake). Furthermore, PostgreSQL forks a backend process per connection, causing RAM exhaustion at scale.
+      <div class="sf-card-body tab-content">
+        <div class="tab-pane fade show active" id="notes">
+          <p class="text-slate-600 small mb-3">
+            Opening a fresh database connection per request adds ~40ms overhead and exhausts PostgreSQL memory under load. Use a pooler to reuse connections safely.
           </p>
-
-          <div class="p-3 bg-slate-50 border rounded-2 mb-3">
-            <div class="fw-semibold text-slate-900 small mb-1">Key Principles Covered:</div>
-            <ul class="mb-0 small text-slate-600 ps-3">
-              <li><strong>Pool Sizing Formula:</strong> <code>connections = ((core_count * 2) + effective_spindle_count)</code></li>
-              <li><strong>Pool Pre-Ping:</strong> Always configure <code>pool_pre_ping=True</code> to catch stale TCP resets before handing connections to route handlers.</li>
-              <li><strong>PgBouncer Transaction Pooling Mode:</strong> Essential when deploying stateless container fleets with multi-worker Gunicorn servers.</li>
-            </ul>
-          </div>
+          <ul class="mb-0 small text-slate-700 ps-3 d-flex flex-column gap-1">
+            <li><strong>Pool size:</strong> <code>(cpu_cores * 2) + spindles</code></li>
+            <li><strong>Health check:</strong> enable <code>pool_pre_ping=True</code></li>
+            <li><strong>PgBouncer:</strong> transaction mode works best with stateless Gunicorn workers</li>
+          </ul>
         </div>
-
-        <!-- Starter Code Tab -->
-        <div class="tab-pane fade" id="code" role="tabpanel">
-          <h2 class="h6 fw-bold text-slate-900 mb-2">Flask SQLAlchemy Engine Configuration Example</h2>
-          <pre class="p-3 bg-slate-900 text-slate-100 rounded-2 small font-monospace overflow-auto" style="line-height: 1.5;">
-from sqlalchemy import create_engine
-from sqlalchemy.orm import scoped_session, sessionmaker
+        <div class="tab-pane fade" id="code">
+          <pre class="p-3 bg-slate-900 text-slate-100 rounded-3 small font-monospace overflow-auto mb-0">from sqlalchemy import create_engine
 
 engine = create_engine(
-    "postgresql+psycopg2://app_user:secret@pgbouncer:6432/orders_db",
+    "postgresql+psycopg2://user:pass@pgbouncer:6432/orders",
     pool_size=10,
     max_overflow=20,
-    pool_timeout=30,
-    pool_recycle=1800,
     pool_pre_ping=True
-)
-
-db_session = scoped_session(sessionmaker(autocommit=False, autoflush=False, bind=engine))
-          </pre>
+)</pre>
         </div>
-
-        <!-- QA Tab -->
-        <div class="tab-pane fade" id="qa" role="tabpanel">
-          <div class="d-flex flex-column gap-3">
-            <div class="p-3 bg-slate-50 border rounded-2">
-              <div class="d-flex justify-content-between align-items-center mb-1">
-                <span class="fw-semibold text-slate-900 small">Question from Intern Liam</span>
-                <span class="text-slate-400 small">2 days ago</span>
-              </div>
-              <p class="text-slate-600 small mb-2">Should we use Session pooling or Transaction pooling when executing prepared statements?</p>
-              <div class="p-2 bg-white border rounded text-slate-700 small">
-                <strong class="text-primary">Mentor Sarah:</strong> In PgBouncer transaction pooling mode, prepared statements require DISCARD ALL handling or unnamed server-side statements. In modern SQLAlchemy 2.0, client-side parameter substitution is favored.
-              </div>
-            </div>
+        <div class="tab-pane fade" id="qa">
+          <div class="p-3 bg-slate-50 border border-subtle rounded-3 small">
+            <div class="fw-semibold text-slate-900 mb-1">Liam: Session vs transaction pooling?</div>
+            <div class="text-slate-600"><strong>Sarah:</strong> Transaction pooling is preferred in SQLAlchemy 2.0 with client-side binding.</div>
           </div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Right Column: Module Playlist -->
   <div class="col-lg-4">
-    <div class="sf-card p-4 bg-white border">
+    <div class="sf-card p-4 mb-0">
       <div class="d-flex justify-content-between align-items-center mb-3">
-        <h2 class="h6 fw-bold text-slate-900 mb-0">Module 2 Playlist</h2>
-        <span class="sf-badge sf-badge-primary">4 Lessons</span>
+        <h2 class="h6 fw-semibold text-slate-900 mb-0">Module 2</h2>
+        <span class="sf-badge sf-badge-neutral">4 items</span>
       </div>
-
-      <div class="d-flex flex-column gap-2">
-        <a href="#" class="p-3 bg-slate-50 border rounded-2 text-decoration-none d-flex align-items-center justify-content-between">
-          <div class="d-flex align-items-center gap-2">
-            <i data-lucide="check-circle" class="text-success" style="width: 16px;"></i>
-            <span class="small text-slate-700">2.1 EXPLAIN ANALYZE Plans</span>
-          </div>
-          <span class="text-muted small">34m</span>
-        </a>
-
-        <div class="p-3 border-2 border-primary bg-primary-50 rounded-2 d-flex align-items-center justify-content-between">
-          <div class="d-flex align-items-center gap-2">
-            <i data-lucide="play-circle" class="text-primary" style="width: 16px;"></i>
-            <span class="small fw-bold text-primary">2.2 Connection Pooling</span>
-          </div>
-          <span class="text-primary small fw-semibold">Playing</span>
+      <div class="d-flex flex-column gap-2 small">
+        <div class="p-3 bg-slate-50 border border-subtle rounded-3 d-flex justify-content-between align-items-center">
+          <span class="d-flex align-items-center gap-2 text-slate-700"><i data-lucide="check-circle" class="text-success" style="width: 15px; height: 15px;"></i> 2.1 Indexes &amp; Plans</span>
+          <span class="text-slate-500 tabular-nums">34m</span>
         </div>
-
-        <a href="{{ url_for('student_coding_assessment') }}" class="p-3 bg-white border rounded-2 text-decoration-none d-flex align-items-center justify-content-between">
-          <div class="d-flex align-items-center gap-2">
-            <i data-lucide="terminal" class="text-slate-400" style="width: 16px;"></i>
-            <span class="small text-slate-700">2.3 Lab: Idempotent Transactions</span>
-          </div>
-          <span class="sf-badge sf-badge-neutral" style="font-size: 0.7rem;">Lab</span>
+        <div class="p-3 bg-white border border-primary rounded-3 d-flex justify-content-between align-items-center">
+          <span class="d-flex align-items-center gap-2 fw-semibold text-slate-900"><i data-lucide="play-circle" style="width: 15px; height: 15px;"></i> 2.2 Connection Pooling</span>
+          <span class="sf-badge sf-badge-primary">Now</span>
+        </div>
+        <a href="{{ url_for('student_coding_assessment') }}" class="p-3 bg-white border border-subtle rounded-3 d-flex justify-content-between align-items-center text-slate-700">
+          <span class="d-flex align-items-center gap-2"><i data-lucide="terminal" class="text-slate-400" style="width: 15px; height: 15px;"></i> 2.3 Coding Lab</span>
+          <span class="sf-badge sf-badge-neutral">Lab</span>
         </a>
-
-        <a href="{{ url_for('student_quiz') }}" class="p-3 bg-white border rounded-2 text-decoration-none d-flex align-items-center justify-content-between">
-          <div class="d-flex align-items-center gap-2">
-            <i data-lucide="help-circle" class="text-slate-400" style="width: 16px;"></i>
-            <span class="small text-slate-700">2.4 Module Knowledge Exam</span>
-          </div>
-          <span class="sf-badge sf-badge-neutral" style="font-size: 0.7rem;">Quiz</span>
+        <a href="{{ url_for('student_quiz') }}" class="p-3 bg-white border border-subtle rounded-3 d-flex justify-content-between align-items-center text-slate-700">
+          <span class="d-flex align-items-center gap-2"><i data-lucide="help-circle" class="text-slate-400" style="width: 15px; height: 15px;"></i> 2.4 Module Quiz</span>
+          <span class="sf-badge sf-badge-neutral">Quiz</span>
         </a>
       </div>
     </div>
@@ -181,22 +125,13 @@ function togglePlay() {
   isPlaying = !isPlaying;
   const bottomIcon = document.getElementById('bottomPlayIcon');
   const centerBtn = document.getElementById('centerPlayBtn');
-  if (isPlaying) {
-    bottomIcon.setAttribute('data-lucide', 'pause');
-    centerBtn.style.opacity = '0';
-    ShipInternsUI.showToast('Playback started.', 'info', 'Video Player');
-  } else {
-    bottomIcon.setAttribute('data-lucide', 'play');
-    centerBtn.style.opacity = '1';
-  }
+  bottomIcon.setAttribute('data-lucide', isPlaying ? 'pause' : 'play');
+  centerBtn.style.opacity = isPlaying ? '0' : '1';
   if (window.lucide) lucide.createIcons();
 }
-
 function markComplete() {
-  ShipInternsUI.showToast('Lesson marked completed! Progress updated to 82%.', 'success', 'Curriculum Progress');
-  setTimeout(() => {
-    window.location.href = '/student/coding-assessment';
-  }, 1000);
+  ShipInternsUI.showToast('Lesson completed. Progress: 82%.', 'success', 'Completed');
+  setTimeout(() => { window.location.href = '/student/coding-assessment'; }, 900);
 }
 </script>
 {% endblock %}
