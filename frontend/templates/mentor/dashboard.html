@@ -1,186 +1,188 @@
 {% extends "base_app.html" %}
 
-{% block title %}Mentor Cockpit | ShipInterns{% endblock %}
+{% block title %}Mentor Dashboard | ShipInterns{% endblock %}
 
 {% block content %}
-<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+<div class="sf-page-header">
   <div>
-    <div class="d-flex align-items-center gap-2 mb-1">
-      <span class="sf-badge sf-badge-primary">Mentor Supervision Mode</span>
-      <span class="text-slate-400">•</span>
-      <span class="text-slate-500 small">Sarah Jenkins (Principal Systems Architect)</span>
-    </div>
-    <h1 class="h3 fw-bold text-slate-900 mb-0">Supervised Cohort Velocity Cockpit</h1>
+    <h1 class="sf-page-title">Mentor Dashboard</h1>
+    <p class="sf-page-subtitle">Squad 04 &middot; Sprint 4 Reviews &amp; Intern Progress</p>
   </div>
   <div class="d-flex align-items-center gap-2">
     <a href="{{ url_for('mentor_allocations') }}" class="btn-sf-secondary">
-      <i data-lucide="users" style="width: 16px; height: 16px;"></i>
-      <span>Squad Allocations</span>
+      <i data-lucide="users" style="width: 15px; height: 15px;"></i>
+      <span>Intern Squad</span>
     </a>
     <a href="{{ url_for('google_meet') }}" class="btn-sf-primary">
-      <i data-lucide="video" style="width: 16px; height: 16px;"></i>
-      <span>Launch Mentor Meet</span>
+      <i data-lucide="video" style="width: 15px; height: 15px;"></i>
+      <span>Start Meet</span>
     </a>
   </div>
 </div>
 
-<!-- 4 Key Mentor Metrics -->
-<div class="row g-4 mb-4">
+<!-- 4 Clean KPI Cards -->
+<div class="row g-3 mb-4">
   <div class="col-sm-6 col-xl-3">
     <div class="sf-stat-card">
-      <div class="d-flex justify-content-between align-items-center mb-2">
-        <span class="sf-stat-label mb-0">Pending PR Reviews</span>
-        <span class="sf-badge sf-badge-warning">3 Action Items</span>
+      <div class="sf-stat-label">Pending Reviews</div>
+      <div class="sf-stat-value">3<span class="sf-stat-unit">PRs</span></div>
+      <div class="sf-stat-meta" style="color: #b45309;">
+        <i data-lucide="clock" style="width: 13px; height: 13px;"></i>
+        <span>Oldest: 4h ago</span>
       </div>
-      <div class="sf-stat-value text-warning">3 PRs</div>
+    </div>
+  </div>
+
+  <div class="col-sm-6 col-xl-3">
+    <div class="sf-stat-card">
+      <div class="sf-stat-label">Assigned Interns</div>
+      <div class="sf-stat-value">8</div>
+      <div class="sf-stat-meta text-success">
+        <i data-lucide="check-circle" style="width: 13px; height: 13px;"></i>
+        <span>All active in Sprint 4</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-sm-6 col-xl-3">
+    <div class="sf-stat-card">
+      <div class="sf-stat-label">Average Score</div>
+      <div class="sf-stat-value">94.8%</div>
+      <div class="sf-stat-meta text-success">
+        <i data-lucide="trending-up" style="width: 13px; height: 13px;"></i>
+        <span>+3.2% from Sprint 3</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-sm-6 col-xl-3">
+    <div class="sf-stat-card">
+      <div class="sf-stat-label">Office Hours</div>
+      <div class="sf-stat-value">4:30<span class="sf-stat-unit">PM</span></div>
       <div class="sf-stat-meta text-slate-500">
-        <i data-lucide="clock" style="width: 14px; height: 14px;"></i>
-        <span>Oldest waiting: 4 hours</span>
-      </div>
-    </div>
-  </div>
-
-  <div class="col-sm-6 col-xl-3">
-    <div class="sf-stat-card">
-      <div class="d-flex justify-content-between align-items-center mb-2">
-        <span class="sf-stat-label mb-0">Assigned Interns</span>
-        <span class="sf-badge sf-badge-success">Squad 04</span>
-      </div>
-      <div class="sf-stat-value text-slate-900">8 Interns</div>
-      <div class="sf-stat-meta text-success">
-        <i data-lucide="check" style="width: 14px; height: 14px;"></i>
-        <span>100% active in Sprint 4</span>
-      </div>
-    </div>
-  </div>
-
-  <div class="col-sm-6 col-xl-3">
-    <div class="sf-stat-card">
-      <div class="d-flex justify-content-between align-items-center mb-2">
-        <span class="sf-stat-label mb-0">Average Rubric Score</span>
-        <span class="sf-badge sf-badge-primary">Cohort High</span>
-      </div>
-      <div class="sf-stat-value text-slate-900">94.8%</div>
-      <div class="sf-stat-meta text-success">
-        <i data-lucide="trending-up" style="width: 14px; height: 14px;"></i>
-        <span>+3.2% vs baseline average</span>
-      </div>
-    </div>
-  </div>
-
-  <div class="col-sm-6 col-xl-3">
-    <div class="sf-stat-card">
-      <div class="d-flex justify-content-between align-items-center mb-2">
-        <span class="sf-stat-label mb-0">Office Hours Sync</span>
-        <span class="sf-badge sf-badge-primary">Today</span>
-      </div>
-      <div class="sf-stat-value text-slate-900" style="font-size: 1.4rem;">4:30 PM</div>
-      <div class="sf-stat-meta text-primary">
-        <i data-lucide="calendar" style="width: 14px; height: 14px;"></i>
-        <span>8 interns confirmed attendance</span>
+        <i data-lucide="calendar" style="width: 13px; height: 13px;"></i>
+        <span>Today &middot; 8 confirmed</span>
       </div>
     </div>
   </div>
 </div>
 
-<!-- Main Section: Pending Pull Request Review Queue -->
-<div class="row g-4 mb-4">
+<!-- Main Content Grid -->
+<div class="row g-4">
   <div class="col-lg-8">
-    <div class="sf-card mb-4 bg-white border">
+    <div class="sf-card mb-0">
       <div class="sf-card-header">
         <div class="d-flex align-items-center gap-2">
-          <i data-lucide="git-pull-request" class="text-primary" style="width: 18px; height: 18px;"></i>
-          <h2 class="h6 fw-bold mb-0">Pending PR Review Queue</h2>
+          <i data-lucide="git-pull-request" class="text-slate-600" style="width: 17px; height: 17px;"></i>
+          <h2>Pending PR Reviews</h2>
         </div>
-        <span class="sf-badge sf-badge-warning">Requires Senior Review</span>
+        <span class="sf-badge sf-badge-warning">3 waiting</span>
       </div>
-      <div class="sf-card-body p-0">
-        <div class="sf-table-wrapper border-0">
-          <table class="sf-table">
-            <thead>
-              <tr>
-                <th>Intern & Branch</th>
-                <th>Repository & Task</th>
-                <th>CI Status</th>
-                <th>Action</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>
-                  <div class="fw-semibold text-slate-900">Dhatchanamoorthi Anbazhagan (SF-2026-88412)</div>
-                  <div class="text-slate-400 small">feat/pg-connection-pooling • commit 4f9812b</div>
-                </td>
-                <td>
-                  <div class="text-slate-800 small fw-medium">shipinterns/order-service</div>
-                  <div class="text-slate-400 small">Task 4.1: Database Connection Tuning</div>
-                </td>
-                <td><span class="sf-badge sf-badge-success">All Checks Passing</span></td>
-                <td>
-                  <a href="{{ url_for('mentor_feedback') }}" class="btn-sf-primary btn-sm py-1 px-2">Grade Rubric</a>
-                </td>
-              </tr>
-              <tr>
-                <td>
-                  <div class="fw-semibold text-slate-900">Elena Rostova (SF-2026-88419)</div>
-                  <div class="text-slate-400 small">feat/jwt-claims-rotation • commit 81dc03a</div>
-                </td>
-                <td>
-                  <div class="text-slate-800 small fw-medium">shipinterns/auth-service</div>
-                  <div class="text-slate-400 small">Task 4.3: Revocation List with Redis</div>
-                </td>
-                <td><span class="sf-badge sf-badge-success">All Checks Passing</span></td>
-                <td>
-                  <a href="{{ url_for('mentor_feedback') }}" class="btn-sf-primary btn-sm py-1 px-2">Grade Rubric</a>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
+      <div class="table-responsive">
+        <table class="sf-table">
+          <thead>
+            <tr>
+              <th>Intern</th>
+              <th>Task</th>
+              <th>CI</th>
+              <th class="text-end">Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <div class="fw-semibold text-slate-900">Dhatchanamoorthi Anbazhagan</div>
+                <div class="text-slate-500 font-monospace" style="font-size: 0.75rem;">feat/pg-connection-pooling</div>
+              </td>
+              <td>
+                <div class="text-slate-800 fw-medium">Task 4.1: Connection Tuning</div>
+                <div class="text-slate-500" style="font-size: 0.78rem;">order-service</div>
+              </td>
+              <td><span class="sf-badge sf-badge-success">Passing</span></td>
+              <td class="text-end">
+                <a href="{{ url_for('mentor_feedback') }}" class="btn-sf-primary btn-sm">Review</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <div class="fw-semibold text-slate-900">Elena Rostova</div>
+                <div class="text-slate-500 font-monospace" style="font-size: 0.75rem;">feat/jwt-claims-rotation</div>
+              </td>
+              <td>
+                <div class="text-slate-800 fw-medium">Task 4.3: Redis Revocation</div>
+                <div class="text-slate-500" style="font-size: 0.78rem;">auth-service</div>
+              </td>
+              <td><span class="sf-badge sf-badge-success">Passing</span></td>
+              <td class="text-end">
+                <a href="{{ url_for('mentor_feedback') }}" class="btn-sf-primary btn-sm">Review</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <div class="fw-semibold text-slate-900">Marcus Vance</div>
+                <div class="text-slate-500 font-monospace" style="font-size: 0.75rem;">feat/celery-retry-backoff</div>
+              </td>
+              <td>
+                <div class="text-slate-800 fw-medium">Task 4.2: Async Retries</div>
+                <div class="text-slate-500" style="font-size: 0.78rem;">worker-fleet</div>
+              </td>
+              <td><span class="sf-badge sf-badge-warning">Running</span></td>
+              <td class="text-end">
+                <a href="{{ url_for('mentor_feedback') }}" class="btn-sf-secondary btn-sm">Open</a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </div>
   </div>
 
-  <!-- Right Column: Supervised Intern Squad Summary -->
+  <!-- Intern Squad Card -->
   <div class="col-lg-4">
-    <div class="sf-card p-4 bg-white border">
-      <div class="d-flex justify-content-between align-items-center mb-3">
-        <h2 class="h6 fw-bold text-slate-900 mb-0">Supervised Intern Squad</h2>
+    <div class="sf-card mb-0">
+      <div class="sf-card-header">
+        <h2>Intern Squad</h2>
         <span class="sf-badge sf-badge-neutral">Squad 04</span>
       </div>
-
-      <div class="d-flex flex-column gap-3">
-        <!-- Intern 1 -->
-        <div class="p-2 border rounded-2 d-flex align-items-center justify-content-between">
-          <div class="d-flex align-items-center gap-2">
-            <div class="rounded-circle bg-slate-200 text-slate-800 d-flex align-items-center justify-content-center fw-bold small" style="width: 32px; height: 32px;">
-              DA
-            </div>
-            <div>
-              <div class="fw-semibold text-slate-900 small">Dhatchanamoorthi Anbazhagan</div>
-              <div class="text-slate-400 small" style="font-size: 0.75rem;">Sprint 4 Progress: 78%</div>
+      <div class="sf-card-body d-flex flex-column gap-3">
+        <div class="d-flex align-items-center justify-content-between gap-2 pb-3 border-bottom border-subtle">
+          <div class="d-flex align-items-center gap-2 min-w-0">
+            <div class="sf-avatar">DA</div>
+            <div class="min-w-0">
+              <div class="fw-semibold text-slate-900 small text-truncate">Dhatchanamoorthi A.</div>
+              <div class="text-slate-500 tabular-nums" style="font-size: 0.75rem;">78% complete</div>
             </div>
           </div>
-          <a href="{{ url_for('student_profile') }}" class="btn-sf-ghost btn-sm py-0 px-2 small">Passport</a>
+          <a href="{{ url_for('student_profile') }}" class="btn-sf-outline">Profile</a>
         </div>
 
-        <!-- Intern 2 -->
-        <div class="p-2 border rounded-2 d-flex align-items-center justify-content-between">
-          <div class="d-flex align-items-center gap-2">
-            <div class="rounded-circle bg-slate-200 text-slate-800 d-flex align-items-center justify-content-center fw-bold small" style="width: 32px; height: 32px;">
-              MK
-            </div>
-            <div>
-              <div class="fw-semibold text-slate-900 small">Marcus Vance</div>
-              <div class="text-slate-400 small" style="font-size: 0.75rem;">Sprint 4 Progress: 82%</div>
+        <div class="d-flex align-items-center justify-content-between gap-2 pb-3 border-bottom border-subtle">
+          <div class="d-flex align-items-center gap-2 min-w-0">
+            <div class="sf-avatar">MV</div>
+            <div class="min-w-0">
+              <div class="fw-semibold text-slate-900 small text-truncate">Marcus Vance</div>
+              <div class="text-slate-500 tabular-nums" style="font-size: 0.75rem;">82% complete</div>
             </div>
           </div>
-          <a href="{{ url_for('student_profile') }}" class="btn-sf-ghost btn-sm py-0 px-2 small">Passport</a>
+          <a href="{{ url_for('student_profile') }}" class="btn-sf-outline">Profile</a>
         </div>
-      </div>
 
-      <div class="mt-3 pt-3 border-top">
-        <a href="{{ url_for('mentor_allocations') }}" class="text-primary small fw-medium">View All 8 Allocated Interns &rarr;</a>
+        <div class="d-flex align-items-center justify-content-between gap-2">
+          <div class="d-flex align-items-center gap-2 min-w-0">
+            <div class="sf-avatar">ER</div>
+            <div class="min-w-0">
+              <div class="fw-semibold text-slate-900 small text-truncate">Elena Rostova</div>
+              <div class="text-slate-500 tabular-nums" style="font-size: 0.75rem;">91% complete</div>
+            </div>
+          </div>
+          <a href="{{ url_for('student_profile') }}" class="btn-sf-outline">Profile</a>
+        </div>
+
+        <div class="pt-2 border-top border-subtle">
+          <a href="{{ url_for('mentor_allocations') }}" class="btn-sf-secondary btn-sm w-100">
+            View all 8 interns
+          </a>
+        </div>
       </div>
     </div>
   </div>
