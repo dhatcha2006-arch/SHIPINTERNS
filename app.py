@@ -1,24 +1,58 @@
 import os
-from flask import Flask, render_template, jsonify, request, send_from_directory, session
+from flask import Flask, jsonify, render_template, request, session
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 app = Flask(
     __name__,
-    template_folder=os.path.join(os.path.dirname(__file__), 'frontend', 'templates'),
-    static_folder=os.path.join(os.path.dirname(__file__), 'frontend', 'static'),
-    static_url_path='/static'
+    template_folder=os.path.join(BASE_DIR, 'frontend', 'templates'),
+    static_folder=os.path.join(BASE_DIR, 'frontend', 'static'),
+    static_url_path='/static',
 )
-app.config['SECRET_KEY'] = 'shipinterns-dev-secret-key-2026'
+app.config['SECRET_KEY'] = os.environ.get('SECRET_KEY', 'shipinterns-dev-secret-key-2026')
+
+DEFAULT_USER = {
+    'id': 101,
+    'name': 'Dhatchanamoorthi Anbazhagan',
+    'email': 'dhatcha2006@shipinterns.edu',
+    'role': 'student',
+    'cohort': 'Spring 2026 Full Stack Cohort',
+}
+
+ROLE_DEFAULTS = (
+    ('mentor', 'mentor', 'Sarah Jenkins'),
+    ('admin', 'admin', 'System Admin'),
+    ('hr', 'employee', 'Enterprise Talent Partner'),
+    ('emp', 'employee', 'Enterprise Talent Partner'),
+)
+
+
+ROLE_DASHBOARD = {
+    'mentor': 'mentor_dashboard',
+    'admin': 'admin_dashboard',
+    'employee': 'employee_portal',
+    'student': 'student_dashboard',
+}
+
+
+def resolve_role(email):
+    lowered = email.lower()
+    for keyword, role, default_name in ROLE_DEFAULTS:
+        if keyword in lowered:
+            return role, default_name
+    return 'student', DEFAULT_USER['name']
+
 
 @app.context_processor
 def inject_user():
-    user = session.get('user', {
-        "id": 101,
-        "name": "Dhatchanamoorthi Anbazhagan",
-        "email": "dhatcha2006@shipinterns.edu",
-        "role": "student",
-        "cohort": "Spring 2026 Full Stack Cohort"
-    })
-    return dict(current_user=user)
+    session_user = session.get('user')
+    user = session_user or DEFAULT_USER
+    role = user.get('role', 'student')
+    return {
+        'current_user': user,
+        'is_logged_in': bool(session_user),
+        'dashboard_endpoint': ROLE_DASHBOARD.get(role, 'student_dashboard'),
+    }
 
 # --- PUBLIC ROUTES ---
 @app.route('/')
@@ -180,51 +214,51 @@ def admin_dashboard():
 def employee_portal():
     return render_template('employee/portal.html')
 
-# --- API ENDPOINTS (COORDINATED WITH ARI) ---
+# API endpoints
 @app.route('/api/v1/health')
 def api_health():
-    return jsonify({"status": "healthy", "service": "ShipInterns Frontend-Backend Gateway", "version": "1.0.0"})
+    return jsonify({
+        'status': 'healthy',
+        'service': 'ShipInterns API',
+        'version': '1.0.0',
+    })
+
 
 @app.route('/api/v1/auth/login', methods=['POST'])
 def api_login():
-    data = request.get_json() or {}
-    email = data.get('email', '')
+    data = request.get_json(silent=True) or {}
+    email = (data.get('email') or '').strip()
     name = (data.get('name') or '').strip()
-    role = 'student'
-    default_name = "Dhatchanamoorthi Anbazhagan"
-    if 'mentor' in email:
-        role = 'mentor'
-        default_name = "Sarah Jenkins"
-    elif 'admin' in email:
-        role = 'admin'
-        default_name = "System Admin"
-    elif 'hr' in email or 'emp' in email:
-        role = 'employee'
-        default_name = "Enterprise Talent Partner"
-    
-    final_name = name if name else default_name
+
+    role, default_name = resolve_role(email)
     user_info = {
-        "id": 101,
-        "name": final_name,
-        "email": email or "dhatcha2006@shipinterns.edu",
-        "role": role,
-        "cohort": "Spring 2026 Full Stack Cohort"
+        **DEFAULT_USER,
+        'name': name or default_name,
+        'email': email or DEFAULT_USER['email'],
+        'role': role,
     }
     session['user'] = user_info
 
     return jsonify({
-        "success": True,
-        "token": "sf_token_" + os.urandom(12).hex(),
-        "user": user_info
+        'success': True,
+        'token': f'sf_token_{os.urandom(12).hex()}',
+        'user': user_info,
     })
+
+
+@app.route('/api/v1/auth/logout', methods=['POST'])
+def api_logout():
+    session.pop('user', None)
+    return jsonify({'success': True})
+
 
 @app.route('/api/v1/auth/register', methods=['POST'])
 def api_register():
-    data = request.get_json() or {}
+    data = request.get_json(silent=True) or {}
     return jsonify({
-        "success": True,
-        "message": "Registration successful. Welcome to ShipInterns!",
-        "user": data
+        'success': True,
+        'message': 'Account created.',
+        'user': data,
     })
 
 if __name__ == '__main__':
