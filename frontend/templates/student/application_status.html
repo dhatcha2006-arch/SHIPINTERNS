@@ -1,91 +1,68 @@
 {% extends "base_app.html" %}
 
-{% block title %}Application Status Tracker | ShipInterns{% endblock %}
+{% block title %}Application Status | ShipInterns{% endblock %}
 
 {% block content %}
-<div class="container py-2" style="max-width: 880px;">
-  <div class="d-flex justify-content-between align-items-center mb-4">
+<div class="mx-auto" style="max-width: 780px;">
+  <div class="sf-page-header">
     <div>
-      <h1 class="h3 fw-bold text-slate-900 mb-1">Application Status Tracker</h1>
-      <div class="text-slate-500 small">Application Reference: <strong>APP-2026-99120</strong> • Track: Enterprise Full-Stack Python</div>
+      <h1 class="sf-page-title">Application Status</h1>
+      <p class="sf-page-subtitle font-monospace">APP-2026-99120 &middot; Full-Stack Python</p>
     </div>
-    <span class="sf-badge sf-badge-primary">Stage 3 of 5: Technical Assessment</span>
+    <span class="sf-badge sf-badge-primary">Step 3 of 5</span>
   </div>
 
-  <!-- Status Roadmap Timeline -->
-  <div class="sf-card p-4 p-md-5 bg-white border mb-4">
+  <div class="sf-card p-4 p-md-5 mb-0">
     <div class="sf-roadmap-tree">
-      <!-- Step 1 -->
       <div class="sf-roadmap-node">
-        <div class="sf-node-dot completed">
-          <i data-lucide="check" style="width: 16px; height: 16px;"></i>
-        </div>
-        <div class="sf-card p-3 bg-slate-50 border mb-0">
-          <div class="d-flex justify-content-between align-items-center mb-1">
-            <span class="fw-semibold text-slate-900 small">1. Application Dossier Received</span>
-            <span class="text-success small fw-medium">Completed • Mar 12, 2026</span>
+        <div class="sf-node-dot completed"><i data-lucide="check" style="width: 15px; height: 15px;"></i></div>
+        <div class="p-3 bg-slate-50 border border-subtle rounded-3">
+          <div class="d-flex justify-content-between align-items-center">
+            <span class="fw-semibold text-slate-900 small">1. Application Received</span>
+            <span class="text-success small">Mar 12</span>
           </div>
-          <div class="text-slate-500 small">Resume, university transcript, and GitHub repository links verified by admissions bot.</div>
         </div>
       </div>
 
-      <!-- Step 2 -->
       <div class="sf-roadmap-node">
-        <div class="sf-node-dot completed">
-          <i data-lucide="check" style="width: 16px; height: 16px;"></i>
-        </div>
-        <div class="sf-card p-3 bg-slate-50 border mb-0">
-          <div class="d-flex justify-content-between align-items-center mb-1">
-            <span class="fw-semibold text-slate-900 small">2. Academic & Eligibility Screening</span>
-            <span class="text-success small fw-medium">Passed • Mar 14, 2026</span>
+        <div class="sf-node-dot completed"><i data-lucide="check" style="width: 15px; height: 15px;"></i></div>
+        <div class="p-3 bg-slate-50 border border-subtle rounded-3">
+          <div class="d-flex justify-content-between align-items-center">
+            <span class="fw-semibold text-slate-900 small">2. Screening Passed</span>
+            <span class="text-success small">Mar 14</span>
           </div>
-          <div class="text-slate-500 small">Prerequisites validated: Python foundations, Git fluency, and minimum commitment hours confirmed.</div>
         </div>
       </div>
 
-      <!-- Step 3 (Current Active) -->
       <div class="sf-roadmap-node">
-        <div class="sf-node-dot" style="background: #facc15; color: #0f172a; border-color: #eab308;">
-          <i data-lucide="terminal" style="width: 16px; height: 16px;"></i>
-        </div>
-        <div class="sf-card p-3 border border-primary bg-primary-50 mb-0">
-          <div class="d-flex justify-content-between align-items-center mb-1">
-            <span class="fw-bold text-slate-900 small">3. In-Browser Coding Assessment</span>
-            <span class="sf-badge sf-badge-primary">In Progress</span>
+        <div class="sf-node-dot" style="background: #0f172a; color: #fff; border-color: #0f172a;">3</div>
+        <div class="p-4 bg-white border border-primary rounded-3 shadow-sm">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <span class="fw-bold text-slate-900 small">3. Coding Assessment</span>
+            <span class="sf-badge sf-badge-primary">Current</span>
           </div>
-          <div class="text-slate-600 small mb-3">Solve 3 practical architectural exercises (REST routing, SQL queries, and error handlers).</div>
-          <a href="{{ url_for('student_coding_assessment') }}" class="btn-sf-primary btn-sm">
-            <i data-lucide="play" style="width: 14px; height: 14px;"></i>
-            <span>Launch Coding Assessment Studio</span>
-          </a>
+          <p class="text-slate-600 small mb-3">Complete 3 short backend exercises.</p>
+          <a href="{{ url_for('student_coding_assessment') }}" class="btn-sf-primary btn-sm">Start Assessment</a>
         </div>
       </div>
 
-      <!-- Step 4 -->
       <div class="sf-roadmap-node">
-        <div class="sf-node-dot">
-          <span style="font-size: 12px;">4</span>
-        </div>
-        <div class="sf-card p-3 bg-slate-50 border mb-0 opacity-75">
-          <div class="d-flex justify-content-between align-items-center mb-1">
-            <span class="fw-semibold text-slate-700 small">4. Mentor 1-on-1 Technical Discussion</span>
-            <span class="text-slate-400 small">Pending Assessment</span>
+        <div class="sf-node-dot" style="border-color: #cbd5e1; color: #94a3b8;">4</div>
+        <div class="p-3 border border-subtle rounded-3 opacity-75">
+          <div class="d-flex justify-content-between align-items-center">
+            <span class="fw-medium text-slate-700 small">4. Mentor Interview</span>
+            <span class="text-slate-400 small">Pending</span>
           </div>
-          <div class="text-slate-500 small">30-minute virtual discussion over Google Meet with Lead Mentor Sarah Jenkins.</div>
         </div>
       </div>
 
-      <!-- Step 5 -->
       <div class="sf-roadmap-node mb-0">
-        <div class="sf-node-dot">
-          <span style="font-size: 12px;">5</span>
-        </div>
-        <div class="sf-card p-3 bg-slate-50 border mb-0 opacity-75">
-          <div class="d-flex justify-content-between align-items-center mb-1">
-            <span class="fw-semibold text-slate-700 small">5. Formal Offer Letter & Cohort Induction</span>
-            <span class="text-slate-400 small">Final Step</span>
+        <div class="sf-node-dot" style="border-color: #cbd5e1; color: #94a3b8;">5</div>
+        <div class="p-3 border border-subtle rounded-3 opacity-75">
+          <div class="d-flex justify-content-between align-items-center">
+            <span class="fw-medium text-slate-700 small">5. Offer &amp; Onboarding</span>
+            <span class="text-slate-400 small">Pending</span>
           </div>
-          <div class="text-slate-500 small">Sign agreement, configure your GitHub workspace, and attend squad kick-off.</div>
         </div>
       </div>
     </div>
