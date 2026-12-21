@@ -1,89 +1,80 @@
 {% extends "base_app.html" %}
 
-{% block title %}Student Performance Analytics | ShipInterns{% endblock %}
+{% block title %}Analytics | ShipInterns{% endblock %}
 
 {% block content %}
-<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+<div class="sf-page-header">
   <div>
-    <h1 class="h3 fw-bold text-slate-900 mb-1">Student Engineering Performance Analytics</h1>
-    <p class="text-slate-500 small mb-0">Quantified learning velocity, code review turnaround times, and sprint competency mastery.</p>
+    <h1 class="sf-page-title">Analytics</h1>
+    <p class="sf-page-subtitle">Hours logged, review speed, and skill scores.</p>
   </div>
-  <span class="sf-badge sf-badge-primary">Cohort Standing: Top 5%</span>
+  <span class="sf-badge sf-badge-primary">Top 5% of cohort</span>
 </div>
 
-<!-- 4 Key Analytics Stats -->
-<div class="row g-4 mb-4">
+<div class="row g-3 mb-4">
   <div class="col-sm-6 col-xl-3">
     <div class="sf-stat-card">
-      <div class="sf-stat-label">Total Engineering Hours</div>
-      <div class="sf-stat-value text-slate-900">142.5 hrs</div>
-      <div class="sf-stat-meta text-success">
-        <i data-lucide="trending-up" style="width: 14px;"></i>
-        <span>28.5 hrs / week average</span>
-      </div>
+      <div class="sf-stat-label">Hours Logged</div>
+      <div class="sf-stat-value">142.5</div>
+      <div class="sf-stat-meta text-success">28.5 hrs / week</div>
     </div>
   </div>
 
   <div class="col-sm-6 col-xl-3">
     <div class="sf-stat-card">
-      <div class="sf-stat-label">Code Review Velocity</div>
-      <div class="sf-stat-value text-success">1.2 Days</div>
-      <div class="sf-stat-meta text-slate-500">Average time to merge PR</div>
+      <div class="sf-stat-label">Avg Review Time</div>
+      <div class="sf-stat-value">1.2<span class="sf-stat-unit">days</span></div>
+      <div class="sf-stat-meta text-slate-500">PR open to merge</div>
     </div>
   </div>
 
   <div class="col-sm-6 col-xl-3">
     <div class="sf-stat-card">
-      <div class="sf-stat-label">Automated Test Pass Rate</div>
-      <div class="sf-stat-value text-slate-900">98.2%</div>
-      <div class="sf-stat-meta text-success">42 / 42 CI checks clean</div>
+      <div class="sf-stat-label">CI Pass Rate</div>
+      <div class="sf-stat-value text-success">98.2%</div>
+      <div class="sf-stat-meta text-slate-500">42 / 42 checks passing</div>
     </div>
   </div>
 
   <div class="col-sm-6 col-xl-3">
     <div class="sf-stat-card">
-      <div class="sf-stat-label">Mentor Rubric Average</div>
-      <div class="sf-stat-value text-slate-900">95.4%</div>
-      <div class="sf-stat-meta text-success">Honors distinction</div>
+      <div class="sf-stat-label">Avg Grade</div>
+      <div class="sf-stat-value">95.4%</div>
+      <div class="sf-stat-meta text-success">Honors tier</div>
     </div>
   </div>
 </div>
 
-<!-- Analytics Breakdowns -->
 <div class="row g-4">
-  <!-- Weekly Study Hours Distribution -->
   <div class="col-lg-6">
-    <div class="sf-card p-4 bg-white border mb-4">
-      <h2 class="h6 fw-bold text-slate-900 mb-3">Weekly Effort Distribution (March 2026)</h2>
+    <div class="sf-card p-4 mb-0">
+      <h2 class="h6 fw-semibold text-slate-900 mb-3">Weekly Hours (March)</h2>
       <div class="d-flex flex-column gap-3 small">
         <div>
           <div class="d-flex justify-content-between mb-1">
-            <span class="text-slate-600">Week 1: Core Framework Architecture</span>
-            <span class="fw-bold text-slate-900 tabular-nums">32.0 hrs</span>
+            <span class="text-slate-600">Week 1 &middot; Core Framework</span>
+            <span class="fw-semibold text-slate-900 tabular-nums">32.0 hrs</span>
           </div>
           <div class="sf-progress-bar"><div class="sf-progress-fill" style="width: 80%;"></div></div>
         </div>
-
         <div>
           <div class="d-flex justify-content-between mb-1">
-            <span class="text-slate-600">Week 2: Database Modeling & Indexing</span>
-            <span class="fw-bold text-slate-900 tabular-nums">34.5 hrs</span>
+            <span class="text-slate-600">Week 2 &middot; Databases</span>
+            <span class="fw-semibold text-slate-900 tabular-nums">34.5 hrs</span>
           </div>
           <div class="sf-progress-bar"><div class="sf-progress-fill" style="width: 86%;"></div></div>
         </div>
-
         <div>
           <div class="d-flex justify-content-between mb-1">
-            <span class="text-slate-600">Week 3: Celery Task Queues & Redis</span>
-            <span class="fw-bold text-slate-900 tabular-nums">38.0 hrs</span>
+            <span class="text-slate-600">Week 3 &middot; Celery &amp; Redis</span>
+            <span class="fw-semibold text-slate-900 tabular-nums">38.0 hrs</span>
           </div>
           <div class="sf-progress-bar"><div class="sf-progress-fill" style="width: 95%;"></div></div>
         </div>
-
         <div>
           <div class="d-flex justify-content-between mb-1">
-            <span class="text-slate-600">Week 4: Microservices & Concurrency (Current)</span>
-            <span class="fw-bold text-slate-900 tabular-nums">38.0 hrs</span>
+            <span class="text-slate-600">Week 4 &middot; Microservices</span>
+            <span class="fw-semibold text-slate-900 tabular-nums">38.0 hrs</span>
           </div>
           <div class="sf-progress-bar"><div class="sf-progress-fill success" style="width: 95%;"></div></div>
         </div>
@@ -91,41 +82,25 @@
     </div>
   </div>
 
-  <!-- Skill Mastery Radar Matrix -->
   <div class="col-lg-6">
-    <div class="sf-card p-4 bg-white border mb-4">
-      <h2 class="h6 fw-bold text-slate-900 mb-3">Competency Benchmark Radar</h2>
-      <div class="d-flex flex-column gap-3 small">
-        <div class="p-3 bg-slate-50 border rounded-2 d-flex justify-content-between align-items-center">
-          <div>
-            <div class="fw-semibold text-slate-900">Distributed Architecture & REST</div>
-            <div class="text-slate-400" style="font-size: 0.75rem;">Top 2% in cohort</div>
-          </div>
-          <span class="sf-badge sf-badge-success">96% Mastery</span>
+    <div class="sf-card p-4 mb-0">
+      <h2 class="h6 fw-semibold text-slate-900 mb-3">Skill Scores</h2>
+      <div class="d-flex flex-column gap-2 small">
+        <div class="p-3 bg-slate-50 border border-subtle rounded-3 d-flex justify-content-between align-items-center">
+          <span class="fw-medium text-slate-900">REST APIs &amp; Microservices</span>
+          <span class="sf-badge sf-badge-success tabular-nums">96%</span>
         </div>
-
-        <div class="p-3 bg-slate-50 border rounded-2 d-flex justify-content-between align-items-center">
-          <div>
-            <div class="fw-semibold text-slate-900">Relational DB Indexing (PostgreSQL)</div>
-            <div class="text-slate-400" style="font-size: 0.75rem;">Top 5% in cohort</div>
-          </div>
-          <span class="sf-badge sf-badge-success">92% Mastery</span>
+        <div class="p-3 bg-slate-50 border border-subtle rounded-3 d-flex justify-content-between align-items-center">
+          <span class="fw-medium text-slate-900">PostgreSQL &amp; Indexing</span>
+          <span class="sf-badge sf-badge-success tabular-nums">92%</span>
         </div>
-
-        <div class="p-3 bg-slate-50 border rounded-2 d-flex justify-content-between align-items-center">
-          <div>
-            <div class="fw-semibold text-slate-900">Automated Testing & Pytest Suites</div>
-            <div class="text-slate-400" style="font-size: 0.75rem;">Top 3% in cohort</div>
-          </div>
-          <span class="sf-badge sf-badge-success">95% Mastery</span>
+        <div class="p-3 bg-slate-50 border border-subtle rounded-3 d-flex justify-content-between align-items-center">
+          <span class="fw-medium text-slate-900">Automated Testing (Pytest)</span>
+          <span class="sf-badge sf-badge-success tabular-nums">95%</span>
         </div>
-
-        <div class="p-3 bg-slate-50 border rounded-2 d-flex justify-content-between align-items-center">
-          <div>
-            <div class="fw-semibold text-slate-900">Docker & Linux Systems Internals</div>
-            <div class="text-slate-400" style="font-size: 0.75rem;">Top 10% in cohort</div>
-          </div>
-          <span class="sf-badge sf-badge-primary">88% Mastery</span>
+        <div class="p-3 bg-slate-50 border border-subtle rounded-3 d-flex justify-content-between align-items-center">
+          <span class="fw-medium text-slate-900">Docker &amp; Linux</span>
+          <span class="sf-badge sf-badge-primary tabular-nums">88%</span>
         </div>
       </div>
     </div>
