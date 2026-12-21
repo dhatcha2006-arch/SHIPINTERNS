@@ -1,10 +1,10 @@
 /* ==========================================================================
-   ShipInterns Premium Design System Tokens & Base
-   Human-Crafted, Anti-Slop, Strict 4px Scale
+   ShipInterns Design System Tokens & Base
+   Clean, crisp, human-crafted SaaS hierarchy (4px scale)
    ========================================================================== */
 
 :root {
-  /* Slate & Tinted Neutral Ramp */
+  /* Slate Neutral Ramp */
   --sf-slate-50:  #f8fafc;
   --sf-slate-100: #f1f5f9;
   --sf-slate-200: #e2e8f0;
@@ -15,14 +15,15 @@
   --sf-slate-700: #334155;
   --sf-slate-800: #1e293b;
   --sf-slate-900: #0f172a;
+  --sf-slate-950: #090a0f;
 
-  /* Surfaces & Chrome */
-  --sf-bg-canvas: #f8fafc;
+  /* Surfaces & Borders */
+  --sf-bg-canvas: #f6f7f9;
   --sf-bg-surface: #ffffff;
   --sf-bg-muted: #f1f5f9;
   --sf-bg-subtle: #f8fafc;
-  --sf-border-subtle: rgba(15, 23, 42, 0.08);
-  --sf-border-strong: rgba(15, 23, 42, 0.16);
+  --sf-border-subtle: #e8ecf1;
+  --sf-border-strong: #d0d7e2;
   --sf-border-focus: #0f172a;
 
   /* Typography Roles */
@@ -32,36 +33,39 @@
   --sf-text-subtle: #94a3b8;
   --sf-text-inverse: #ffffff;
 
-  /* Linear-style Monochromatic Primary & Gold Micro-Accent */
-  --sf-primary-50:  #f8fafc;
-  --sf-primary-100: #f1f5f9;
-  --sf-primary-200: #e2e8f0;
+  /* Primary Monochromatic Accent */
+  --sf-primary-50:  #f1f5f9;
+  --sf-primary-100: #e2e8f0;
+  --sf-primary-200: #cbd5e1;
   --sf-primary-500: #0f172a;
-  --sf-primary-600: #090a0f;
-  --sf-primary-700: #000000;
+  --sf-primary-600: #0f172a;
+  --sf-primary-700: #020617;
 
-  /* Gold / Amber Micro-Accent (Live Dots, Seal, Logo) */
+  /* Brand Gold Micro-Accent */
   --sf-gold-400: #facc15;
   --sf-gold-500: #eab308;
   --sf-gold-600: #ca8a04;
 
   /* Semantics */
   --sf-success-50:  #ecfdf5;
+  --sf-success-100: #d1fae5;
   --sf-success-600: #059669;
   --sf-success-700: #047857;
 
   --sf-warning-50:  #fffbeb;
+  --sf-warning-100: #fef3c7;
   --sf-warning-600: #d97706;
   --sf-warning-700: #b45309;
 
   --sf-danger-50:   #fef2f2;
+  --sf-danger-100:  #fee2e2;
   --sf-danger-600:  #dc2626;
   --sf-danger-700:  #b91c1c;
 
-  --sf-info-50:     #f0f9ff;
-  --sf-info-600:    #0284c7;
+  --sf-info-50:     #eff6ff;
+  --sf-info-600:    #2563eb;
 
-  /* 4px Spacing Grid */
+  /* 4px Spacing Scale */
   --sf-space-1: 4px;
   --sf-space-2: 8px;
   --sf-space-3: 12px;
@@ -75,20 +79,20 @@
 
   /* Nested Radii System */
   --sf-radius-sm: 6px;
-  --sf-radius-md: 8px;   /* buttons, inputs */
-  --sf-radius-lg: 12px;  /* cards, standard containers */
-  --sf-radius-xl: 16px;  /* modal shells, primary drawers */
+  --sf-radius-md: 8px;
+  --sf-radius-lg: 12px;
+  --sf-radius-xl: 16px;
   --sf-radius-full: 9999px;
 
-  /* Restrained Soft Elevation (No colored neon shadows) */
+  /* Restrained Soft Elevation */
   --sf-shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
-  --sf-shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
-  --sf-shadow-md: 0 4px 6px -1px rgba(15, 23, 42, 0.06), 0 2px 4px -2px rgba(15, 23, 42, 0.04);
-  --sf-shadow-lg: 0 10px 15px -3px rgba(15, 23, 42, 0.08), 0 4px 6px -4px rgba(15, 23, 42, 0.03);
+  --sf-shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
+  --sf-shadow-md: 0 4px 10px -2px rgba(15, 23, 42, 0.07), 0 2px 4px -2px rgba(15, 23, 42, 0.04);
+  --sf-shadow-lg: 0 12px 24px -4px rgba(15, 23, 42, 0.1), 0 4px 8px -4px rgba(15, 23, 42, 0.04);
 
   /* Fonts */
   --sf-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-  --sf-font-mono: 'JetBrains Mono', Consolas, monospace;
+  --sf-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
 }
 
 /* Global Reset & Typography Baseline */
@@ -111,7 +115,8 @@ h1, h2, h3, h4, h5, h6 {
   font-family: var(--sf-font-sans);
   color: var(--sf-text-primary);
   font-weight: 600;
-  line-height: 1.3;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
   margin-top: 0;
 }
 
@@ -124,17 +129,74 @@ a {
   color: #0f172a;
   text-decoration: none;
   font-weight: 500;
-  transition: color 0.15s ease-in-out;
+  transition: color 0.15s ease;
 }
 a:hover {
   color: #2563eb;
 }
 
+/* Clean proportional tabular numbers — never clunky monospace for UI metrics */
 .tabular-nums {
-  font-variant-numeric: tabular-nums;
+  font-family: var(--sf-font-sans);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.font-monospace {
+  font-family: var(--sf-font-mono) !important;
+  font-variant-ligatures: none;
+}
+
+/* Override Bootstrap's bright pink inline <code> default */
+code {
   font-family: var(--sf-font-mono);
+  font-variant-ligatures: none;
+  font-size: 0.85em;
+  color: #1e293b;
+  background-color: #f1f5f9;
+  padding: 2px 5px;
+  border-radius: 4px;
+}
+
+pre code {
+  background: transparent;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
 }
 
 .bg-canvas {
   background-color: var(--sf-bg-canvas) !important;
 }
+
+/* Missing Slate & Semantic Utility Classes Used Across Templates */
+.bg-slate-50  { background-color: var(--sf-slate-50) !important; }
+.bg-slate-100 { background-color: var(--sf-slate-100) !important; }
+.bg-slate-200 { background-color: var(--sf-slate-200) !important; }
+.bg-slate-700 { background-color: var(--sf-slate-700) !important; }
+.bg-slate-800 { background-color: var(--sf-slate-800) !important; }
+.bg-slate-900 { background-color: var(--sf-slate-900) !important; }
+.bg-slate-950 { background-color: var(--sf-slate-950) !important; }
+
+.bg-success-50 { background-color: var(--sf-success-50) !important; }
+.bg-warning-50 { background-color: var(--sf-warning-50) !important; }
+.bg-danger-50  { background-color: var(--sf-danger-50) !important; }
+.bg-info-50    { background-color: var(--sf-info-50) !important; }
+
+.text-slate-300 { color: var(--sf-slate-300) !important; }
+.text-slate-400 { color: var(--sf-slate-400) !important; }
+.text-slate-500 { color: var(--sf-slate-500) !important; }
+.text-slate-600 { color: var(--sf-slate-600) !important; }
+.text-slate-700 { color: var(--sf-slate-700) !important; }
+.text-slate-800 { color: var(--sf-slate-800) !important; }
+.text-slate-900 { color: var(--sf-slate-900) !important; }
+
+.border-subtle    { border-color: var(--sf-border-subtle) !important; }
+.border-slate-100 { border-color: var(--sf-slate-100) !important; }
+.border-slate-200 { border-color: var(--sf-slate-200) !important; }
+.border-slate-800 { border-color: var(--sf-slate-800) !important; }
+.border-success-200 { border-color: #a7f3d0 !important; }
+
+.hover-bg-slate-50:hover { background-color: var(--sf-slate-50) !important; }
+.hover-white:hover { color: #ffffff !important; }
+.cursor-pointer { cursor: pointer; }
+.min-w-0 { min-width: 0; }
