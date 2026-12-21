@@ -1,89 +1,179 @@
 /* ==========================================================================
    ShipInterns Components Library
-   Cards, Buttons, Tables, Form Controls, Badges, Metrics
+   Clean Buttons, Stat Cards, Tables, Form Controls & Badges
    ========================================================================== */
 
-/* Buttons - Human-Crafted Pitch Black Capsule (Linear / Vercel Standard) */
-.btn-sf-primary, .btn-primary {
-  background-color: #090a0f !important;
+/* Buttons - Crisp SaaS Rounded Rectangles (8px radius, never wraps) */
+.btn-sf-primary,
+.btn-primary {
+  background-color: #0f172a !important;
   color: #ffffff !important;
-  border: 1px solid rgba(255, 255, 255, 0.14) !important;
-  padding: 9px 22px;
+  border: 1px solid #0f172a !important;
+  padding: 8px 16px;
   font-size: 0.875rem;
   font-weight: 500 !important;
-  border-radius: 9999px !important;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  line-height: 1.25;
+  border-radius: 8px !important;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08) !important;
+  transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease !important;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: var(--sf-space-2);
+  gap: 6px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  text-decoration: none;
 }
-.btn-sf-primary:hover, .btn-primary:hover,
-.btn-sf-primary:focus, .btn-primary:focus {
-  background-color: #1c1d27 !important;
-  border-color: rgba(255, 255, 255, 0.25) !important;
+.btn-sf-primary:hover,
+.btn-primary:hover,
+.btn-sf-primary:focus,
+.btn-primary:focus {
+  background-color: #1e293b !important;
+  border-color: #1e293b !important;
   color: #ffffff !important;
-  transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25) !important;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.14) !important;
+}
+.btn-sf-primary:active,
+.btn-primary:active {
+  background-color: #020617 !important;
+  box-shadow: none !important;
+}
+.btn-sf-primary:disabled,
+.btn-primary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
 }
 
-.btn-sf-primary:active, .btn-primary:active {
-  background-color: #000000 !important;
-  transform: translateY(0);
-}
-
-.btn-sf-secondary, .btn-secondary {
+.btn-sf-secondary,
+.btn-secondary {
   background-color: #ffffff !important;
   color: #0f172a !important;
-  border: 1px solid rgba(15, 23, 42, 0.14) !important;
-  padding: 9px 22px;
+  border: 1px solid #d0d7e2 !important;
+  padding: 8px 16px;
   font-size: 0.875rem;
   font-weight: 500;
-  border-radius: 9999px !important;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04) !important;
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  line-height: 1.25;
+  border-radius: 8px !important;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03) !important;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease !important;
   display: inline-flex;
   align-items: center;
-  gap: var(--sf-space-2);
+  justify-content: center;
+  gap: 6px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  text-decoration: none;
 }
-.btn-sf-secondary:hover, .btn-secondary:hover {
+.btn-sf-secondary:hover,
+.btn-secondary:hover {
   background-color: #f8fafc !important;
-  border-color: rgba(15, 23, 42, 0.24) !important;
+  border-color: #94a3b8 !important;
   color: #0f172a !important;
-  transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06) !important;
+}
+.btn-sf-secondary:disabled,
+.btn-secondary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
 }
 
 .btn-sf-ghost {
   background-color: transparent !important;
-  color: #475569 !important;
+  color: #334155 !important;
   border: 1px solid transparent !important;
-  padding: 8px 18px;
+  padding: 7px 12px;
   font-size: 0.875rem;
   font-weight: 500;
-  border-radius: 9999px !important;
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  line-height: 1.25;
+  border-radius: 8px !important;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease !important;
   display: inline-flex;
   align-items: center;
-  gap: var(--sf-space-2);
+  justify-content: center;
+  gap: 6px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  text-decoration: none;
 }
 .btn-sf-ghost:hover {
-  background-color: rgba(15, 23, 42, 0.05) !important;
+  background-color: #f1f5f9 !important;
   color: #0f172a !important;
-  transform: translateY(-1.5px);
 }
 
-/* Ensure ALL Buttons Have Rounded Corners & Smooth Elevation */
-.btn, .btn-sm, .btn-lg, .btn-sf-footer-sub, .btn-outline-primary, .btn-outline-secondary, .btn-outline-light, .btn-light, .btn-dark {
+/* Compact button size for table rows, filters & card headers */
+.btn-sf-primary.btn-sm,
+.btn-sf-secondary.btn-sm,
+.btn-sf-ghost.btn-sm,
+.btn-sm {
+  padding: 6px 12px !important;
+  font-size: 0.8125rem !important;
+  border-radius: 7px !important;
+}
+
+.btn-xs {
+  padding: 4px 10px !important;
+  font-size: 0.75rem !important;
+  line-height: 1.3 !important;
+  border-radius: 6px !important;
+  white-space: nowrap;
+}
+
+/* Subtle outline button polish */
+.btn-sf-outline {
+  background-color: #ffffff;
+  color: #334155;
+  border: 1px solid #e2e8f0;
+  padding: 5px 11px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.25;
+  border-radius: 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: all 0.15s ease;
+  text-decoration: none;
+}
+.btn-sf-outline:hover {
+  background-color: #f8fafc;
+  border-color: #cbd5e1;
+  color: #0f172a;
+}
+
+/* Consistent rounded corners for Bootstrap button variants */
+.btn,
+.btn-lg,
+.btn-sf-footer-sub,
+.btn-outline-primary,
+.btn-outline-secondary,
+.btn-outline-warning,
+.btn-outline-light,
+.btn-light,
+.btn-dark,
+.btn-success,
+.btn-danger {
+  border-radius: 8px !important;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease !important;
+}
+
+/* Preserve circular icon/number buttons where explicitly rounded-circle */
+.btn.rounded-circle {
+  border-radius: 50% !important;
+  padding: 0 !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Keep public pill buttons untouched where rounded-pill is used */
+.btn.rounded-pill {
   border-radius: 9999px !important;
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
-}
-.btn:hover, .btn-sm:hover, .btn-lg:hover {
-  transform: translateY(-2px);
-}
-.btn:active, .btn-sm:active, .btn-lg:active {
-  transform: translateY(0);
 }
 
 /* Cards */
@@ -96,79 +186,96 @@
   overflow: hidden;
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
-.sf-card:hover {
-  border-color: rgba(15, 23, 42, 0.12);
-}
 
 .sf-card-header {
-  padding: var(--sf-space-4) var(--sf-space-5);
+  padding: 14px 20px;
   border-bottom: 1px solid var(--sf-border-subtle);
   background-color: var(--sf-bg-surface);
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 12px;
 }
-.sf-card-header h3, .sf-card-header h2 {
-  font-size: 1rem;
+.sf-card-header h2,
+.sf-card-header h3 {
+  font-size: 0.9375rem;
   font-weight: 600;
   margin: 0;
   color: var(--sf-slate-900);
 }
 
 .sf-card-body {
-  padding: var(--sf-space-5);
+  padding: 20px;
 }
 
-/* Stat Metric Cards */
+/* Stat Metric Cards — clean numbers, single-line labels, crisp spacing */
 .sf-stat-card {
   background-color: var(--sf-bg-surface);
   border: 1px solid var(--sf-border-subtle);
   border-radius: var(--sf-radius-lg);
-  padding: var(--sf-space-5);
+  padding: 18px 20px;
   box-shadow: var(--sf-shadow-xs);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
 }
 .sf-stat-label {
   font-size: 0.8125rem;
   font-weight: 500;
   color: var(--sf-text-muted);
-  margin-bottom: var(--sf-space-2);
+  margin: 0;
+  line-height: 1.3;
 }
 .sf-stat-value {
+  font-family: var(--sf-font-sans);
+  font-variant-numeric: tabular-nums lining-nums;
   font-size: 1.75rem;
   font-weight: 700;
   color: var(--sf-slate-900);
-  font-family: var(--sf-font-mono);
-  line-height: 1.2;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+.sf-stat-unit {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--sf-text-muted);
+  letter-spacing: 0;
+  margin-left: 4px;
 }
 .sf-stat-meta {
   font-size: 0.75rem;
-  color: var(--sf-text-subtle);
-  margin-top: var(--sf-space-2);
+  font-weight: 500;
+  color: var(--sf-text-muted);
+  margin-top: 2px;
   display: flex;
   align-items: center;
-  gap: var(--sf-space-1);
+  gap: 5px;
+  line-height: 1.3;
 }
 
-/* Badges & Status Chips (Quiet Hairline Linear Standard) */
+/* Badges & Status Chips — crisp single-line tinted pills (no pulsing glow) */
 .sf-badge {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 3px 10px;
+  padding: 3px 9px;
   font-size: 0.75rem;
   font-weight: 500;
   border-radius: 9999px;
-  line-height: 1.4;
-  background-color: rgba(15, 23, 42, 0.03);
-  border: 1px solid rgba(15, 23, 42, 0.09);
+  line-height: 1.3;
+  background-color: #f1f5f9;
+  border: 1px solid #e2e8f0;
   color: #334155;
-  letter-spacing: 0.01em;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .sf-badge-primary {
-  background-color: #ffffff;
-  color: #0f172a;
-  border: 1px solid rgba(15, 23, 42, 0.12);
+  background-color: #eff6ff;
+  color: #1d4ed8;
+  border-color: #dbeafe;
 }
 .sf-badge-primary::before {
   content: '';
@@ -176,14 +283,14 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background-color: #eab308;
+  background-color: #2563eb;
   flex-shrink: 0;
 }
 
 .sf-badge-success {
-  background-color: #ffffff;
-  color: #0f172a;
-  border: 1px solid rgba(15, 23, 42, 0.1);
+  background-color: #ecfdf5;
+  color: #047857;
+  border-color: #d1fae5;
 }
 .sf-badge-success::before {
   content: '';
@@ -196,9 +303,9 @@
 }
 
 .sf-badge-warning {
-  background-color: #ffffff;
-  color: #0f172a;
-  border: 1px solid rgba(15, 23, 42, 0.1);
+  background-color: #fffbeb;
+  color: #b45309;
+  border-color: #fde68a;
 }
 .sf-badge-warning::before {
   content: '';
@@ -211,9 +318,9 @@
 }
 
 .sf-badge-danger {
-  background-color: #ffffff;
-  color: #0f172a;
-  border: 1px solid rgba(15, 23, 42, 0.1);
+  background-color: #fef2f2;
+  color: #b91c1c;
+  border-color: #fecaca;
 }
 .sf-badge-danger::before {
   content: '';
@@ -226,9 +333,9 @@
 }
 
 .sf-badge-neutral {
-  background-color: #ffffff;
+  background-color: #f8fafc;
   color: #475569;
-  border: 1px solid rgba(15, 23, 42, 0.09);
+  border-color: #e2e8f0;
 }
 
 /* Editorial Eyebrow & Status Announcements */
@@ -249,11 +356,12 @@
   padding: 5px 14px;
   border-radius: 9999px;
   background: #ffffff;
-  border: 1px solid rgba(15, 23, 42, 0.1);
+  border: 1px solid #e2e8f0;
   font-size: 0.8125rem;
   font-weight: 500;
   color: #334155;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+  white-space: nowrap;
 }
 
 .sf-status-dot {
@@ -262,7 +370,29 @@
   border-radius: 50%;
   background: #eab308;
   display: inline-block;
-  box-shadow: 0 0 0 3px rgba(234, 179, 8, 0.2);
+}
+
+/* Page Header Pattern */
+.sf-page-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.sf-page-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--sf-slate-900);
+  letter-spacing: -0.025em;
+  margin: 0;
+  line-height: 1.2;
+}
+.sf-page-subtitle {
+  font-size: 0.875rem;
+  color: var(--sf-text-muted);
+  margin: 4px 0 0 0;
 }
 
 /* Form Controls */
@@ -270,13 +400,15 @@
   font-size: 0.8125rem;
   font-weight: 500;
   color: var(--sf-text-secondary);
-  margin-bottom: var(--sf-space-1);
+  margin-bottom: 6px;
   display: block;
 }
 
-.sf-input, .sf-select, .sf-textarea {
+.sf-input,
+.sf-select,
+.sf-textarea {
   width: 100%;
-  padding: 9px 13px;
+  padding: 8px 12px;
   font-size: 0.875rem;
   color: var(--sf-text-primary);
   background-color: var(--sf-bg-surface);
@@ -284,13 +416,15 @@
   border-radius: var(--sf-radius-md);
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
-.sf-input:focus, .sf-select:focus, .sf-textarea:focus {
+.sf-input:focus,
+.sf-select:focus,
+.sf-textarea:focus {
   outline: none;
-  border-color: var(--sf-primary-600);
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+  border-color: #0f172a;
+  box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.08);
 }
 
-/* Tables */
+/* Tables — crisp alignment, zero yellow tint, no horizontal scroll clutter */
 .sf-table-wrapper {
   overflow-x: auto;
   border: 1px solid var(--sf-border-subtle);
@@ -302,43 +436,64 @@
   width: 100%;
   border-collapse: collapse;
   text-align: left;
+  margin: 0;
 }
 .sf-table th {
-  background-color: var(--sf-slate-50);
-  color: var(--sf-text-muted);
-  font-size: 0.75rem;
+  background-color: #f8fafc;
+  color: #64748b;
+  font-size: 0.72rem;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  padding: 12px 16px;
+  padding: 11px 20px;
   border-bottom: 1px solid var(--sf-border-subtle);
+  white-space: nowrap;
 }
 .sf-table td {
-  padding: 14px 16px;
+  padding: 14px 20px;
   font-size: 0.875rem;
   color: var(--sf-text-secondary);
   border-bottom: 1px solid var(--sf-border-subtle);
   vertical-align: middle;
 }
+.sf-table tbody tr {
+  transition: background-color 0.12s ease;
+}
 .sf-table tbody tr:hover {
-  background-color: var(--sf-slate-50);
+  background-color: #f8fafc;
 }
 .sf-table tbody tr:last-child td {
   border-bottom: none;
 }
 
+/* Avatar circle */
+.sf-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background-color: #f1f5f9;
+  color: #0f172a;
+  border: 1px solid #e2e8f0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 0.75rem;
+  flex-shrink: 0;
+}
+
 /* Progress bar */
 .sf-progress-bar {
-  height: 8px;
-  background-color: var(--sf-slate-100);
+  height: 6px;
+  background-color: #e8ecf1;
   border-radius: var(--sf-radius-full);
   overflow: hidden;
 }
 .sf-progress-fill {
   height: 100%;
-  background-color: var(--sf-primary-600);
+  background-color: #0f172a;
   border-radius: var(--sf-radius-full);
-  transition: width 0.3s ease;
+  transition: width 0.4s ease;
 }
 .sf-progress-fill.success {
   background-color: var(--sf-success-600);
@@ -352,118 +507,49 @@
   color: #2563eb !important;
 }
 .bg-primary {
-  background-color: #090a0f !important;
+  background-color: #0f172a !important;
   color: #ffffff !important;
 }
 .bg-primary-50 {
-  background-color: #f8fafc !important;
+  background-color: #f1f5f9 !important;
+}
+.bg-primary-100 {
+  background-color: #e2e8f0 !important;
 }
 .border-primary-200 {
-  border-color: rgba(15, 23, 42, 0.1) !important;
+  border-color: #cbd5e1 !important;
 }
 .border-primary {
-  border-color: #090a0f !important;
+  border-color: #0f172a !important;
 }
 
-/* ==========================================================================
-   Global Website Animations & Fluid Micro-Interactions
-   ========================================================================== */
-
-@keyframes sfFadeInUp {
-  0% {
-    opacity: 0;
-    transform: translateY(18px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
+/* Subtle App Shell Transitions (no distracting yellow flashes or jumps) */
 @keyframes sfFadeIn {
   0% { opacity: 0; }
   100% { opacity: 1; }
 }
 
 @keyframes sfSlideDown {
-  0% {
-    opacity: 0;
-    transform: translateY(-24px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  0% { opacity: 0; transform: translateY(-16px); }
+  100% { opacity: 1; transform: translateY(0); }
 }
 
-@keyframes sfScaleIn {
-  0% {
-    opacity: 0;
-    transform: scale(0.96);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-@keyframes sfPulseGold {
-  0%, 100% {
-    box-shadow: 0 0 0 0 rgba(234, 179, 8, 0.45);
-  }
-  50% {
-    box-shadow: 0 0 0 8px rgba(234, 179, 8, 0);
-  }
-}
-
-/* Page, Shell & Card entrance effects */
 .sf-floating-header {
-  animation: sfSlideDown 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: sfSlideDown 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-.sf-public-main, .sf-main-wrapper {
-  animation: sfFadeIn 0.35s ease-out both;
+.sf-public-main,
+.sf-main-wrapper {
+  animation: sfFadeIn 0.25s ease-out both;
 }
 
-.sf-card {
-  animation: sfFadeInUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
-  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease !important;
+/* Subtle border highlight only on public landing cards */
+.sf-public-main .sf-card:hover {
+  border-color: #cbd5e1;
+  box-shadow: var(--sf-shadow-sm);
 }
 
-.sf-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 14px 30px -6px rgba(15, 23, 42, 0.1), 0 4px 10px -2px rgba(15, 23, 42, 0.04) !important;
-  border-color: rgba(234, 179, 8, 0.4) !important;
-}
-
-/* Interactive Table Row Hover Motion */
-.sf-table tbody tr {
-  transition: background-color 0.15s ease, transform 0.15s ease;
-}
-.sf-table tbody tr:hover {
-  background-color: rgba(254, 249, 195, 0.35);
-  transform: translateX(2px);
-}
-
-/* Sidebar Item Fluid Motion */
-.sf-sidebar-item {
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
-}
-.sf-sidebar-item:hover {
-  transform: translateX(4px);
-}
-
-/* Live Badge Glow */
-.sf-badge-primary {
-  animation: sfPulseGold 2.8s infinite ease-in-out;
-}
-
-/* Progress bar fill transition */
-.sf-progress-fill {
-  transition: width 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-/* Accessible reduced motion support */
+/* Accessible reduced motion */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
