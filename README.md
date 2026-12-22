@@ -40,6 +40,7 @@ ShipInterns is a production-grade, enterprise-ready internship and training acad
 - [x] **PR #29**: `feat/29-admin-and-hr-portal` - Admin cohort governance console and HR corporate talent sourcing portal
 - [x] **PR #30**: `feat/30-polish-qa-documentation` - Student analytics dashboard, full end-to-end test suite, and architecture documentation
 
+
 ## Running the Application
 ```bash
 # 1. Install dependencies
