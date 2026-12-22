@@ -16,7 +16,7 @@
     </div>
 
     <!-- Login Card -->
-    <div class="sf-card p-4 bg-white border">
+    <div class="sf-card sf-auth-card p-4 bg-white">
       <!-- Quick Demo Switcher -->
       <div class="mb-3 p-2 bg-slate-50 rounded border">
         <div class="text-slate-400 small fw-medium mb-1" style="font-size: 0.75rem;">Quick Role Demo Fill:</div>
@@ -30,23 +30,14 @@
 
       <form id="loginForm" onsubmit="handleLogin(event)">
         <div class="mb-3">
-          <label class="sf-label" for="nameInput">Full Name</label>
-          <input type="text" id="nameInput" class="sf-input" placeholder="Enter your full name" autocomplete="name" value="Dhatchanamoorthi Anbazhagan">
-          <div class="text-slate-400 small mt-1" style="font-size: 0.75rem;">This name will be displayed across your Student Profile, Skill Passport & Certificates.</div>
-        </div>
-
-        <div class="mb-3">
           <label class="sf-label" for="emailInput">Institutional / Work Email</label>
-          <input type="email" id="emailInput" class="sf-input" required placeholder="dhatcha2006@shipinterns.edu" autocomplete="email">
+          <input type="email" id="emailInput" class="sf-input" required autocomplete="email">
         </div>
 
         <div class="mb-3">
-          <div class="d-flex justify-content-between align-items-center mb-1">
-            <label class="sf-label mb-0" for="passwordInput">Password</label>
-            <a href="{{ url_for('forgot_password') }}" class="small text-primary">Forgot password?</a>
-          </div>
+          <label class="sf-label" for="passwordInput">Password</label>
           <div class="position-relative">
-            <input type="password" id="passwordInput" class="sf-input pe-5" required placeholder="••••••••" autocomplete="current-password">
+            <input type="password" id="passwordInput" class="sf-input pe-5" required autocomplete="current-password">
             <button type="button" class="btn btn-sm btn-link position-absolute top-50 end-0 translate-middle-y text-slate-400 me-1" onclick="togglePassword()">
               <i data-lucide="eye" id="pwIcon" style="width: 16px; height: 16px;"></i>
             </button>
@@ -58,7 +49,7 @@
             <input class="form-check-input" type="checkbox" id="rememberMe" checked>
             <label class="form-check-label text-slate-600 small" for="rememberMe">Remember me</label>
           </div>
-          <span class="text-slate-400 small">Demo mode</span>
+          <a href="{{ url_for('forgot_password') }}" class="small text-primary">Forgot password?</a>
         </div>
 
         <button type="submit" id="loginBtn" class="btn-sf-primary w-100 py-2">
@@ -84,13 +75,6 @@ function fillDemo(role) {
     admin: 'admin@shipinterns.edu',
     hr: 'hr.partner@shipinterns.edu'
   };
-  const nameMap = {
-    student: 'Dhatchanamoorthi Anbazhagan',
-    mentor: 'Sarah Jenkins',
-    admin: 'System Admin',
-    hr: 'Enterprise Talent Partner'
-  };
-  document.getElementById('nameInput').value = nameMap[role] || 'Dhatchanamoorthi Anbazhagan';
   document.getElementById('emailInput').value = emailMap[role] || 'student@shipinterns.edu';
   document.getElementById('passwordInput').value = 'ShipInterns2026!';
 }
@@ -114,11 +98,10 @@ async function handleLogin(e) {
   btn.disabled = true;
   btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span> Authenticating...';
 
-  const name = document.getElementById('nameInput').value.trim();
   const email = document.getElementById('emailInput').value.trim();
   const password = document.getElementById('passwordInput').value;
 
-  const res = await ShipInternsAPI.auth.login({ email, password, name });
+  const res = await ShipInternsAPI.auth.login({ email, password });
   if (res.success) {
     ShipInternsUI.showToast('Authentication successful. Redirecting...', 'success', 'Welcome');
     setTimeout(() => {

@@ -16,16 +16,16 @@
     </div>
 
     <!-- Registration Card -->
-    <div class="sf-card p-4 bg-white border">
+    <div class="sf-card sf-auth-card p-4 bg-white">
       <form id="registerForm" onsubmit="handleRegister(event)">
         <div class="mb-3">
           <label class="sf-label" for="regName">Full Legal Name</label>
-          <input type="text" id="regName" class="sf-input" required placeholder="Dhatchanamoorthi Anbazhagan" autocomplete="name">
+          <input type="text" id="regName" class="sf-input" required autocomplete="name">
         </div>
 
         <div class="mb-3">
           <label class="sf-label" for="regEmail">University or College Email</label>
-          <input type="email" id="regEmail" class="sf-input" required placeholder="dhatcha2006@university.edu" autocomplete="email">
+          <input type="email" id="regEmail" class="sf-input" required autocomplete="email">
           <div class="text-muted small mt-1" style="font-size: 0.75rem;">Institutional email preferred for academic credits.</div>
         </div>
 
@@ -42,12 +42,32 @@
         <div class="row g-3 mb-3">
           <div class="col-sm-6">
             <label class="sf-label" for="regPassword">Password</label>
-            <input type="password" id="regPassword" class="sf-input" required minlength="8" placeholder="••••••••" autocomplete="new-password">
+            <div class="position-relative">
+              <input type="password" id="regPassword" class="sf-input pe-5" required minlength="8" autocomplete="new-password">
+              <button type="button" class="btn btn-sm btn-link position-absolute top-50 end-0 translate-middle-y text-slate-400 me-1" onclick="toggleRegPassword('regPassword', 'regPwIcon1')" aria-label="Show password">
+                <i data-lucide="eye" id="regPwIcon1" style="width: 16px; height: 16px;"></i>
+              </button>
+            </div>
           </div>
           <div class="col-sm-6">
             <label class="sf-label" for="regConfirm">Confirm Password</label>
-            <input type="password" id="regConfirm" class="sf-input" required minlength="8" placeholder="••••••••" autocomplete="new-password">
+            <div class="position-relative">
+              <input type="password" id="regConfirm" class="sf-input pe-5" required minlength="8" autocomplete="new-password">
+              <button type="button" class="btn btn-sm btn-link position-absolute top-50 end-0 translate-middle-y text-slate-400 me-1" onclick="toggleRegPassword('regConfirm', 'regPwIcon2')" aria-label="Show confirm password">
+                <i data-lucide="eye" id="regPwIcon2" style="width: 16px; height: 16px;"></i>
+              </button>
+            </div>
           </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="sf-label" for="regDocument">File Verification (Student ID / Resume)</label>
+          <label for="regDocument" id="fileDropZone" class="d-flex flex-column align-items-center justify-content-center p-3 border rounded-3 bg-slate-50 text-center cursor-pointer" style="border-style: dashed !important; border-color: #cbd5e1 !important; transition: border-color 0.15s ease, background-color 0.15s ease;">
+            <i data-lucide="upload-cloud" class="text-slate-500 mb-1" style="width: 22px; height: 22px;"></i>
+            <span class="small fw-medium text-slate-800" id="fileDropLabel">Click to upload or drag &amp; drop</span>
+            <span class="text-slate-400" style="font-size: 0.72rem;" id="fileDropHint">PDF, PNG, or JPG (Admin will verify before approval)</span>
+            <input type="file" id="regDocument" class="d-none" accept=".pdf,.png,.jpg,.jpeg" required onchange="updateFileLabel(this)">
+          </label>
         </div>
 
         <div class="form-check mb-4">
@@ -73,6 +93,28 @@
 
 {% block extra_scripts %}
 <script>
+function updateFileLabel(input) {
+  const label = document.getElementById('fileDropLabel');
+  const hint = document.getElementById('fileDropHint');
+  const zone = document.getElementById('fileDropZone');
+  if (input.files && input.files.length > 0) {
+    const f = input.files[0];
+    label.textContent = f.name;
+    hint.textContent = `${(f.size / 1024).toFixed(1)} KB · Ready for verification`;
+    zone.style.borderColor = '#0f172a';
+    zone.style.backgroundColor = '#f1f5f9';
+  }
+}
+
+function toggleRegPassword(inputId, iconId) {
+  const input = document.getElementById(inputId);
+  const icon = document.getElementById(iconId);
+  const show = input.type === 'password';
+  input.type = show ? 'text' : 'password';
+  icon.setAttribute('data-lucide', show ? 'eye-off' : 'eye');
+  if (window.lucide) lucide.createIcons();
+}
+
 async function handleRegister(e) {
   e.preventDefault();
   const p1 = document.getElementById('regPassword').value;
@@ -87,16 +129,26 @@ async function handleRegister(e) {
   btn.disabled = true;
   btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span> Enrolling...';
 
-  const payload = {
-    name: document.getElementById('regName').value.trim(),
-    email: document.getElementById('regEmail').value.trim(),
-    track: document.getElementById('regTrack').value,
-    password: p1
-  };
+  const formData = new FormData();
+  formData.append('name', document.getElementById('regName').value.trim());
+  formData.append('email', document.getElementById('regEmail').value.trim());
+  formData.append('track', document.getElementById('regTrack').value);
+  formData.append('password', p1);
+  const fileInput = document.getElementById('regDocument');
+  if (fileInput.files.length > 0) {
+    formData.append('document', fileInput.files[0]);
+  }
 
-  const res = await ShipInternsAPI.auth.register(payload);
+  let res = { success: false, error: 'Failed to register' };
+  try {
+    const resp = await fetch('/api/v1/auth/register', { method: 'POST', body: formData });
+    const data = await resp.json();
+    res = resp.ok ? { success: true, data } : { success: false, error: data.message };
+  } catch (err) {
+    res = { success: false, error: err.message };
+  }
   if (res.success) {
-    ShipInternsUI.showToast('Account created successfully! Redirecting to sign in...', 'success', 'Enrollment Confirmed');
+    ShipInternsUI.showToast('Registration submitted! Waiting for admin approval.', 'success', 'Pending Approval');
     setTimeout(() => {
       window.location.href = '/auth/login';
     }, 1200);

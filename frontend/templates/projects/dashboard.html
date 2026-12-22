@@ -9,10 +9,6 @@
     <p class="sf-page-subtitle">Squad 04 &middot; Event Bus &amp; Notification Service</p>
   </div>
   <div class="d-flex align-items-center gap-2">
-    <a href="{{ url_for('project_tasks') }}" class="btn-sf-secondary">
-      <i data-lucide="kanban" style="width: 15px; height: 15px;"></i>
-      <span>Kanban Board</span>
-    </a>
     <a href="{{ url_for('github_submit') }}" class="btn-sf-primary">
       <i data-lucide="git-pull-request" style="width: 15px; height: 15px;"></i>
       <span>Submit PR</span>
@@ -20,35 +16,36 @@
   </div>
 </div>
 
-<!-- 4 Clean KPI Cards -->
-<div class="row g-3 mb-4">
-  <div class="col-sm-6 col-xl-3">
-    <div class="sf-stat-card">
-      <div class="sf-stat-label">Sprint Progress</div>
-      <div class="sf-stat-value">76%</div>
-      <div class="sf-progress-bar my-1"><div class="sf-progress-fill" style="width: 76%;"></div></div>
-      <div class="sf-stat-meta text-slate-500">12 / 16 points done</div>
+<!-- Compact Summary Strip -->
+<div class="sf-card p-3 px-4 mb-4">
+  <div class="row g-3 align-items-center">
+    <div class="col-6 col-md-3">
+      <div class="text-slate-500 small">Sprint Progress</div>
+      <div class="d-flex align-items-baseline gap-2">
+        <span class="fs-5 fw-bold text-slate-900 tabular-nums">76%</span>
+        <span class="text-slate-500" style="font-size: 0.75rem;">12 / 16 pts</span>
+      </div>
     </div>
-  </div>
-  <div class="col-sm-6 col-xl-3">
-    <div class="sf-stat-card">
-      <div class="sf-stat-label">CI Checks</div>
-      <div class="sf-stat-value text-success">42<span class="sf-stat-unit">/ 42</span></div>
-      <div class="sf-stat-meta text-success">All tests passing</div>
+    <div class="col-6 col-md-3">
+      <div class="text-slate-500 small">CI Checks</div>
+      <div class="d-flex align-items-baseline gap-2">
+        <span class="fs-5 fw-bold text-success tabular-nums">42 / 42</span>
+        <span class="text-success" style="font-size: 0.75rem;">passing</span>
+      </div>
     </div>
-  </div>
-  <div class="col-sm-6 col-xl-3">
-    <div class="sf-stat-card">
-      <div class="sf-stat-label">Squad Size</div>
-      <div class="sf-stat-value">8</div>
-      <div class="sf-stat-meta text-slate-500">Lead: Sarah Jenkins</div>
+    <div class="col-6 col-md-3">
+      <div class="text-slate-500 small">Squad Size</div>
+      <div class="d-flex align-items-baseline gap-2">
+        <span class="fs-5 fw-bold text-slate-900 tabular-nums">8</span>
+        <span class="text-slate-500" style="font-size: 0.75rem;">Lead: Sarah</span>
+      </div>
     </div>
-  </div>
-  <div class="col-sm-6 col-xl-3">
-    <div class="sf-stat-card">
-      <div class="sf-stat-label">Open PRs</div>
-      <div class="sf-stat-value">2</div>
-      <div class="sf-stat-meta text-slate-500">Base branch: main</div>
+    <div class="col-6 col-md-3">
+      <div class="text-slate-500 small">Open PRs</div>
+      <div class="d-flex align-items-baseline gap-2">
+        <span class="fs-5 fw-bold text-slate-900 tabular-nums">2</span>
+        <span class="text-slate-500" style="font-size: 0.75rem;">branch: main</span>
+      </div>
     </div>
   </div>
 </div>

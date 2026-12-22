@@ -1,4 +1,5 @@
 {% extends "base_app.html" %}
+{% set _role = current_user.role if current_user and current_user.role else 'student' %}
 
 {% block title %}Meetings | ShipInterns{% endblock %}
 
@@ -6,7 +7,17 @@
 <div class="sf-page-header">
   <div>
     <h1 class="sf-page-title">Meetings</h1>
-    <p class="sf-page-subtitle">Schedule 1-on-1s and squad calls.</p>
+    <p class="sf-page-subtitle">
+      {% if _role == 'student' %}
+        Join scheduled mentor calls and squad syncs.
+      {% elif _role == 'mentor' %}
+        Schedule 1-on-1s and reviews with your students.
+      {% elif _role == 'admin' %}
+        Schedule syncs with mentors.
+      {% else %}
+        Connect with mentors and admins.
+      {% endif %}
+    </p>
   </div>
   <a href="{{ url_for('zoom_meet') }}" class="btn-sf-secondary">
     <i data-lucide="video" style="width: 15px; height: 15px;"></i>
@@ -15,35 +26,58 @@
 </div>
 
 <div class="row g-4">
+  {% if _role != 'student' %}
   <div class="col-lg-5">
     <div class="sf-card p-4 mb-0">
-      <h2 class="h6 fw-semibold text-slate-900 mb-3">Book a Call</h2>
+      <h2 class="h6 fw-semibold text-slate-900 mb-3">
+        {% if _role == 'mentor' %}Schedule Student Call
+        {% elif _role == 'admin' %}Schedule Mentor Sync
+        {% else %}Connect with Mentor / Admin{% endif %}
+      </h2>
 
       <form id="meetSchedulerForm" onsubmit="handleScheduleMeet(event)">
         <div class="mb-3">
           <label class="sf-label">Topic</label>
-          <input type="text" id="meetTitleInput" class="sf-input" value="Sprint 4 PR #42 Review" required>
+          <input type="text" id="meetTitleInput" class="sf-input" required>
         </div>
 
         <div class="mb-3">
-          <label class="sf-label">Mentor</label>
-          <select class="sf-select" id="meetMentorSelect" required>
-            <option selected>Sarah Jenkins</option>
-            <option>Marcus Kumar</option>
-            <option>Elena Rostova</option>
-            <option>David Tanaka</option>
+          <label class="sf-label">
+            {% if _role == 'mentor' %}Student
+            {% elif _role == 'admin' %}Mentor
+            {% else %}Mentor / Admin{% endif %}
+          </label>
+          <select class="sf-select" id="meetTargetSelect" required>
+            {% if _role == 'mentor' %}
+              <option selected>All Students (Group Meet)</option>
+              <option>Dhatchanamoorthi Anbazhagan</option>
+              <option>Marcus Vance</option>
+              <option>Elena Rostova</option>
+              <option>Liam Kelling</option>
+            {% elif _role == 'admin' %}
+              <option>Sarah Jenkins</option>
+              <option>Marcus Kumar</option>
+              <option>Elena Rostova</option>
+              <option>David Tanaka</option>
+              <option>All Mentors</option>
+            {% else %}
+              <option>Sarah Jenkins (Mentor)</option>
+              <option>Marcus Kumar (Mentor)</option>
+              <option>System Admin</option>
+              <option>All Mentors &amp; Admins</option>
+            {% endif %}
           </select>
         </div>
 
         <div class="row g-3 mb-3">
           <div class="col-sm-6">
             <label class="sf-label">Date</label>
-            <input type="date" class="sf-input" value="2026-03-31" required>
+            <input type="date" id="meetDateInput" class="sf-input" required>
           </div>
           <div class="col-sm-6">
             <label class="sf-label">Time</label>
-            <select class="sf-select">
-              <option selected>4:30 &ndash; 5:00 PM</option>
+            <select class="sf-select" id="meetTimeInput">
+              <option>4:30 &ndash; 5:00 PM</option>
               <option>5:00 &ndash; 5:30 PM</option>
               <option>5:30 &ndash; 6:00 PM</option>
             </select>
@@ -52,7 +86,7 @@
 
         <div class="mb-4">
           <label class="sf-label">Notes</label>
-          <textarea class="sf-textarea" rows="2" placeholder="Optional agenda...">Walk through connection pooling fixes.</textarea>
+          <textarea class="sf-textarea" rows="2"></textarea>
         </div>
 
         <button type="submit" id="scheduleBtn" class="btn-sf-primary w-100">
@@ -62,8 +96,9 @@
       </form>
     </div>
   </div>
+  {% endif %}
 
-  <div class="col-lg-7">
+  <div class="{{ 'col-12' if _role == 'student' else 'col-lg-7' }}">
     <div class="sf-card mb-0">
       <div class="sf-card-header">
         <h2>Upcoming</h2>
@@ -74,12 +109,12 @@
           <thead>
             <tr>
               <th>Meeting</th>
-              <th>Mentor</th>
+              <th>{{ 'Host' if _role == 'student' else 'With' }}</th>
               <th>Time</th>
               <th class="text-end">Action</th>
             </tr>
           </thead>
-          <tbody>
+          <tbody id="meetingsTableBody">
             <tr>
               <td>
                 <div class="fw-semibold text-slate-900">PR #42 Code Review</div>
@@ -114,15 +149,32 @@
 <script>
 function handleScheduleMeet(e) {
   e.preventDefault();
-  const btn = document.getElementById('scheduleBtn');
-  btn.disabled = true;
-  btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span> Scheduling...';
+  const topic = document.getElementById('meetTitleInput').value.trim();
+  const target = document.getElementById('meetTargetSelect').value;
+  const dateVal = document.getElementById('meetDateInput').value;
+  const timeVal = document.getElementById('meetTimeInput').value;
+
+  const tbody = document.getElementById('meetingsTableBody');
+  const slug = Math.random().toString(36).substring(2, 5) + '-' + Math.random().toString(36).substring(2, 6);
+  const tr = document.createElement('tr');
+  tr.innerHTML = `
+    <td>
+      <div class="fw-semibold text-slate-900"></div>
+      <div class="text-slate-500 font-monospace" style="font-size: 0.75rem;">meet.google.com/${slug}</div>
+    </td>
+    <td class="text-slate-700 small"></td>
+    <td class="tabular-nums text-slate-600 small text-nowrap"></td>
+    <td class="text-end">
+      <a href="https://meet.google.com" target="_blank" class="btn-sf-primary btn-sm">Join</a>
+    </td>
+  `;
+  tr.querySelector('.fw-semibold').textContent = topic;
+  tr.children[1].textContent = target;
+  tr.children[2].textContent = `${dateVal} · ${timeVal}`;
+  tbody.prepend(tr);
+
+  e.target.reset();
   ShipInternsUI.showToast('Google Meet link created.', 'success', 'Scheduled');
-  setTimeout(() => {
-    btn.disabled = false;
-    btn.innerHTML = '<i data-lucide="calendar-plus" style="width: 15px; height: 15px;"></i> <span>Create Meet Link</span>';
-    if (window.lucide) lucide.createIcons();
-  }, 900);
 }
 </script>
 {% endblock %}
