@@ -1,12 +1,12 @@
 {% extends "base_app.html" %}
 
-{% block title %}HR Talent Portal | ShipInterns{% endblock %}
+{% block title %}Talent Directory | ShipInterns{% endblock %}
 
 {% block content %}
 <div class="sf-page-header">
   <div>
     <h1 class="sf-page-title">Talent Directory</h1>
-    <p class="sf-page-subtitle">Browse top-rated interns ready for hiring.</p>
+    <p class="sf-page-subtitle">Mentor-verified interns available for hiring.</p>
   </div>
   <button class="btn-sf-primary" onclick="exportShortlist()">
     <i data-lucide="download" style="width: 15px; height: 15px;"></i>
@@ -14,35 +14,23 @@
   </button>
 </div>
 
-<!-- Search & Filter Bar -->
-<div class="sf-card p-3 mb-4">
-  <div class="row g-3 align-items-center">
-    <div class="col-lg-5">
-      <div class="position-relative">
-        <input type="text" id="talentSearchInput" class="sf-input pe-5" placeholder="Search by name or skill (Flask, PyTorch, SQL...)" oninput="filterCandidates()">
-        <i data-lucide="search" class="position-absolute top-50 end-0 translate-middle-y me-3 text-slate-400" style="width: 15px; height: 15px;"></i>
+<div class="sf-card mb-0">
+  <div class="sf-card-header flex-wrap gap-2">
+    <div class="d-flex flex-wrap align-items-center gap-2">
+      <div class="position-relative" style="width: 240px;">
+        <input type="text" id="talentSearchInput" class="sf-input py-1 ps-3 pe-4" style="height: 34px; font-size: 0.8125rem;" placeholder="Search name or skill..." oninput="filterCandidates()">
+        <i data-lucide="search" class="position-absolute top-50 end-0 translate-middle-y me-2 text-slate-400" style="width: 14px; height: 14px;"></i>
       </div>
-    </div>
-    <div class="col-sm-6 col-lg-3">
-      <select class="sf-select" id="talentTrackSelect" onchange="filterCandidates()">
+      <select class="sf-select py-1" id="talentTrackSelect" style="width: 170px; height: 34px; font-size: 0.8125rem;" onchange="filterCandidates()">
         <option value="all" selected>All Tracks</option>
         <option value="fullstack">Full-Stack Python</option>
         <option value="ai">Applied AI</option>
         <option value="cloud">Cloud &amp; SRE</option>
       </select>
     </div>
-    <div class="col-sm-6 col-lg-4 text-lg-end">
-      <span class="sf-badge sf-badge-success" id="candidateCountBadge">2 candidates shown</span>
-    </div>
+    <span class="text-slate-500 small" id="candidateCountBadge">2 candidates</span>
   </div>
-</div>
 
-<!-- Candidates Table -->
-<div class="sf-card mb-0">
-  <div class="sf-card-header">
-    <h2>Top Candidates</h2>
-    <span class="text-slate-500 small">Mentor verified</span>
-  </div>
   <div class="table-responsive">
     <table class="sf-table">
       <thead>
@@ -60,13 +48,7 @@
             <div class="fw-semibold text-slate-900">Dhatchanamoorthi Anbazhagan</div>
             <div class="text-slate-500" style="font-size: 0.78rem;">State Institute of Technology</div>
           </td>
-          <td>
-            <div class="d-flex flex-wrap gap-1">
-              <span class="sf-badge sf-badge-neutral">Python</span>
-              <span class="sf-badge sf-badge-neutral">Flask</span>
-              <span class="sf-badge sf-badge-neutral">PostgreSQL</span>
-            </div>
-          </td>
+          <td class="text-slate-600 small">Python, Flask, PostgreSQL</td>
           <td class="tabular-nums fw-bold text-success">95.4</td>
           <td><span class="sf-badge sf-badge-success">Available</span></td>
           <td class="text-end">
@@ -82,13 +64,7 @@
             <div class="fw-semibold text-slate-900">Marcus Vance</div>
             <div class="text-slate-500" style="font-size: 0.78rem;">Tech University</div>
           </td>
-          <td>
-            <div class="d-flex flex-wrap gap-1">
-              <span class="sf-badge sf-badge-neutral">FastAPI</span>
-              <span class="sf-badge sf-badge-neutral">PyTorch</span>
-              <span class="sf-badge sf-badge-neutral">Qdrant</span>
-            </div>
-          </td>
+          <td class="text-slate-600 small">FastAPI, PyTorch, Qdrant</td>
           <td class="tabular-nums fw-bold text-success">94.8</td>
           <td><span class="sf-badge sf-badge-success">Available</span></td>
           <td class="text-end">
@@ -119,7 +95,7 @@ function filterCandidates() {
     if (show) visible++;
   });
 
-  document.getElementById('candidateCountBadge').textContent = `${visible} candidate${visible === 1 ? '' : 's'} shown`;
+  document.getElementById('candidateCountBadge').textContent = `${visible} candidate${visible === 1 ? '' : 's'}`;
 }
 function shortlistCandidate(name) {
   ShipInternsUI.showToast(`${name} added to your shortlist.`, 'success', 'Shortlisted');
