@@ -8,101 +8,117 @@
     <h1 class="sf-page-title">Roadmap</h1>
     <p class="sf-page-subtitle">8-sprint path for Full-Stack Python &amp; React.</p>
   </div>
-  <div class="d-flex gap-2">
-    <span class="sf-badge sf-badge-success">3 done</span>
-    <span class="sf-badge sf-badge-primary">Sprint 4 active</span>
+  <div class="d-flex align-items-center gap-2">
+    <span class="sf-badge sf-badge-success" id="doneCountBadge">3 done</span>
+    <span class="sf-badge sf-badge-primary" id="activeSprintBadge">Sprint 4 active</span>
+    <button type="button" class="btn-sf-secondary btn-sm" onclick="resetRoadmap()" title="Reset progress">
+      <i data-lucide="rotate-ccw" style="width: 13px; height: 13px;"></i>
+      <span>Reset</span>
+    </button>
   </div>
 </div>
 
 <div class="sf-card p-4 p-md-5 mb-0">
-  <div class="sf-roadmap-tree">
-    <div class="sf-roadmap-node">
-      <div class="sf-node-dot completed"><i data-lucide="check" style="width: 15px; height: 15px;"></i></div>
-      <div class="p-3 bg-slate-50 border border-subtle rounded-3">
-        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-1">
-          <h2 class="h6 fw-semibold text-slate-900 mb-0">Sprint 1: Advanced Python</h2>
-          <span class="sf-badge sf-badge-success tabular-nums">98%</span>
-        </div>
-        <div class="text-slate-500 small">Decorators, async generators, profiling, and pytest.</div>
-      </div>
-    </div>
-
-    <div class="sf-roadmap-node">
-      <div class="sf-node-dot completed"><i data-lucide="check" style="width: 15px; height: 15px;"></i></div>
-      <div class="p-3 bg-slate-50 border border-subtle rounded-3">
-        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-1">
-          <h2 class="h6 fw-semibold text-slate-900 mb-0">Sprint 2: Flask &amp; WSGI</h2>
-          <span class="sf-badge sf-badge-success tabular-nums">95%</span>
-        </div>
-        <div class="text-slate-500 small">Application factories, blueprints, middleware, and logging.</div>
-      </div>
-    </div>
-
-    <div class="sf-roadmap-node">
-      <div class="sf-node-dot completed"><i data-lucide="check" style="width: 15px; height: 15px;"></i></div>
-      <div class="p-3 bg-slate-50 border border-subtle rounded-3">
-        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-1">
-          <h2 class="h6 fw-semibold text-slate-900 mb-0">Sprint 3: PostgreSQL &amp; Indexing</h2>
-          <span class="sf-badge sf-badge-success tabular-nums">94%</span>
-        </div>
-        <div class="text-slate-500 small">Migrations, indexes, deadlocks, and SQLAlchemy 2.0.</div>
-      </div>
-    </div>
-
-    <div class="sf-roadmap-node">
-      <div class="sf-node-dot" style="background: #0f172a; color: #ffffff; border-color: #0f172a;">4</div>
-      <div class="p-4 bg-white border border-primary rounded-3 shadow-sm">
-        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
-          <h2 class="h6 fw-bold text-slate-900 mb-0">Sprint 4: REST APIs &amp; Microservices</h2>
-          <span class="sf-badge sf-badge-primary tabular-nums">78%</span>
-        </div>
-        <p class="text-slate-600 small mb-3">JWT rotation, circuit breakers, tracing, and OpenAPI schemas.</p>
-        <div class="d-flex flex-wrap gap-2">
-          <a href="{{ url_for('student_lesson') }}" class="btn-sf-primary btn-sm">Resume Lessons</a>
-          <a href="{{ url_for('student_assignments') }}" class="btn-sf-secondary btn-sm">Sprint Tasks</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="sf-roadmap-node">
-      <div class="sf-node-dot" style="border-color: #cbd5e1; color: #94a3b8;"><i data-lucide="lock" style="width: 13px; height: 13px;"></i></div>
-      <div class="p-3 border border-subtle rounded-3 opacity-75">
-        <div class="d-flex justify-content-between align-items-center">
-          <h2 class="h6 fw-medium text-slate-700 mb-0">Sprint 5: Celery &amp; Redis</h2>
-          <span class="sf-badge sf-badge-neutral">Locked</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="sf-roadmap-node">
-      <div class="sf-node-dot" style="border-color: #cbd5e1; color: #94a3b8;"><i data-lucide="lock" style="width: 13px; height: 13px;"></i></div>
-      <div class="p-3 border border-subtle rounded-3 opacity-75">
-        <div class="d-flex justify-content-between align-items-center">
-          <h2 class="h6 fw-medium text-slate-700 mb-0">Sprint 6: Docker &amp; CI/CD</h2>
-          <span class="sf-badge sf-badge-neutral">Locked</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="sf-roadmap-node">
-      <div class="sf-node-dot" style="border-color: #cbd5e1; color: #94a3b8;"><i data-lucide="lock" style="width: 13px; height: 13px;"></i></div>
-      <div class="p-3 border border-subtle rounded-3 opacity-75">
-        <div class="d-flex justify-content-between align-items-center">
-          <h2 class="h6 fw-medium text-slate-700 mb-0">Sprint 7: Live Team Project</h2>
-          <span class="sf-badge sf-badge-neutral">Locked</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="sf-roadmap-node mb-0">
-      <div class="sf-node-dot" style="border-color: #cbd5e1; color: #94a3b8;"><i data-lucide="award" style="width: 14px; height: 14px;"></i></div>
-      <div class="p-3 border border-subtle rounded-3 opacity-75">
-        <div class="d-flex justify-content-between align-items-center">
-          <h2 class="h6 fw-medium text-slate-700 mb-0">Sprint 8: Final Review &amp; Certificate</h2>
-          <span class="sf-badge sf-badge-neutral">Graduation</span>
-        </div>
-      </div>
-    </div>
-  </div>
+  <div class="sf-roadmap-tree" id="roadmapTree"></div>
 </div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+const ROADMAP_KEY = 'sf_roadmap_active_sprint';
+const SPRINTS = [
+  { num: 1, title: 'Sprint 1: Advanced Python', desc: 'Decorators, async generators, profiling, and pytest.', score: '98%' },
+  { num: 2, title: 'Sprint 2: Flask & WSGI', desc: 'Application factories, blueprints, middleware, and logging.', score: '95%' },
+  { num: 3, title: 'Sprint 3: PostgreSQL & Indexing', desc: 'Migrations, indexes, deadlocks, and SQLAlchemy 2.0.', score: '94%' },
+  { num: 4, title: 'Sprint 4: REST APIs & Microservices', desc: 'JWT rotation, circuit breakers, tracing, and OpenAPI schemas.', score: '96%' },
+  { num: 5, title: 'Sprint 5: Celery & Redis', desc: 'Async task queues, retries, and dead-letter routing.', score: '95%' },
+  { num: 6, title: 'Sprint 6: Docker & CI/CD', desc: 'Multi-stage builds, container security, and GitHub Actions.', score: '94%' },
+  { num: 7, title: 'Sprint 7: Live Team Project', desc: 'Ship production features with squad reviews and standups.', score: '97%' },
+  { num: 8, title: 'Sprint 8: Final Review & Certificate', desc: 'Final project evaluation and certificate issuance.', score: '100%' }
+];
+
+function getActiveSprint() {
+  const val = parseInt(localStorage.getItem(ROADMAP_KEY) || '4', 10);
+  return (val >= 1 && val <= 9) ? val : 4;
+}
+
+function renderRoadmap() {
+  const active = getActiveSprint();
+  const doneCount = Math.min(active - 1, SPRINTS.length);
+  document.getElementById('doneCountBadge').textContent = `${doneCount} done`;
+  document.getElementById('activeSprintBadge').textContent = active > 8 ? 'All completed' : `Sprint ${active} active`;
+
+  const tree = document.getElementById('roadmapTree');
+  tree.innerHTML = SPRINTS.map((s, idx) => {
+    const isLast = idx === SPRINTS.length - 1 ? 'mb-0' : '';
+    if (s.num < active) {
+      return `
+        <div class="sf-roadmap-node ${isLast}">
+          <div class="sf-node-dot completed"><i data-lucide="check" style="width: 15px; height: 15px;"></i></div>
+          <div class="p-3 bg-slate-50 border border-subtle rounded-3">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-1">
+              <h2 class="h6 fw-semibold text-slate-900 mb-0">${s.title}</h2>
+              <span class="sf-badge sf-badge-success tabular-nums">${s.score}</span>
+            </div>
+            <div class="text-slate-500 small">${s.desc}</div>
+          </div>
+        </div>
+      `;
+    }
+    if (s.num === active) {
+      return `
+        <div class="sf-roadmap-node ${isLast}">
+          <div class="sf-node-dot" style="background: #0f172a; color: #ffffff; border-color: #0f172a;">${s.num}</div>
+          <div class="p-4 bg-white border border-primary rounded-3 shadow-sm">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+              <h2 class="h6 fw-bold text-slate-900 mb-0">${s.title}</h2>
+              <span class="sf-badge sf-badge-primary">Active</span>
+            </div>
+            <p class="text-slate-600 small mb-3">${s.desc}</p>
+            <div class="d-flex flex-wrap gap-2">
+              <button type="button" class="btn-sf-primary btn-sm" onclick="completeSprint(${s.num})">
+                <i data-lucide="check" style="width: 14px; height: 14px;"></i>
+                <span>Complete Sprint ${s.num}</span>
+              </button>
+              <a href="{{ url_for('student_lesson') }}" class="btn-sf-secondary btn-sm">Resume Lessons</a>
+              <a href="{{ url_for('student_assignments') }}" class="btn-sf-outline">Sprint Tasks</a>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+    return `
+      <div class="sf-roadmap-node ${isLast}">
+        <div class="sf-node-dot" style="border-color: #cbd5e1; color: #94a3b8;"><i data-lucide="lock" style="width: 13px; height: 13px;"></i></div>
+        <div class="p-3 border border-subtle rounded-3 opacity-75">
+          <div class="d-flex justify-content-between align-items-center">
+            <h2 class="h6 fw-medium text-slate-700 mb-0">${s.title}</h2>
+            <span class="sf-badge sf-badge-neutral">Locked</span>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  if (window.lucide) lucide.createIcons();
+}
+
+function completeSprint(num) {
+  localStorage.setItem(ROADMAP_KEY, String(num + 1));
+  renderRoadmap();
+  ShipInternsUI.showToast(
+    num < 8 ? `Sprint ${num} completed! Sprint ${num + 1} unlocked.` : 'All 8 sprints completed!',
+    'success',
+    'Progress Saved'
+  );
+}
+
+function resetRoadmap() {
+  localStorage.setItem(ROADMAP_KEY, '4');
+  renderRoadmap();
+  ShipInternsUI.showToast('Roadmap reset to Sprint 4.', 'info', 'Reset');
+}
+
+renderRoadmap();
+</script>
 {% endblock %}

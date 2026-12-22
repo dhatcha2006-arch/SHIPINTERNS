@@ -13,13 +13,26 @@
       <div class="d-flex align-items-center gap-3">
         <div class="text-end">
           <div class="text-slate-500" style="font-size: 0.72rem;">Time left</div>
-          <div class="fw-bold text-danger tabular-nums" id="examCountdown">28:45</div>
+          <div class="fw-bold text-danger tabular-nums" id="examCountdown">30:00</div>
         </div>
-        <button class="btn-sf-primary btn-sm" onclick="finishExam()">Submit Quiz</button>
+        <button class="btn-sf-primary btn-sm d-none" id="submitQuizTopBtn" onclick="finishExam()">Submit Quiz</button>
       </div>
     </div>
   </div>
 
+  <!-- Start Quiz Gate -->
+  <div class="sf-card p-4 p-md-5 text-center mb-3" id="quizStartCard">
+    <h2 class="h5 fw-bold text-slate-900 mb-2">Ready to begin?</h2>
+    <p class="text-slate-500 small mb-4">
+      5 multiple-choice questions &middot; 30 minutes &middot; Timer starts when you click Start Quiz.
+    </p>
+    <button type="button" class="btn-sf-primary px-4" onclick="startQuiz()">
+      <i data-lucide="play" style="width: 15px; height: 15px;"></i>
+      <span>Start Quiz</span>
+    </button>
+  </div>
+
+  <div class="d-none" id="quizActiveArea">
   <div class="sf-card p-3 mb-3">
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
       <div class="d-flex gap-2" id="questionPillList"></div>
@@ -44,6 +57,18 @@
         <span>Flag</span>
       </button>
       <button class="btn-sf-primary btn-sm" id="nextBtn" onclick="stepQuestion(1)">Next &rarr;</button>
+    </div>
+  </div>
+  </div>
+
+  <!-- Result Card (same page) -->
+  <div class="sf-card p-4 p-md-5 text-center d-none mb-0" id="quizResultCard">
+    <span class="sf-badge sf-badge-success mb-2" id="resultStatusBadge">Completed</span>
+    <h2 class="h4 fw-bold text-slate-900 mb-1 tabular-nums" id="resultScoreText">0 / 100</h2>
+    <p class="text-slate-500 small mb-4" id="resultSummaryText">0 of 5 questions answered correctly.</p>
+    <div class="d-flex justify-content-center gap-2">
+      <button type="button" class="btn-sf-secondary" onclick="retakeQuiz()">Retake Quiz</button>
+      <a href="{{ url_for('student_assignments') }}" class="btn-sf-primary">Back to Assignments</a>
     </div>
   </div>
 </div>
@@ -107,7 +132,29 @@ const QUESTIONS = [
 let currentIndex = 0;
 const selected = new Array(QUESTIONS.length).fill(null);
 const flagged = new Set();
-let remainingSec = 28 * 60 + 45;
+let remainingSec = 30 * 60;
+let timerHandle = null;
+
+function startQuiz() {
+  document.getElementById('quizStartCard').classList.add('d-none');
+  document.getElementById('quizActiveArea').classList.remove('d-none');
+  document.getElementById('submitQuizTopBtn').classList.remove('d-none');
+  renderQuiz();
+
+  if (!timerHandle) {
+    timerHandle = setInterval(() => {
+      if (remainingSec > 0) {
+        remainingSec--;
+        const m = String(Math.floor(remainingSec / 60)).padStart(2, '0');
+        const s = String(remainingSec % 60).padStart(2, '0');
+        document.getElementById('examCountdown').textContent = `${m}:${s}`;
+      } else {
+        clearInterval(timerHandle);
+        finishExam();
+      }
+    }, 1000);
+  }
+}
 
 function renderQuiz() {
   const q = QUESTIONS[currentIndex];
@@ -178,20 +225,33 @@ function toggleFlag() {
 }
 
 function finishExam() {
-  const score = selected.reduce((sum, ans, idx) => sum + (ans === QUESTIONS[idx].answer ? 20 : 0), 0);
-  ShipInternsUI.showToast(`Quiz submitted. Score: ${score} / 100.`, score >= 60 ? 'success' : 'warning', 'Submitted');
-  setTimeout(() => { window.location.href = '/student/assignments'; }, 1000);
+  if (timerHandle) {
+    clearInterval(timerHandle);
+    timerHandle = null;
+  }
+  const correct = selected.reduce((sum, ans, idx) => sum + (ans === QUESTIONS[idx].answer ? 1 : 0), 0);
+  const score = correct * 20;
+
+  document.getElementById('quizActiveArea').classList.add('d-none');
+  document.getElementById('submitQuizTopBtn').classList.add('d-none');
+  document.getElementById('quizResultCard').classList.remove('d-none');
+
+  const badge = document.getElementById('resultStatusBadge');
+  badge.className = `sf-badge mb-2 ${score >= 60 ? 'sf-badge-success' : 'sf-badge-warning'}`;
+  badge.textContent = score >= 60 ? 'Passed' : 'Needs Review';
+
+  document.getElementById('resultScoreText').textContent = `${score} / 100`;
+  document.getElementById('resultSummaryText').textContent = `${correct} of ${QUESTIONS.length} questions answered correctly.`;
 }
 
-setInterval(() => {
-  if (remainingSec > 0) {
-    remainingSec--;
-    const m = String(Math.floor(remainingSec / 60)).padStart(2, '0');
-    const s = String(remainingSec % 60).padStart(2, '0');
-    document.getElementById('examCountdown').textContent = `${m}:${s}`;
-  }
-}, 1000);
-
-renderQuiz();
+function retakeQuiz() {
+  selected.fill(null);
+  flagged.clear();
+  currentIndex = 0;
+  remainingSec = 30 * 60;
+  document.getElementById('examCountdown').textContent = '30:00';
+  document.getElementById('quizResultCard').classList.add('d-none');
+  document.getElementById('quizStartCard').classList.remove('d-none');
+}
 </script>
 {% endblock %}
