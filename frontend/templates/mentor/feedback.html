@@ -1,17 +1,14 @@
 {% extends "base_app.html" %}
 
-{% block title %}Review & Grade | ShipInterns{% endblock %}
+{% block title %}Review PR #42 | ShipInterns{% endblock %}
 
 {% block content %}
 <div class="sf-page-header">
   <div>
-    <h1 class="sf-page-title">Review PR #42</h1>
-    <p class="sf-page-subtitle">Task 4.1: PostgreSQL Index Tuning &middot; Dhatchanamoorthi Anbazhagan</p>
+    <h1 class="sf-page-title" id="reviewPrTitle">Review PR #42</h1>
+    <p class="sf-page-subtitle" id="reviewPrSubtitle">Task 4.1: PostgreSQL Connection Pooling &middot; Dhatchanamoorthi Anbazhagan</p>
   </div>
-  <a href="{{ url_for('mentor_dashboard') }}" class="btn-sf-secondary">
-    <i data-lucide="arrow-left" style="width: 15px; height: 15px;"></i>
-    <span>Back</span>
-  </a>
+  <a href="{{ url_for('mentor_dashboard') }}" class="btn-sf-secondary">Back</a>
 </div>
 
 <div class="row g-4">
@@ -19,62 +16,43 @@
     <div class="sf-card p-4 mb-0">
       <form id="mentorGradingForm" onsubmit="handleMentorGrade(event)">
         <div class="row g-3 mb-4">
-          <div class="col-sm-6">
-            <label class="sf-label">Intern</label>
-            <input type="text" class="sf-input bg-slate-50" value="Dhatchanamoorthi Anbazhagan" readonly>
+          <div class="col-6 col-sm-3">
+            <label class="sf-label">Code ( / 40 )</label>
+            <input type="number" class="sf-input tabular-nums" min="0" max="40" value="39" id="pts1" oninput="updateRubricTotal()" required>
           </div>
-          <div class="col-sm-6">
-            <label class="sf-label">Task</label>
-            <input type="text" class="sf-input bg-slate-50" value="Task 4.1: PostgreSQL Index Tuning" readonly>
+          <div class="col-6 col-sm-3">
+            <label class="sf-label">Design ( / 30 )</label>
+            <input type="number" class="sf-input tabular-nums" min="0" max="30" value="29" id="pts2" oninput="updateRubricTotal()" required>
+          </div>
+          <div class="col-6 col-sm-3">
+            <label class="sf-label">Docs ( / 20 )</label>
+            <input type="number" class="sf-input tabular-nums" min="0" max="20" value="19" id="pts3" oninput="updateRubricTotal()" required>
+          </div>
+          <div class="col-6 col-sm-3">
+            <label class="sf-label">Git ( / 10 )</label>
+            <input type="number" class="sf-input tabular-nums" min="0" max="10" value="9" id="pts4" oninput="updateRubricTotal()" required>
           </div>
         </div>
 
         <div class="mb-3">
-          <label class="sf-label d-flex justify-content-between">
-            <span>Code Quality &amp; Tests</span>
-            <span class="fw-semibold text-slate-900 tabular-nums" id="pts1Val">39 / 40</span>
-          </label>
-          <input type="range" class="form-range" min="0" max="40" value="39" id="pts1" oninput="updateRubricTotal()">
-        </div>
-
-        <div class="mb-3">
-          <label class="sf-label d-flex justify-content-between">
-            <span>Architecture</span>
-            <span class="fw-semibold text-slate-900 tabular-nums" id="pts2Val">29 / 30</span>
-          </label>
-          <input type="range" class="form-range" min="0" max="30" value="29" id="pts2" oninput="updateRubricTotal()">
-        </div>
-
-        <div class="mb-3">
-          <label class="sf-label d-flex justify-content-between">
-            <span>Daily Reports &amp; Docs</span>
-            <span class="fw-semibold text-slate-900 tabular-nums" id="pts3Val">19 / 20</span>
-          </label>
-          <input type="range" class="form-range" min="0" max="20" value="19" id="pts3" oninput="updateRubricTotal()">
+          <label class="sf-label">Decision</label>
+          <select class="sf-select">
+            <option selected>Approve &amp; Merge</option>
+            <option>Request Changes</option>
+          </select>
         </div>
 
         <div class="mb-4">
-          <label class="sf-label d-flex justify-content-between">
-            <span>Git &amp; Collaboration</span>
-            <span class="fw-semibold text-slate-900 tabular-nums" id="pts4Val">9 / 10</span>
-          </label>
-          <input type="range" class="form-range" min="0" max="10" value="9" id="pts4" oninput="updateRubricTotal()">
-        </div>
-
-        <div class="mb-4">
-          <label class="sf-label">Feedback</label>
-          <textarea class="sf-textarea" rows="3" required>Clean SQLAlchemy connection pooling implementation and solid test coverage. Approved for merge.</textarea>
+          <label class="sf-label">Review Comments</label>
+          <textarea class="sf-textarea" rows="4" required placeholder="Write feedback for the intern..."></textarea>
         </div>
 
         <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 pt-3 border-top border-subtle">
           <div>
-            <div class="text-slate-500 small">Total Score</div>
-            <div class="fs-4 fw-bold text-success tabular-nums" id="totalScore">96 / 100</div>
+            <span class="text-slate-500 small me-2">Total:</span>
+            <span class="fs-5 fw-bold text-slate-900 tabular-nums" id="totalScore">96 / 100</span>
           </div>
-          <button type="submit" id="submitGradeBtn" class="btn-sf-primary">
-            <i data-lucide="check-circle" style="width: 15px; height: 15px;"></i>
-            <span>Submit Review</span>
-          </button>
+          <button type="submit" id="submitGradeBtn" class="btn-sf-primary">Submit Review</button>
         </div>
       </form>
     </div>
@@ -82,27 +60,17 @@
 
   <div class="col-lg-4">
     <div class="sf-card p-4 mb-0">
-      <h3 class="h6 fw-semibold text-slate-900 mb-3">Intern Summary</h3>
       <div class="d-flex align-items-center gap-3 mb-3">
-        <div class="sf-avatar" style="width: 42px; height: 42px;">DA</div>
+        <div class="sf-avatar" id="reviewStudentAvatar" style="width: 42px; height: 42px;">DA</div>
         <div class="min-w-0">
-          <div class="fw-semibold text-slate-900 small text-truncate">Dhatchanamoorthi Anbazhagan</div>
-          <div class="text-slate-500" style="font-size: 0.78rem;">Full-Stack Track</div>
+          <div class="fw-semibold text-slate-900 small text-truncate" id="reviewStudentName">Dhatchanamoorthi Anbazhagan</div>
+          <div class="text-slate-500 font-monospace" id="reviewRepoName" style="font-size: 0.75rem;">order-service #42</div>
         </div>
       </div>
-      <div class="d-flex flex-column gap-2 small mb-3 pt-3 border-top border-subtle">
-        <div class="d-flex justify-content-between">
-          <span class="text-slate-500">Sprint</span>
-          <span class="fw-semibold text-slate-900">4 of 8</span>
-        </div>
-        <div class="d-flex justify-content-between">
-          <span class="text-slate-500">Attendance</span>
-          <span class="fw-semibold text-slate-900 tabular-nums">96.8%</span>
-        </div>
-        <div class="d-flex justify-content-between">
-          <span class="text-slate-500">Average Score</span>
-          <span class="fw-semibold text-success tabular-nums">95.2%</span>
-        </div>
+      <div class="d-flex flex-column gap-2 small pt-3 border-top border-subtle mb-3">
+        <div class="d-flex justify-content-between"><span class="text-slate-500">Sprint</span><span class="fw-medium text-slate-900">4 of 8</span></div>
+        <div class="d-flex justify-content-between"><span class="text-slate-500">Attendance</span><span class="fw-medium text-slate-900 tabular-nums">96.8%</span></div>
+        <div class="d-flex justify-content-between"><span class="text-slate-500">Average</span><span class="fw-medium text-success tabular-nums">95.2%</span></div>
       </div>
       <a href="{{ url_for('student_profile') }}" class="btn-sf-secondary btn-sm w-100">View Profile</a>
     </div>
@@ -112,31 +80,37 @@
 
 {% block extra_scripts %}
 <script>
+(function initReviewTarget() {
+  const params = new URLSearchParams(window.location.search);
+  const pr = params.get('pr');
+  const student = params.get('student');
+  const task = params.get('task');
+  const repo = params.get('repo');
+  if (pr) document.getElementById('reviewPrTitle').textContent = `Review PR #${pr}`;
+  if (task && student) document.getElementById('reviewPrSubtitle').textContent = `${task} · ${student}`;
+  if (student) {
+    document.getElementById('reviewStudentName').textContent = student;
+    const parts = student.trim().split(/\s+/);
+    const initials = (parts.length > 1 ? parts[0][0] + parts[1][0] : student.slice(0, 2)).toUpperCase();
+    document.getElementById('reviewStudentAvatar').textContent = initials;
+  }
+  if (repo) document.getElementById('reviewRepoName').textContent = repo;
+})();
+
 function updateRubricTotal() {
-  const p1 = parseInt(document.getElementById('pts1').value) || 0;
-  const p2 = parseInt(document.getElementById('pts2').value) || 0;
-  const p3 = parseInt(document.getElementById('pts3').value) || 0;
-  const p4 = parseInt(document.getElementById('pts4').value) || 0;
-
-  document.getElementById('pts1Val').innerText = `${p1} / 40`;
-  document.getElementById('pts2Val').innerText = `${p2} / 30`;
-  document.getElementById('pts3Val').innerText = `${p3} / 20`;
-  document.getElementById('pts4Val').innerText = `${p4} / 10`;
-
-  const total = p1 + p2 + p3 + p4;
-  document.getElementById('totalScore').innerText = `${total} / 100`;
+  const sum = ['pts1', 'pts2', 'pts3', 'pts4'].reduce((acc, id) => {
+    return acc + (parseInt(document.getElementById(id).value, 10) || 0);
+  }, 0);
+  document.getElementById('totalScore').textContent = `${sum} / 100`;
 }
 
 function handleMentorGrade(e) {
   e.preventDefault();
   const btn = document.getElementById('submitGradeBtn');
   btn.disabled = true;
-  btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span> Saving...';
-
-  ShipInternsUI.showToast('Review saved to intern profile.', 'success', 'Submitted');
-  setTimeout(() => {
-    window.location.href = '/mentor/dashboard';
-  }, 1000);
+  btn.textContent = 'Saving...';
+  ShipInternsUI.showToast('Review submitted.', 'success', 'Saved');
+  setTimeout(() => { window.location.href = '/mentor/dashboard'; }, 900);
 }
 </script>
 {% endblock %}
