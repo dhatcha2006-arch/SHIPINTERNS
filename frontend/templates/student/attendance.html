@@ -14,39 +14,27 @@
   </button>
 </div>
 
-<div class="row g-3 mb-4">
-  <div class="col-sm-6 col-xl-3">
-    <div class="sf-stat-card">
-      <div class="sf-stat-label">Attendance Rate</div>
-      <div class="sf-stat-value text-success">96.8%</div>
-      <div class="sf-progress-bar my-1">
-        <div class="sf-progress-fill success" style="width: 96.8%;"></div>
+<!-- Compact Summary Strip -->
+<div class="sf-card p-3 px-4 mb-4">
+  <div class="row g-3 align-items-center">
+    <div class="col-6 col-md-3">
+      <div class="text-slate-500 small">Attendance Rate</div>
+      <div class="d-flex align-items-baseline gap-2">
+        <span class="fs-5 fw-bold text-success tabular-nums" id="attRateVal">{{ user_progress.att_rate }}%</span>
+        <span class="text-slate-500" style="font-size: 0.75rem;">min 85%</span>
       </div>
-      <div class="sf-stat-meta text-success">Target: 85% minimum</div>
     </div>
-  </div>
-
-  <div class="col-sm-6 col-xl-3">
-    <div class="sf-stat-card">
-      <div class="sf-stat-label">Days Present</div>
-      <div class="sf-stat-value">30</div>
-      <div class="sf-stat-meta text-slate-500">Spring 2026 cohort</div>
+    <div class="col-6 col-md-3">
+      <div class="text-slate-500 small">Days Present</div>
+      <div class="fs-5 fw-bold text-slate-900 tabular-nums" id="attDaysVal">{{ user_progress.attendance_days }}</div>
     </div>
-  </div>
-
-  <div class="col-sm-6 col-xl-3">
-    <div class="sf-stat-card">
-      <div class="sf-stat-label">Approved Leaves</div>
-      <div class="sf-stat-value">1</div>
-      <div class="sf-stat-meta text-slate-500">Medical leave</div>
+    <div class="col-6 col-md-3">
+      <div class="text-slate-500 small">Approved Leaves</div>
+      <div class="fs-5 fw-bold text-slate-900 tabular-nums">1</div>
     </div>
-  </div>
-
-  <div class="col-sm-6 col-xl-3">
-    <div class="sf-stat-card">
-      <div class="sf-stat-label">Absences</div>
-      <div class="sf-stat-value">0</div>
-      <div class="sf-stat-meta text-success">All clear</div>
+    <div class="col-6 col-md-3">
+      <div class="text-slate-500 small">Absences</div>
+      <div class="fs-5 fw-bold text-slate-900 tabular-nums">0</div>
     </div>
   </div>
 </div>
@@ -152,9 +140,14 @@
 
 {% block extra_scripts %}
 <script>
-function handlePunchIn() {
+async function handlePunchIn() {
   const btn = document.getElementById('punchInBtn');
   btn.disabled = true;
+  const res = await ShipInternsAPI.request('/student/checkin', { method: 'POST' });
+  if (res.success) {
+    document.getElementById('attDaysVal').textContent = res.data.attendance_days;
+    document.getElementById('attRateVal').textContent = '100.0%';
+  }
   btn.className = 'btn btn-success';
   btn.innerHTML = '<i data-lucide="check" style="width: 15px; height: 15px;"></i> <span>Checked In</span>';
   if (window.lucide) lucide.createIcons();
@@ -162,7 +155,7 @@ function handlePunchIn() {
   const tile = document.getElementById('todayTile');
   if (tile) tile.className = 'p-2 rounded-2 bg-success text-white fw-semibold';
 
-  ShipInternsUI.showToast('Checked in at 09:02 AM.', 'success', 'Attendance');
+  ShipInternsUI.showToast('Checked in for today.', 'success', 'Attendance');
 }
 function handleRegularize(e) {
   e.preventDefault();

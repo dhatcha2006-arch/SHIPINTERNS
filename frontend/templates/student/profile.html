@@ -1,115 +1,48 @@
 {% extends "base_app.html" %}
 
-{% block title %}Skill Passport | ShipInterns{% endblock %}
+{% block title %}Profile | ShipInterns{% endblock %}
 
 {% block content %}
 {% set _name = current_user.name if current_user and current_user.name else 'Dhatchanamoorthi Anbazhagan' %}
 {% set _parts = _name.split() %}
 {% set _initials = (_parts[0][0] ~ (_parts[1][0] if _parts|length > 1 else (_parts[0][1] if _parts[0]|length > 1 else ''))).upper() %}
 
-<div class="sf-page-header">
-  <div>
-    <h1 class="sf-page-title">Skill Passport</h1>
-    <p class="sf-page-subtitle">Verified skills, profile details, and reviewed PRs.</p>
-  </div>
-  <div class="d-flex gap-2">
-    <button class="btn-sf-secondary" onclick="window.print()">
-      <i data-lucide="printer" style="width: 15px; height: 15px;"></i>
-      <span>Print</span>
-    </button>
-    <a href="{{ url_for('certificate_view', cert_id='SF-2026-88412') }}" class="btn-sf-primary">
-      <i data-lucide="award" style="width: 15px; height: 15px;"></i>
-      <span>Certificate</span>
-    </a>
+<!-- Profile Banner -->
+<div class="sf-card p-4 mb-4">
+  <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+    <div class="d-flex align-items-center gap-3">
+      <div class="sf-avatar sf-dynamic-user-initials" style="width: 64px; height: 64px; font-size: 1.25rem;">{{ _initials }}</div>
+      <div>
+        <div class="d-flex align-items-center gap-2 flex-wrap">
+          <h1 class="h5 fw-bold text-slate-900 mb-0 sf-dynamic-user-name">{{ _name }}</h1>
+          <span class="sf-badge sf-badge-success font-monospace">SF-2026-88412</span>
+        </div>
+        <div class="text-slate-600 small mt-1">
+          {{ current_user.track if current_user and current_user.track else 'Full-Stack Python & React' }} &middot;
+          {{ current_user.email if current_user else 'dhatcha2006@shipinterns.edu' }}
+        </div>
+        <div class="small mt-1">
+          <a href="https://github.com/dhatcha2006-arch" target="_blank" class="text-slate-500">github.com/dhatcha2006-arch</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="d-flex gap-2 flex-shrink-0">
+      <button class="btn-sf-secondary btn-sm" onclick="window.print()">
+        <i data-lucide="printer" style="width: 14px; height: 14px;"></i>
+        <span>Print</span>
+      </button>
+      <a href="{{ url_for('certificate_view', cert_id='SF-2026-88412') }}" class="btn-sf-primary btn-sm">
+        <i data-lucide="award" style="width: 14px; height: 14px;"></i>
+        <span>Certificate</span>
+      </a>
+    </div>
   </div>
 </div>
 
-<div class="row g-4">
-  <div class="col-lg-4">
-    <div class="sf-card p-4 text-center mb-4">
-      <div class="sf-avatar mx-auto mb-3 sf-dynamic-user-initials" style="width: 72px; height: 72px; font-size: 1.5rem;">{{ _initials }}</div>
-      <h2 class="h6 fw-bold text-slate-900 mb-1 sf-dynamic-user-name">{{ _name }}</h2>
-      <div class="text-slate-500 small mb-2">{{ current_user.role.title() if current_user else 'Student' }} &middot; Spring 2026</div>
-      <span class="sf-badge sf-badge-success font-monospace mb-3">SF-2026-88412</span>
-
-      <div class="text-start border-top border-subtle pt-3 d-flex flex-column gap-2 small">
-        <div>
-          <div class="text-slate-400" style="font-size: 0.72rem;">Email</div>
-          <div class="text-slate-800 fw-medium">dhatcha2006@shipinterns.edu</div>
-        </div>
-        <div>
-          <div class="text-slate-400" style="font-size: 0.72rem;">Track</div>
-          <div class="text-slate-800 fw-medium">Full-Stack Python &amp; React</div>
-        </div>
-        <div>
-          <div class="text-slate-400" style="font-size: 0.72rem;">GitHub</div>
-          <a href="https://github.com/dhatcha2006-arch" target="_blank" class="text-primary fw-medium">github.com/dhatcha2006-arch</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="sf-card p-4 mb-0">
-      <h3 class="h6 fw-semibold text-slate-900 mb-3">Edit Links</h3>
-      <form onsubmit="handleProfileUpdate(event)">
-        <div class="mb-3">
-          <label class="sf-label">LinkedIn</label>
-          <input type="url" class="sf-input" value="https://linkedin.com/in/dhatchanamoorthi" required>
-        </div>
-        <div class="mb-3">
-          <label class="sf-label">Portfolio</label>
-          <input type="url" class="sf-input" value="https://dhatcha2006.dev">
-        </div>
-        <button type="submit" class="btn-sf-primary btn-sm w-100">Save</button>
-      </form>
-    </div>
-  </div>
-
+<div class="row g-4 mb-4">
+  <!-- Reviewed PRs (Main) -->
   <div class="col-lg-8">
-    <div class="sf-card p-4 mb-4">
-      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-        <h2 class="h6 fw-semibold text-slate-900 mb-0">Verified Skills</h2>
-        <span class="sf-badge sf-badge-success">4 skills</span>
-      </div>
-      <div class="row g-3">
-        <div class="col-md-6">
-          <div class="p-3 bg-slate-50 border border-subtle rounded-3">
-            <div class="d-flex justify-content-between align-items-center mb-2">
-              <span class="fw-medium small text-slate-900">REST &amp; Microservices</span>
-              <span class="tabular-nums fw-semibold text-success small">96%</span>
-            </div>
-            <div class="sf-progress-bar"><div class="sf-progress-fill success" style="width: 96%;"></div></div>
-          </div>
-        </div>
-        <div class="col-md-6">
-          <div class="p-3 bg-slate-50 border border-subtle rounded-3">
-            <div class="d-flex justify-content-between align-items-center mb-2">
-              <span class="fw-medium small text-slate-900">PostgreSQL</span>
-              <span class="tabular-nums fw-semibold text-success small">92%</span>
-            </div>
-            <div class="sf-progress-bar"><div class="sf-progress-fill success" style="width: 92%;"></div></div>
-          </div>
-        </div>
-        <div class="col-md-6">
-          <div class="p-3 bg-slate-50 border border-subtle rounded-3">
-            <div class="d-flex justify-content-between align-items-center mb-2">
-              <span class="fw-medium small text-slate-900">Docker &amp; CI/CD</span>
-              <span class="tabular-nums fw-semibold text-slate-900 small">88%</span>
-            </div>
-            <div class="sf-progress-bar"><div class="sf-progress-fill" style="width: 88%;"></div></div>
-          </div>
-        </div>
-        <div class="col-md-6">
-          <div class="p-3 bg-slate-50 border border-subtle rounded-3">
-            <div class="d-flex justify-content-between align-items-center mb-2">
-              <span class="fw-medium small text-slate-900">Pytest &amp; QA</span>
-              <span class="tabular-nums fw-semibold text-success small">95%</span>
-            </div>
-            <div class="sf-progress-bar"><div class="sf-progress-fill success" style="width: 95%;"></div></div>
-          </div>
-        </div>
-      </div>
-    </div>
-
     <div class="sf-card mb-0">
       <div class="sf-card-header">
         <h2>Reviewed Pull Requests</h2>
@@ -119,7 +52,7 @@
         <table class="sf-table">
           <thead>
             <tr>
-              <th>PR</th>
+              <th>Pull Request</th>
               <th>Repo</th>
               <th>Status</th>
               <th class="text-end">Score</th>
@@ -149,13 +82,62 @@
       </div>
     </div>
   </div>
+
+  <!-- Skills Summary -->
+  <div class="col-lg-4">
+    <div class="sf-card p-4 mb-0">
+      <h2 class="h6 fw-semibold text-slate-900 mb-3">Skills</h2>
+      <div class="d-flex flex-column gap-2 small">
+        <div class="d-flex justify-content-between py-2 border-bottom border-subtle">
+          <span class="text-slate-700">REST &amp; Microservices</span>
+          <span class="fw-semibold text-slate-900 tabular-nums">96%</span>
+        </div>
+        <div class="d-flex justify-content-between py-2 border-bottom border-subtle">
+          <span class="text-slate-700">PostgreSQL</span>
+          <span class="fw-semibold text-slate-900 tabular-nums">92%</span>
+        </div>
+        <div class="d-flex justify-content-between py-2 border-bottom border-subtle">
+          <span class="text-slate-700">Docker &amp; CI/CD</span>
+          <span class="fw-semibold text-slate-900 tabular-nums">88%</span>
+        </div>
+        <div class="d-flex justify-content-between py-2">
+          <span class="text-slate-700">Pytest &amp; QA</span>
+          <span class="fw-semibold text-slate-900 tabular-nums">95%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Inline Links Bar -->
+<div class="sf-card p-4 mb-0">
+  <h3 class="h6 fw-semibold text-slate-900 mb-3">Links</h3>
+  <form onsubmit="handleProfileUpdate(event)" class="row g-3 align-items-end">
+    <div class="col-md-5">
+      <label class="sf-label">LinkedIn</label>
+      <input type="url" id="linkedinInput" class="sf-input" value="{{ user_progress.linkedin }}" required>
+    </div>
+    <div class="col-md-5">
+      <label class="sf-label">Portfolio</label>
+      <input type="url" id="portfolioInput" class="sf-input" value="{{ user_progress.portfolio }}">
+    </div>
+    <div class="col-md-2">
+      <button type="submit" class="btn-sf-primary w-100">Save</button>
+    </div>
+  </form>
 </div>
 {% endblock %}
 
 {% block extra_scripts %}
 <script>
-function handleProfileUpdate(e) {
+async function handleProfileUpdate(e) {
   e.preventDefault();
+  const linkedin = document.getElementById('linkedinInput').value.trim();
+  const portfolio = document.getElementById('portfolioInput').value.trim();
+  await ShipInternsAPI.request('/student/profile-links', {
+    method: 'POST',
+    body: JSON.stringify({ linkedin, portfolio })
+  });
   ShipInternsUI.showToast('Profile links saved.', 'success', 'Saved');
 }
 </script>

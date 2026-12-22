@@ -20,32 +20,32 @@
         <div class="row g-3 mb-3">
           <div class="col-sm-6">
             <label class="sf-label">Date</label>
-            <input type="date" class="sf-input" value="2026-03-31" required>
+            <input type="date" class="sf-input" required>
           </div>
           <div class="col-sm-6">
             <label class="sf-label">Hours</label>
-            <input type="number" step="0.5" class="sf-input tabular-nums" value="6.5" min="1" max="12" required>
+            <input type="number" step="0.5" class="sf-input tabular-nums" min="0.5" max="12" required>
           </div>
         </div>
 
         <div class="mb-3">
           <label class="sf-label">Completed since yesterday</label>
-          <textarea class="sf-textarea" rows="3" required>Completed unit tests for Celery task dispatching (95% coverage) and set up dead-letter queue routing.</textarea>
+          <textarea class="sf-textarea" rows="3" required></textarea>
         </div>
 
         <div class="mb-3">
           <label class="sf-label">Planned for today</label>
-          <textarea class="sf-textarea" rows="2" required>Open PR #43 on order-service and verify Docker Compose build.</textarea>
+          <textarea class="sf-textarea" rows="2" required></textarea>
         </div>
 
         <div class="mb-3">
           <label class="sf-label">Blockers</label>
-          <input type="text" class="sf-input" value="None" required>
+          <input type="text" class="sf-input" required>
         </div>
 
         <div class="mb-4">
           <label class="sf-label">PR / Commit Link</label>
-          <input type="url" class="sf-input font-monospace" style="font-size: 0.8125rem;" value="https://github.com/shipinterns/order-service/pull/43" required>
+          <input type="url" class="sf-input font-monospace" style="font-size: 0.8125rem;" required>
         </div>
 
         <button type="submit" id="dwrSubmitBtn" class="btn-sf-primary w-100">
@@ -62,28 +62,20 @@
         <h2>Recent Reports</h2>
         <span class="sf-badge sf-badge-success">All Approved</span>
       </div>
-      <div class="sf-card-body d-flex flex-column gap-3">
-        <div class="p-3 bg-slate-50 border border-subtle rounded-3">
-          <div class="d-flex justify-content-between align-items-center mb-2">
-            <span class="fw-semibold text-slate-900 small tabular-nums">Mar 30 &middot; 6.5 hrs</span>
-            <span class="sf-badge sf-badge-success">Approved</span>
+      <div class="sf-card-body d-flex flex-column gap-3" id="recentReportsList">
+        {% if user_progress.reports %}
+          {% for rep in user_progress.reports %}
+          <div class="p-3 bg-slate-50 border border-subtle rounded-3">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span class="fw-semibold text-slate-900 small tabular-nums">{{ rep.date }} &middot; {{ rep.hours }} hrs</span>
+              <span class="sf-badge sf-badge-success">{{ rep.status }}</span>
+            </div>
+            <p class="text-slate-600 small mb-0">{{ rep.accomplished }}</p>
           </div>
-          <p class="text-slate-600 small mb-2">Tuned PostgreSQL pool settings in SQLAlchemy with PgBouncer.</p>
-          <div class="p-2 bg-white border border-subtle rounded-2 text-slate-700" style="font-size: 0.78rem;">
-            <strong>Sarah:</strong> Great isolation. Latency dropped from 42ms to 2.1ms.
-          </div>
-        </div>
-
-        <div class="p-3 bg-slate-50 border border-subtle rounded-3">
-          <div class="d-flex justify-content-between align-items-center mb-2">
-            <span class="fw-semibold text-slate-900 small tabular-nums">Mar 27 &middot; 7.0 hrs</span>
-            <span class="sf-badge sf-badge-success">Approved</span>
-          </div>
-          <p class="text-slate-600 small mb-2">Added unit tests for JWT token rotation and invalidation.</p>
-          <div class="p-2 bg-white border border-subtle rounded-2 text-slate-700" style="font-size: 0.78rem;">
-            <strong>Sarah:</strong> Approved with no changes needed.
-          </div>
-        </div>
+          {% endfor %}
+        {% else %}
+          <div class="text-slate-500 small">No reports submitted yet.</div>
+        {% endif %}
       </div>
     </div>
   </div>
@@ -92,18 +84,39 @@
 
 {% block extra_scripts %}
 <script>
-function handleDwrSubmit(e) {
+async function handleDwrSubmit(e) {
   e.preventDefault();
   const btn = document.getElementById('dwrSubmitBtn');
   btn.disabled = true;
-  btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span> Submitting...';
+  const form = e.target;
+  const dateVal = form.querySelector('input[type="date"]').value;
+  const hoursVal = form.querySelector('input[type="number"]').value;
+  const accomplishedVal = form.querySelectorAll('textarea')[0].value.trim();
 
-  ShipInternsUI.showToast('Daily report submitted to Sarah Jenkins.', 'success', 'Submitted');
-  setTimeout(() => {
-    btn.disabled = false;
-    btn.innerHTML = '<i data-lucide="send" style="width: 15px; height: 15px;"></i> <span>Submit Report</span>';
-    if (window.lucide) lucide.createIcons();
-  }, 900);
+  const res = await ShipInternsAPI.request('/student/daily-report', {
+    method: 'POST',
+    body: JSON.stringify({ date: dateVal, hours: hoursVal, accomplished: accomplishedVal })
+  });
+
+  if (res.success) {
+    const list = document.getElementById('recentReportsList');
+    const card = document.createElement('div');
+    card.className = 'p-3 bg-slate-50 border border-subtle rounded-3';
+    card.innerHTML = `
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="fw-semibold text-slate-900 small tabular-nums">${dateVal} &middot; ${hoursVal} hrs</span>
+        <span class="sf-badge sf-badge-success">Submitted</span>
+      </div>
+      <p class="text-slate-600 small mb-0"></p>
+    `;
+    card.querySelector('p').textContent = accomplishedVal;
+    if (list.textContent.includes('No reports submitted yet')) list.innerHTML = '';
+    list.prepend(card);
+    form.reset();
+  }
+
+  btn.disabled = false;
+  ShipInternsUI.showToast('Daily report saved.', 'success', 'Submitted');
 }
 </script>
 {% endblock %}

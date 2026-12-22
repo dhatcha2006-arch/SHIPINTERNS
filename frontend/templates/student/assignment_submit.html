@@ -23,7 +23,7 @@
       <form id="assignmentForm" onsubmit="handleAssignmentSubmit(event)">
         <div class="mb-3">
           <label class="sf-label">GitHub PR URL</label>
-          <input type="url" id="prUrlInput" class="sf-input font-monospace" style="font-size: 0.8125rem;" required value="https://github.com/shipinterns/order-service/pull/43">
+          <input type="url" id="prUrlInput" class="sf-input font-monospace" style="font-size: 0.8125rem;" required>
         </div>
 
         <div class="mb-3">
@@ -33,7 +33,7 @@
 
         <div class="mb-3">
           <label class="sf-label">Notes</label>
-          <textarea class="sf-textarea" id="notesInput" rows="4" required>Implemented exponential backoff on Redis failures, prefetch multiplier set to 1, and 12 unit tests with 95% coverage.</textarea>
+          <textarea class="sf-textarea" id="notesInput" rows="4" required></textarea>
         </div>
 
         <div class="p-3 bg-slate-50 border border-subtle rounded-3 mb-4">
